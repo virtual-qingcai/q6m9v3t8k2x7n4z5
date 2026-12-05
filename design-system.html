@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视觉设计规范总览 · 龙门石窟数字保护实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .spec-wrap { max-width: 1420px; margin: 0 auto; padding: 28px 36px 64px; position: relative; z-index: 1; }
+    .spec-section { margin-top: 34px; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .swatch-card { border-radius: var(--radius-md); overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-xs); }
+    .swatch-color { height: 108px; position: relative; padding: 12px; display: flex; align-items: flex-end; }
+    .swatch-hex { font-family: var(--font-tech); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.88); color: #18201E; }
+    .swatch-meta { padding: 13px 15px; }
+    .swatch-meta strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--ink-primary); margin-bottom: 3px; }
+    .swatch-meta span { font-size: 12px; color: var(--ink-muted); line-height: 1.5; display: block; }
+    .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .logo-board { padding: 34px 28px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+    .logo-board img { height: 58px; width: auto; }
+    .typo-table { display: grid; gap: 12px; }
+    .typo-row { display: grid; grid-template-columns: 200px 1fr 240px; align-items: center; gap: 20px; padding: 18px 22px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-hairline); }
+  </style>
+</head>
+<body>
+  <div class="ambient-hills"></div>
+  <div class="spec-wrap">
+    <header class="top-header" style="margin-bottom:28px">
+      <div class="brand-lockup" onclick="location.href='./index.html'">
+        <img class="brand-logo" src="./assets/logo-primary.png" alt="龙门石窟研究院" />
+        <div class="brand-divider"></div>
+        <div class="brand-titles">
+          <div class="brand-title-main">
+            <span>龙门石窟数字保护实验室</span>
+            <span class="sep">/</span>
+            <span>统一视觉设计规范 (Design System)</span>
+          </div>
+          <div class="brand-title-sub">AESTHETIC DIRECTION · 「石韵黛青 · 鎏金素笺」</div>
+        </div>
+      </div>
+      <a class="btn-primary" style="text-decoration:none" href="./index.html">进入交互演示大屏 →</a>
+    </header>
+
+    <div class="glass-panel">
+      <span class="section-eyebrow">DESIGN PHILOSOPHY</span>
+      <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--brand-primary);margin:10px 0">石韵黛青 · 鎏金素笺 — 博物级东方石刻数字美学</h2>
+      <p style="font-size:14.5px;color:var(--ink-secondary);line-height:1.9;max-width:980px">
+        摒弃传统政企大屏常见的刺眼荧光蓝或浑浊草绿，本体系提取龙门石窟伊河石灰岩温润浅米（素笺）、唐代青瓷与古铜氧化质感（黛松青）、盛唐造像金箔余韵（鎏金古铜）以及龙门石窟研究院官方印章朱砂（龙门印朱），构建端庄克制、国际博物馆级的高级色彩秩序；并彻底统一全站五大版块及 32 个子页面的页眉结构、中英文字体规范与交互组件语言。
+      </p>
+    </div>
+
+    <section class="spec-section">
+      <div class="section-title-bar">
+        <span class="accent-bar"></span>
+        <h3>一、核心色彩体系</h3>
+        <span class="en-tag">UNIFIED LUXURY COLOR TOKENS</span>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#1E3A36"><span class="swatch-hex">#1E3A36</span></div>
+          <div class="swatch-meta"><strong>黛松青 · 主品牌色</strong><span>导航激活态、主按钮、核心大标题与书法标识主色，沉稳学术。</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#A87F49"><span class="swatch-hex">#A87F49</span></div>
+          <div class="swatch-meta"><strong>鎏金古铜 · 尊贵点缀</strong><span>选中下划线、英文副标、比例标尺与滑块描边，提升画面精致度。</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#9E4438"><span class="swatch-hex">#9E4438</span></div>
+          <div class="swatch-meta"><strong>龙门印朱 · 文化印记</strong><span>承袭研究院原标志印章色，克制用于印章、序列徽标与必填强调。</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#F5F2EC;border-bottom:1px solid #E5DFD3"><span class="swatch-hex">#F5F2EC</span></div>
+          <div class="swatch-meta"><strong>宣石素笺 · 温润底色</strong><span>4K 大屏长时间观看不刺眼，完美衬托石窟造像与文物原真色彩。</span></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#141B1A"><span class="swatch-hex">#141B1A</span></div>
+          <div class="swatch-meta"><strong>玄石暗幕 · 展陈视窗</strong><span>用于三维模型、菩提树光效动画与纹饰数据库，营造博物馆聚光感。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section">
+      <div class="section-title-bar">
+        <span class="accent-bar"></span>
+        <h3>二、龙门石窟研究院 Logo 配色适配方案</h3>
+        <span class="en-tag">OFFICIAL LOGO RECOLORING SYSTEM</span>
+      </div>
+      <div class="logo-grid">
+        <div class="logo-board" style="background:#F5F2EC">
+          <img src="./assets/logo-primary.png" alt="标准双色版" />
+          <div>
+            <strong style="font-family:var(--font-serif);color:var(--brand-primary);display:block">浅底标准版 · 黛青书法 + 印朱篆章</strong>
+            <span style="font-size:12px;color:var(--ink-muted)">用于全站主顶栏（素笺背景），兼顾品牌庄重感与研究院印章辨识度</span>
+          </div>
+        </div>
+        <div class="logo-board" style="background:#141B1A;border-color:rgba(203,176,130,0.3)">
+          <img src="./assets/logo-light.png" alt="暗底暖金版" />
+          <div>
+            <strong style="font-family:var(--font-serif);color:#FAF6EE;display:block">暗底尊享版 · 象牙白 + 鎏金印章</strong>
+            <span style="font-size:12px;color:rgba(244,240,232,0.68)">用于纹饰图案智能数据库、沉浸展陈与深色弹窗页眉</span>
+          </div>
+        </div>
+        <div class="logo-board" style="background:#FAF8F4">
+          <img src="./assets/logo-gold.png" alt="单色鎏金版" />
+          <div>
+            <strong style="font-family:var(--font-serif);color:var(--brand-gold);display:block">单色鎏金版 · 专版水印 / 证书徽记</strong>
+            <span style="font-size:12px;color:var(--ink-muted)">用于数字资源归档凭证、展陈暗纹与衍生文创规范</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section">
+      <div class="section-title-bar">
+        <span class="accent-bar"></span>
+        <h3>三、统一字体体系</h3>
+        <span class="en-tag">TYPOGRAPHY HIERARCHY</span>
+      </div>
+      <div class="typo-table">
+        <div class="typo-row">
+          <div><strong>展示主标题</strong><div style="font-size:12px;color:var(--ink-muted)">Display Serif</div></div>
+          <div style="font-family:var(--font-serif);font-size:32px;font-weight:600;letter-spacing:0.12em;color:var(--brand-primary)">龙门石窟数字保护实验室</div>
+          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Serif SC · 32–40px · SemiBold · +0.10em</div>
+        </div>
+        <div class="typo-row">
+          <div><strong>版块与专题标题</strong><div style="font-size:12px;color:var(--ink-muted)">Section Serif</div></div>
+          <div style="font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:0.06em;color:var(--ink-primary)">流散文物复位研究 · 残损文物复原研究</div>
+          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Serif SC · 18–22px · SemiBold · +0.06em</div>
+        </div>
+        <div class="typo-row">
+          <div><strong>正文与交互控件</strong><div style="font-size:12px;color:var(--ink-muted)">UI Humanist Sans</div></div>
+          <div style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-secondary)">构建“采集—处理—存储—研究—应用”全流程数字化保护体系，实现千年石刻艺术永续传承。</div>
+          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Sans SC / PingFang · 13.5–14.5px · LH 1.85</div>
+        </div>
+        <div class="typo-row">
+          <div><strong>英文副标与资产编号</strong><div style="font-size:12px;color:var(--ink-muted)">Editorial & Technical</div></div>
+          <div>
+            <div style="font-family:var(--font-en-serif);font-size:15px;letter-spacing:0.22em;color:var(--brand-gold)">LONGMEN GROTTOES DIGITAL CONSERVATION LABORATORY</div>
+            <div style="font-family:var(--font-tech);font-size:13px;color:var(--brand-primary);margin-top:4px;font-variant-numeric:tabular-nums">LMGK-IMG-0001 · LY-DEM-001 · DSA-202501180026</div>
+          </div>
+          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Cormorant Garamond + Inter (tabular-nums)</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
