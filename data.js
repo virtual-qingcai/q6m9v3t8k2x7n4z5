@@ -64,7 +64,7 @@ window.LONGMEN_DATA = {
       target: { view: 'projects' }
     },
     {
-      title: '探源计划',
+      title: '探元计划',
       img: './assets/home-featured-exploration.jpg',
       target: { view: 'outcomes', topic: 'damaged', sub: 'highlights' }
     },

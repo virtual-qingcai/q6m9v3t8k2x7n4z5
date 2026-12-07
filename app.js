@@ -195,7 +195,7 @@
           <div class="brand-divider"></div>
           <div class="brand-titles">
             <small>龙门石窟数字化保护实验室</small>
-            <strong>龙门石窟数据底座综合展示平台</strong>
+            <strong>龙门石窟数据底座综合平台</strong>
           </div>
         </div>
         <div class="header-actions">
@@ -332,6 +332,7 @@
               </div>
               <div class="featured-body">
                 <div class="featured-body-left">
+                  <span class="featured-bar" aria-hidden="true"></span>
                   <div class="featured-title">${f.title}</div>
                 </div>
                 <span class="circle-arrow">${ICONS.arrowRight}</span>

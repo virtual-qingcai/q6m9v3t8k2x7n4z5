@@ -3891,6 +3891,12 @@ body {
     linear-gradient(0deg, rgb(11 25 26 / 64%), transparent 57%);
 }
 
+.app-shell--home .home-hero-card[data-nav="lab-overview"] .home-hero-scrim {
+  background:
+    linear-gradient(90deg, rgb(11 25 26 / 20%), transparent 65%),
+    linear-gradient(0deg, rgb(11 25 26 / 46%), transparent 49%);
+}
+
 .home-stage .home-hero-content {
   position: absolute;
   inset: 0;
@@ -3998,15 +4004,42 @@ body {
 .home-stage .ribbon-connector { flex-basis: clamp(12px, 4vw, 78px); background: linear-gradient(90deg, #c0cdcc, var(--portal-accent)); }
 .home-stage .ribbon-connector::after { border-color: var(--portal-accent); }
 
-.home-stage .home-featured-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.home-stage .featured-card { border-radius: 10px; }
-.home-stage .featured-thumb { height: auto; aspect-ratio: 2 / 1; }
-.app-shell--home .home-stage .featured-body { background: var(--portal-accent-dark); padding: 10px 12px; }
-.app-shell--home .home-stage .featured-title {
-  color: #fff;
-  font: 700 clamp(13px, 1.25vw, 21px)/1.38 var(--font-sans);
+.home-stage .home-featured-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 26px);
 }
-.app-shell--home .home-stage .featured-card .circle-arrow { color: #eef9f7; border-color: #a9c3c0; background: transparent; }
+
+.home-stage .featured-card { border-radius: clamp(12px, 1vw, 20px); }
+.home-stage .featured-thumb { aspect-ratio: 16 / 9; }
+
+.app-shell--home .home-stage .featured-body {
+  background: var(--portal-surface);
+  min-height: clamp(54px, 4.2vw, 80px);
+  padding: clamp(8px, 1vw, 18px);
+  gap: 8px;
+}
+
+.app-shell--home .home-stage .featured-bar {
+  width: 4px;
+  height: clamp(20px, 2vw, 36px);
+  background: linear-gradient(180deg, var(--portal-ink), var(--portal-muted));
+}
+
+.app-shell--home .home-stage .featured-title {
+  color: var(--portal-ink);
+  font: 600 clamp(13px, 1.25vw, 23px)/1.38 var(--font-serif);
+  letter-spacing: 0;
+}
+
+.home-stage .featured-card .circle-arrow {
+  width: clamp(25px, 2.15vw, 42px);
+  height: clamp(25px, 2.15vw, 42px);
+}
+
+.home-stage .featured-card .circle-arrow svg {
+  width: clamp(13px, 1.15vw, 22px);
+  height: auto;
+}
 
 .home-help-list dt { margin-top: 12px; font-weight: 700; }
 .home-help-list dt:first-child { margin-top: 0; }
