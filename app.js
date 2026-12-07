@@ -43,22 +43,49 @@
     palette: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
   };
 
+  /* ---------- Theme Metadata & Resolution (6 Curated Schemes) ---------- */
+  const THEMES = {
+    neutral:   { id: 'neutral',   group: 'new',     label: '素灰玄石', sub: '中性色 · 建筑静奢', dot: '#242527', chips: ['#242527', '#78736A', '#F1F0ED'], logo: './assets/logo-neutral.png' },
+    morandi:   { id: 'morandi',   group: 'new',     label: '雾蓝陶灰', sub: '莫兰迪 · 低饱和雅境', dot: '#4E606E', chips: ['#4E606E', '#9B8579', '#ECE8E2'], logo: './assets/logo-morandi.png' },
+    song:      { id: 'song',      group: 'new',     label: '宋韵靛青', sub: '传统色 · 靛青月白藕荷', dot: '#2B445E', chips: ['#2B445E', '#7C6E7C', '#EEF1F5'], logo: './assets/logo-song.png' },
+    stone:     { id: 'stone',     group: 'classic', label: '石韵黛青', sub: '博物雅境 · 黛青鎏金', dot: '#1E3A36', chips: ['#1E3A36', '#A87F49', '#F5F2EC'], logo: './assets/logo-primary.png' },
+    classical: { id: 'classical', group: 'classic', label: '丹陛古韵', sub: '盛唐古典 · 丹朱泥金', dot: '#7B2B24', chips: ['#7B2B24', '#B0823E', '#F2EAE0'], logo: './assets/logo-classical.png' },
+    tech:      { id: 'tech',      group: 'classic', label: '玄穹科技', sub: '暗境智算 · 蓝金星石', dot: '#38BDF8', chips: ['#070D16', '#165578', '#38BDF8'], logo: './assets/logo-tech.png' }
+  };
+
+  function resolveInitialTheme() {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('theme');
+    if (fromUrl && THEMES[fromUrl]) return fromUrl;
+    if (window.INITIAL_THEME && THEMES[window.INITIAL_THEME]) return window.INITIAL_THEME;
+    try {
+      const saved = localStorage.getItem('longmen_ui_theme');
+      if (saved && THEMES[saved]) return saved;
+    } catch (_) {}
+    return 'neutral';
+  }
+
   /* ---------- Application State ---------- */
   const state = {
+    theme: resolveInitialTheme(),
+    themeMenuOpen: false,
     view: 'home',                // home | lab-overview | workflow | repository | projects | outcomes | security
     homeActiveMod: 0,
     activeLab: '2d',
     wfStage: 'collect',          // collect | database | research | application
     wfCollectActive: 0,
     wfOpenMethods: [0, 1, 2, 3],
-    bodhiBloomed: true,
-    bodhiActiveNode: 'protection',
+    bodhiGrown: false,
+    bodhiVideoUrl: '',           // Optional custom local MP4 objectURL
+    bodhiVideoPlaying: false,
+    bodhiPhaseText: '点击底部「文物数字保护」启动光粒子生长',
+    bodhiActiveCat: 'protection',
+    bodhiActiveLeaf: null,
     repoCategory: null,          // null = 4-pillar landing | grotto | dispersed | collection | literature
     repoQuery: '',
     outcomeTopic: 'dispersed',   // dispersed | damaged | microtrace
     outcomeSub: 'overview',      // overview | highlights | archives | database
     dispersedPage: 0,            // 0..3 offset for 7 cases
-    dispersedPinned: 1,          // highlight one open drawer initially like mockup
     patternQuery: '',
     patternNav: '首页',
     secTab: 'usage',             // usage | trace | backup
@@ -78,6 +105,9 @@
     usageDownloaded: false,
     usageResult: '已完成馆内讲解展示，达到预期应用效果。',
     usageDisposal: '销毁',
+    usageQuery: '',
+    traceQuery: '',
+    backupQuery: '',
     traceIdx: 0,
     backupIdx: 0,
     modalData: null,
@@ -86,6 +116,31 @@
   };
 
   /* ---------- Navigation Helpers ---------- */
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function workbenchUrl(path) {
+    const configured = window.LONGMEN_DEPLOYMENT?.workbenchOrigin;
+    if (configured) {
+      try {
+        const workbench = new URL(configured);
+        if (['http:', 'https:'].includes(workbench.protocol) && !workbench.username && !workbench.password) {
+          return new URL(path, workbench.origin).href;
+        }
+      } catch {
+        // Use the standard deployment layout if the configured origin is invalid.
+      }
+    }
+
+    const screen = new URL(window.location.href);
+    if (screen.protocol === 'file:') return new URL(path, 'http://localhost:5174').href;
+    if (['5175', '5176', '5185'].includes(screen.port)) screen.port = '5174';
+    return new URL(path, screen).href;
+  }
+
   function navigate(next) {
     if (typeof next === 'string') {
       state.view = next;
@@ -118,8 +173,12 @@
     `;
   }
 
+  const boundCompareSliders = new WeakSet();
+
   function bindCompareSliders(root) {
     root.querySelectorAll('[data-compare-slider]').forEach((el) => {
+      if (boundCompareSliders.has(el)) return;
+      boundCompareSliders.add(el);
       let dragging = false;
       const update = (clientX) => {
         const rect = el.getBoundingClientRect();
@@ -142,10 +201,25 @@
   /* ---------- Render Header & Module Nav ---------- */
   function renderHeader() {
     const showModuleNav = state.view !== 'home' && state.view !== 'workflow';
+    const curTheme = THEMES[state.theme] || THEMES.neutral;
+    const allThemes = Object.values(THEMES);
+    const renderItem = (t) => `
+      <button class="theme-menu-item ${state.theme === t.id ? 'active' : ''}" data-set-theme="${t.id}">
+        <span class="theme-menu-left">
+          <span class="theme-swatch-dot" style="background:${t.dot}"></span>
+          <span>
+            <span class="theme-menu-name">${t.label}</span>
+            <span class="theme-menu-desc">${t.sub}</span>
+          </span>
+        </span>
+        <span class="theme-mini-chips">${t.chips.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
+      </button>
+    `;
+
     return `
       <header class="top-header">
         <div class="brand-lockup" data-action="go-home" title="返回平台首页">
-          <img class="brand-logo" src="./assets/logo-primary.png" alt="龙门石窟研究院 Longmen Grottoes Academy" />
+          <img class="brand-logo" src="${curTheme.logo}" alt="龙门石窟研究院 Longmen Grottoes Academy" />
           <div class="brand-divider"></div>
           <div class="brand-titles">
             <div class="brand-title-main">
@@ -157,9 +231,25 @@
           </div>
         </div>
         <div class="header-actions">
-          <a class="spec-link-btn" href="./design-system.html" target="_blank" title="查看统一视觉设计规范">
+          <div class="theme-dropdown-wrap">
+            <button class="theme-dropdown-trigger" data-action="toggle-theme-menu" title="切换视觉色系方案">
+              <span class="theme-swatch-dot" style="background:${curTheme.dot}"></span>
+              <span>风格：${curTheme.label}</span>
+              ${ICONS.chevronDown}
+            </button>
+            ${
+              state.themeMenuOpen
+                ? `
+              <div class="theme-dropdown-menu" onclick="event.stopPropagation()">
+                ${allThemes.map(renderItem).join('')}
+              </div>
+            `
+                : ''
+            }
+          </div>
+          <a class="spec-link-btn" href="./design-system.html?theme=${state.theme}" target="_blank" title="查看全部 6 套视觉设计规范对照">
             ${ICONS.palette}
-            <span>设计规范</span>
+            <span>六套规范</span>
           </a>
           <div class="header-action-sep"></div>
           <button class="icon-btn ${state.view === 'home' ? 'active' : ''}" data-action="go-home" title="平台首页">
@@ -196,10 +286,12 @@
   function renderHome() {
     const activeMod = DATA.homeModules[state.homeActiveMod] || DATA.homeModules[0];
     return `
-      <section class="view-stage">
+      <section class="view-stage home-stage">
         <div class="home-grid-top">
           <div class="home-hero-card" data-nav="${activeMod.id}">
-            <img class="home-hero-bg" src="${activeMod.heroImg}" alt="${activeMod.title}" />
+            ${DATA.homeModules.map((module, index) => `
+              <img class="home-hero-bg${index === state.homeActiveMod ? ' active' : ''}" src="${module.heroImg}" alt="" />
+            `).join('')}
             <div class="home-hero-scrim"></div>
             <div class="home-hero-content">
               <div class="hero-badge-row">
@@ -295,10 +387,14 @@
   }
 
   /* ---------- VIEW 1: 实验室总览 ---------- */
+  function renderLabEquipment(lab) {
+    return lab.equipment.map((eq) => `<span class="spec-tag">${eq}</span>`).join('');
+  }
+
   function renderLabOverview() {
     const lab = DATA.labs.find((l) => l.id === state.activeLab) || DATA.labs[0];
     return `
-      <section class="view-stage">
+      <section class="view-stage lab-overview-stage">
         <div class="lab-overview-header">
           <div>
             <div class="lab-main-heading">
@@ -313,7 +409,7 @@
           <div class="lab-kpi-strip">
             <div class="lab-kpi"><strong>1,067 m²</strong><span>实验室建设面积</span></div>
             <div class="lab-kpi"><strong>6 大空间</strong><span>全流程科研单元</span></div>
-            <div class="lab-kpi"><strong>500 TB+</strong><span>文物数据存储底座</span></div>
+            <div class="lab-kpi"><strong>200 TB+</strong><span>可扩展存储底座</span></div>
           </div>
         </div>
 
@@ -322,11 +418,11 @@
             ${DATA.labs
               .map(
                 (item) => `
-              <button class="lab-tab-btn ${item.id === lab.id ? 'active' : ''}" data-lab-id="${item.id}">
+              <button class="lab-tab-btn ${item.id === lab.id ? 'active' : ''}" data-lab-id="${item.id}" aria-pressed="${item.id === lab.id}">
                 <span class="lab-tab-icon">${ICONS[item.icon]}</span>
                 <span>
                   <span class="lab-tab-name">${item.name}</span>
-                  <span class="lab-tab-sub">${item.num} · ${item.en.split(' ')[0]}</span>
+                  <span class="lab-tab-sub">${item.num} · ${item.shortEn}</span>
                 </span>
               </button>
             `
@@ -335,8 +431,10 @@
           </div>
 
           <div class="lab-stage-frame">
-            <img src="${lab.img}" alt="${lab.name}" />
-            <div class="lab-stage-caption">${lab.caption}</div>
+            ${DATA.labs.map((item) => `
+              <img class="lab-stage-image${item.id === lab.id ? ' active' : ''}" data-lab-image="${item.id}"
+                src="${item.img}" alt="${item.name}" aria-hidden="${item.id !== lab.id}" />
+            `).join('')}
           </div>
 
           <div class="lab-detail-panel">
@@ -349,7 +447,7 @@
               <div class="lab-equip-box">
                 <div class="lab-equip-label">核心实验装备与能力</div>
                 <div class="tag-cloud">
-                  ${lab.equipment.map((eq) => `<span class="spec-tag">${eq}</span>`).join('')}
+                  ${renderLabEquipment(lab)}
                 </div>
               </div>
             </div>
@@ -398,27 +496,29 @@
         <div class="section-title-bar">
           <span class="accent-bar"></span>
           <h3>五类核心采集作业</h3>
-          <span class="en-tag">CLICK CARD TO INSPECT METHODOLOGY</span>
+          <span class="en-tag">点击卡片查看详情</span>
         </div>
         <div class="collect-grid">
           ${d.types
             .map(
-              (t, idx) => `
-            <article class="collect-card hover-parent ${state.wfCollectActive === idx ? 'active' : ''}" data-wf-collect="${idx}">
+              (t, index) => `
+            <article class="collect-card hover-parent">
               <div class="collect-thumb">
-                <img src="${t.img}" alt="${t.title}" />
+                <img src="${t.img}" alt="" />
                 <div class="collect-overlay-info">${t.desc}</div>
               </div>
               <div class="collect-foot">
                 <div style="display:flex;align-items:center;gap:9px">
                   <span class="featured-bar"></span>
                   <div>
-                    <h4>${t.title}</h4>
+                    <h4 id="collect-title-${index}">${t.title}</h4>
                     <span>${t.sub}</span>
                   </div>
                 </div>
                 <span class="circle-arrow">${ICONS.arrowRight}</span>
               </div>
+              <button type="button" class="collect-card-opener" data-open-modal="collect" data-item-id="${index}"
+                aria-haspopup="dialog" aria-labelledby="collect-title-${index}"></button>
             </article>
           `
             )
@@ -427,6 +527,7 @@
       `;
     } else if (state.wfStage === 'database') {
       const d = DATA.workflow.database;
+      const resourcesHref = escapeHtml(workbenchUrl('/resources'));
       bodyHTML = `
         <div class="wf-hero-split">
           <div class="wf-hero-media">
@@ -447,9 +548,9 @@
         <div class="home-featured-grid">
           ${d.platforms
             .map(
-              (p, idx) => `
-            <article class="featured-card" data-wf-platform="${idx}">
-              <div class="featured-thumb"><img src="${p.img}" alt="${p.title}" /></div>
+              (p) => `
+            <a class="featured-card workbench-card-link" href="${resourcesHref}" target="_blank" rel="noopener">
+              <div class="featured-thumb"><img src="${p.img}" alt="" /></div>
               <div class="featured-body">
                 <div class="featured-body-left">
                   <span class="featured-bar"></span>
@@ -460,7 +561,7 @@
                 </div>
                 <span class="circle-arrow">${ICONS.arrowRight}</span>
               </div>
-            </article>
+            </a>
           `
             )
             .join('')}
@@ -483,147 +584,175 @@
         <div class="section-title-bar">
           <span class="accent-bar"></span>
           <h3>数字技术与研究应用</h3>
-          <span class="en-tag">CLICK TITLE TO EXPAND / COLLAPSE</span>
+          <span class="en-tag">HOVER CARD TO VIEW DETAILS</span>
         </div>
         <div class="research-methods-grid">
           ${d.methods
-            .map((m, idx) => {
-              const isOpen = state.wfOpenMethods.includes(idx);
-              return `
-              <article class="method-card ${isOpen ? 'open' : ''}">
-                <div class="method-thumb"><img src="${m.img}" alt="${m.title}" /></div>
-                <div class="method-header" data-toggle-method="${idx}">
-                  <div>
-                    <h4>${m.title}</h4>
-                    <p>${m.sub}</p>
-                  </div>
-                  <span class="method-chevron">${ICONS.chevronDown}</span>
+            .map(
+              (m) => `
+              <article class="collect-card hover-parent">
+                <div class="collect-thumb" style="aspect-ratio:16/10">
+                  <img src="${m.img}" alt="${m.title}" />
+                  <div class="collect-overlay-info">${m.desc}</div>
                 </div>
-                ${isOpen ? `<div class="method-body">${m.desc}</div>` : ''}
+                <div class="collect-foot">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                    <span class="featured-bar"></span>
+                    <div style="min-width:0">
+                      <h4>${m.title}</h4>
+                      <span>${m.sub}</span>
+                    </div>
+                  </div>
+                  <span class="circle-arrow">${ICONS.arrowRight}</span>
+                </div>
               </article>
-            `;
-            })
+            `
+            )
             .join('')}
         </div>
       `;
     } else {
       const d = DATA.workflow.application;
-      const activeNode = d.nodes.find((n) => n.id === state.bodhiActiveNode) || d.nodes[0];
-      const bloomed = state.bodhiBloomed;
+      const activeCat = d.categories.find((c) => c.id === state.bodhiActiveCat) || d.categories[0];
+      const allLeaves = d.categories.flatMap((c) => c.leaves.map((l) => ({ ...l, catId: c.id, catLabel: c.label })));
+      const activeLeaf = state.bodhiActiveLeaf ? allLeaves.find((l) => l.id === state.bodhiActiveLeaf) : null;
+
+      /* 5 Main Clickable Domain Medallions + 23 Organic Leaf Badges covering the ENTIRE lush canopy */
+      const domainPos = {
+        protection:  { left: '12%', top: '43%', delay: '1.55s' },
+        research:    { left: '19%', top: '18%', delay: '2.05s' },
+        showcase:    { left: '50%', top: '9%',  delay: '2.35s' },
+        management:  { left: '79%', top: '17%', delay: '2.05s' },
+        archaeology: { left: '88%', top: '43%', delay: '1.55s' }
+      };
+
+      const leafCoords = {
+        // 保护 (4)
+        'l-p1': { left: '17%', top: '54%' },
+        'l-p2': { left: '25%', top: '46%' },
+        'l-p3': { left: '30%', top: '56%' },
+        'l-p4': { left: '36%', top: '44%' },
+        // 综合研究 (4)
+        'l-r1': { left: '28%', top: '24%' },
+        'l-r2': { left: '18%', top: '31%' },
+        'l-r3': { left: '34%', top: '34%' },
+        'l-r4': { left: '34%', top: '15%' },
+        // 展示·传承·活化 (7)
+        'l-s1': { left: '41%', top: '19%' },
+        'l-s2': { left: '43%', top: '29%' },
+        'l-s3': { left: '52%', top: '29%' },
+        'l-s4': { left: '50%', top: '19%' },
+        'l-s5': { left: '59%', top: '19%' },
+        'l-s6': { left: '61%', top: '28%' },
+        'l-s7': { left: '50%', top: '38%' },
+        // 管理 (4)
+        'l-m1': { left: '69%', top: '22%' },
+        'l-m2': { left: '67%', top: '34%' },
+        'l-m3': { left: '80%', top: '27%' },
+        'l-m4': { left: '77%', top: '36%' },
+        // 考古 (4)
+        'l-a1': { left: '65%', top: '45%' },
+        'l-a2': { left: '75%', top: '47%' },
+        'l-a3': { left: '71%', top: '56%' },
+        'l-a4': { left: '83%', top: '55%' }
+      };
+
+      const videoSrc = state.bodhiVideoUrl || './assets/bodhi-tree-growth.mp4';
+
       bodyHTML = `
         <div class="bodhi-stage-grid">
-          <div class="bodhi-canvas-wrap">
-            <svg class="bodhi-svg" viewBox="0 0 900 540" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#F0D9A8" stop-opacity="0.95"/>
-                  <stop offset="55%" stop-color="#CBB082" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="#CBB082" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="trunkGrad" x1="0" y1="1" x2="0" y2="0">
-                  <stop offset="0%" stop-color="#E5C68A"/>
-                  <stop offset="55%" stop-color="#C8A262"/>
-                  <stop offset="100%" stop-color="#7EA68C"/>
-                </linearGradient>
-                <filter id="glowFilter" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="4" result="blur"/>
-                  <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-              </defs>
+          <div class="bodhi-video-stage ${state.bodhiGrown ? 'is-grown' : ''} ${state.bodhiVideoPlaying ? 'has-video-playing' : ''}" id="bodhiStage">
+            <!-- Resting dark moonlit stone Bodhi frame -->
+            <img class="bodhi-layer" src="./assets/bodhi-cg-dormant.jpg" alt="龙门石窟数字化菩提树（待唤醒）" />
+            <img class="bodhi-layer bodhi-layer--lit" src="./assets/bodhi-cg-bloomed.jpg" alt="" />
+            <canvas id="bodhiFxCanvas" class="bodhi-fx-canvas" aria-hidden="true"></canvas>
+            <!-- Optional Native MP4 Video Layer (auto-plays if user imports local MP4) -->
+            <video id="bodhiNativeVideo" class="bodhi-native-video" src="${videoSrc}" playsinline preload="metadata"></video>
+            <div class="bodhi-vignette"></div>
 
-              <!-- Subtle sacred mandala halo behind Bodhi canopy -->
-              <circle cx="450" cy="235" r="195" fill="none" stroke="rgba(203,176,130,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
-              <circle cx="450" cy="235" r="145" fill="none" stroke="rgba(203,176,130,0.10)" stroke-width="1"/>
-              <circle cx="450" cy="458" r="110" fill="url(#goldGlow)" opacity="${bloomed ? '0.62' : '0.22'}"/>
+            <!-- Top Overlay Bar: Live Stage Status & Optional Local MP4 Loader -->
+            <div class="bodhi-stage-topbar">
+              <div class="bodhi-status-pill">
+                <span class="bodhi-status-dot"></span>
+                <span id="bodhiStatusText">${escapeHtml(state.bodhiPhaseText)}</span>
+              </div>
+              <label class="bodhi-upload-btn" title="如已有成片 MP4，可直接导入在舞台中实时预览">
+                ${ICONS.play}
+                <span>${state.bodhiVideoUrl ? '已载入本地视频 · 更换' : '导入视频预览 (.mp4)'}</span>
+                <input id="bodhiVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime" style="display:none" />
+              </label>
+            </div>
 
-              <!-- Luminous Data Roots (数据为根) -->
-              <g filter="url(#glowFilter)">
-                ${[
-                  'M450 448 C 410 468, 320 470, 175 495',
-                  'M450 448 C 420 478, 350 492, 260 518',
-                  'M450 448 C 480 478, 550 492, 645 518',
-                  'M450 448 C 490 468, 580 470, 725 495',
-                  'M450 448 C 445 480, 420 505, 390 525',
-                  'M450 448 C 455 480, 480 505, 515 525'
-                ]
-                  .map(
-                    (path) => `
-                  <path class="bodhi-path" d="${path}" stroke="#E5C68A" stroke-width="2.2"
-                    stroke-dasharray="360" stroke-dashoffset="${bloomed ? 0 : 360}" opacity="${bloomed ? 0.85 : 0.25}"/>
-                `
-                  )
-                  .join('')}
-              </g>
-
-              <!-- Trunk & 5 Main Golden Branches -->
-              <g filter="url(#glowFilter)">
-                <path class="bodhi-path" d="M450 452 C 448 390, 446 340, 450 285"
-                  stroke="url(#trunkGrad)" stroke-width="14" stroke-dasharray="220" stroke-dashoffset="${bloomed ? 0 : 220}"/>
-                <path class="bodhi-path" d="M448 335 C 390 315, 320 295, 245 256"
-                  stroke="url(#trunkGrad)" stroke-width="6.5" stroke-dasharray="320" stroke-dashoffset="${bloomed ? 0 : 320}"/>
-                <path class="bodhi-path" d="M449 300 C 410 245, 380 200, 345 162"
-                  stroke="url(#trunkGrad)" stroke-width="5.5" stroke-dasharray="280" stroke-dashoffset="${bloomed ? 0 : 280}"/>
-                <path class="bodhi-path" d="M452 295 C 490 245, 525 200, 565 162"
-                  stroke="url(#trunkGrad)" stroke-width="5.5" stroke-dasharray="280" stroke-dashoffset="${bloomed ? 0 : 280}"/>
-                <path class="bodhi-path" d="M453 320 C 520 295, 585 280, 655 256"
-                  stroke="url(#trunkGrad)" stroke-width="6" stroke-dasharray="320" stroke-dashoffset="${bloomed ? 0 : 320}"/>
-                <path class="bodhi-path" d="M454 358 C 515 352, 568 352, 615 348"
-                  stroke="url(#trunkGrad)" stroke-width="5.5" stroke-dasharray="260" stroke-dashoffset="${bloomed ? 0 : 260}"/>
-              </g>
-
-              <!-- Interactive Bodhi Leaf Nodes -->
-              ${d.nodes
-                .map((n) => {
-                  const isSel = n.id === activeNode.id;
+            <!-- 5 Main Clickable Domains + 23 Full-Canopy Leaf Badges (Bloom after particles reach leaves!) -->
+            <div class="bodhi-hotspots-layer">
+              ${d.categories
+                .map((cat) => {
+                  const dp = domainPos[cat.id];
+                  const isCatActive = activeCat.id === cat.id;
+                  const leavesHTML = cat.leaves
+                    .map((lf, li) => {
+                      const lp = leafCoords[lf.id];
+                      const yNum = parseFloat(lp.top);
+                      // Leaves bloom AFTER golden particles travel up the branches (2.2s -> 3.3s)
+                      const delay = (0.15 + Math.max(0, (60 - yNum) / 52) * 0.95 + li * 0.04).toFixed(2);
+                      const isLeafSel = activeLeaf && activeLeaf.id === lf.id;
+                      return `<button class="bodhi-leaf-pill ${isCatActive ? 'in-active-cat' : ''} ${isLeafSel ? 'active' : ''}"
+                        style="left:${lp.left};top:${lp.top};--hd:${delay}s"
+                        data-bodhi-leaf="${lf.id}" data-bodhi-cat="${cat.id}">${lf.lines.join('')}</button>`;
+                    })
+                    .join('');
                   return `
-                  <g class="bodhi-leaf-node" data-bodhi-node="${n.id}" opacity="${bloomed ? 1 : 0.12}">
-                    <ellipse cx="${n.x}" cy="${n.y}" rx="68" ry="34"
-                      fill="${isSel ? 'rgba(168,127,73,0.34)' : 'rgba(30,58,54,0.82)'}"
-                      stroke="${isSel ? '#F0D9A8' : '#CBB082'}" stroke-width="${isSel ? 2.2 : 1.3}"/>
-                    <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="#FAF6EE"
-                      font-family="Noto Serif SC, serif" font-size="16" font-weight="600" letter-spacing="2">${n.label}</text>
-                    ${n.sub
-                      .map((tag, ti) => {
-                        const tx = n.x + (ti === 0 ? -74 : 74);
-                        const ty = n.y + (ti === 0 ? -42 : 46);
-                        return `
-                        <g opacity="${bloomed ? 0.92 : 0}">
-                          <rect x="${tx - 38}" y="${ty - 13}" width="76" height="24" rx="12"
-                            fill="rgba(244,240,232,0.14)" stroke="rgba(203,176,130,0.5)" stroke-width="1"/>
-                          <text x="${tx}" y="${ty + 3}" text-anchor="middle" fill="#E9D6B0"
-                            font-family="Noto Sans SC, sans-serif" font-size="11.5">${tag}</text>
-                        </g>
-                      `;
-                      })
-                      .join('')}
-                  </g>
-                `;
+                    ${leavesHTML}
+                    <button class="bodhi-domain-node ${isCatActive ? 'active' : ''}"
+                      style="left:${dp.left};top:${dp.top};--hd:${(parseFloat(dp.delay) - 1.1).toFixed(2)}s"
+                      data-bodhi-cat-btn="${cat.id}">
+                      <span class="pulse-ring"></span>
+                      <span>${cat.label}</span>
+                    </button>
+                  `;
                 })
                 .join('')}
-            </svg>
+            </div>
 
+            <!-- Bottom Center Root Trigger Button ("文物数字保护") -->
             <button class="bodhi-trigger-btn" data-action="trigger-bodhi">
-              <span>数字化保护</span>
-              ${ICONS.chevronRight}
+              <span class="zh">${ICONS.spark} 文物数字保护</span>
+              <span class="en">Digital Preservation of Cultural Relics · ${state.bodhiGrown ? '点击重播光粒子生长' : '点击唤醒光粒子生长'}</span>
             </button>
           </div>
 
-          <div class="wf-hero-copy" style="justify-content:space-between">
+          <div class="wf-hero-copy" style="justify-content:space-between;padding:24px 24px">
             <div>
               <span class="section-eyebrow">STAGE 04 · APPLICATION</span>
-              <h2>${d.title}</h2>
-              <p>${d.desc}</p>
+              <h2 style="font-size:24px;margin:8px 0 10px">${d.title}</h2>
+              <p style="font-size:13px;line-height:1.8">${d.desc}</p>
+
+              <div class="bodhi-cat-chips">
+                ${d.categories
+                  .map(
+                    (c) => `<button class="bodhi-cat-chip ${activeCat.id === c.id ? 'active' : ''}" data-bodhi-cat-btn="${c.id}">${c.label}</button>`
+                  )
+                  .join('')}
+              </div>
+
               <div class="bodhi-node-card">
-                <div style="font-size:11px;letter-spacing:0.14em;color:var(--brand-gold);margin-bottom:4px">当前聚焦应用节点</div>
-                <h4>${activeNode.label} · ${activeNode.sub.join(' / ')}</h4>
-                <p>${activeNode.detail}</p>
+                <div style="font-size:11px;letter-spacing:0.12em;color:var(--brand-gold);margin-bottom:4px">
+                  ${activeLeaf ? `${activeLeaf.catLabel} · 应用叶片详情` : `五大应用枝干 · ${activeCat.en}`}
+                </div>
+                <h4>${activeLeaf ? activeLeaf.lines.join('') : activeCat.label}</h4>
+                ${activeLeaf ? `<div style="font-family:var(--font-tech);font-size:10.5px;color:var(--ink-muted);margin-bottom:6px">${activeLeaf.en}</div>` : ''}
+                <p>${activeLeaf ? activeLeaf.desc : activeCat.detail}</p>
+                ${
+                  !activeLeaf
+                    ? `<div class="tag-cloud" style="margin-top:10px">${activeCat.leaves
+                        .map((lf) => `<span class="spec-tag" style="cursor:pointer" data-bodhi-leaf="${lf.id}" data-bodhi-cat="${activeCat.id}">${lf.lines.join('')}</span>`)
+                        .join('')}</div>`
+                    : ''
+                }
               </div>
             </div>
             <div>
-              <div style="font-size:12px;color:var(--ink-muted);text-align:center;margin-bottom:8px">点击“数字化保护”重播光效生长，点击叶片查看应用详情</div>
+              <div style="font-size:11.5px;color:var(--ink-muted);text-align:center;margin-bottom:6px">支持直接替换 <code>assets/bodhi-tree-growth.mp4</code> 播放 4K CG 成片</div>
               <div class="wf-quote-footer" style="margin-top:0">—— ${d.motto} ——</div>
             </div>
           </div>
@@ -663,6 +792,7 @@
   function renderRepository() {
     const q = state.repoQuery.trim().toLowerCase();
     const showList = state.repoCategory !== null || q.length > 0;
+    const resourcesHref = escapeHtml(workbenchUrl('/resources'));
     const filtered = DATA.repository.sampleItems.filter((item) => {
       const catOk = !state.repoCategory || item.cat === state.repoCategory;
       const qOk = !q || item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.era.toLowerCase().includes(q);
@@ -671,36 +801,40 @@
     const activeCatObj = DATA.repository.categories.find((c) => c.id === state.repoCategory);
 
     return `
-      <section class="view-stage">
-        <div class="museum-page-header">
+      <section class="view-stage repo-stage-wrap">
+        <div class="repo-ambient-backdrop" aria-hidden="true">
+          <div class="repo-bg-mountains"></div>
+          <div class="repo-bg-buddha"></div>
+          <svg class="repo-bg-waves" viewBox="0 0 1600 220" preserveAspectRatio="none">
+            <path d="M0,160 C220,70 420,190 720,130 C1020,70 1280,175 1600,110 L1600,220 L0,220 Z" fill="rgba(30,58,54,0.045)"/>
+            <path d="M0,185 C290,120 560,210 910,155 C1210,108 1420,170 1600,145 L1600,220 L0,220 Z" fill="rgba(168,127,73,0.05)"/>
+          </svg>
+        </div>
+
+        <div class="museum-page-header" style="position:relative;z-index:2">
           <h1>文物数字资源库</h1>
           <div class="en-sub">DIGITAL HERITAGE REPOSITORY · LONGMEN GROTTOES</div>
           <div class="ornament-rule"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
         </div>
 
-        <div class="repo-search-bar">
-          <input id="repoSearchInput" type="text" value="${state.repoQuery}" placeholder="搜索石窟洞窟、流散造像、拓片文献或资产编号（如：古阳洞、万佛洞、LMGK）" />
+        <div class="repo-search-bar" style="position:relative;z-index:2">
+          <input id="repoSearchInput" type="text" value="${escapeHtml(state.repoQuery)}" placeholder="搜索文物资源（如：古阳洞、万佛洞、流散造像、LMGK）" />
           <button data-action="repo-search" title="检索">${ICONS.search}</button>
         </div>
 
         ${
           !showList
             ? `
-          <div class="repo-pillars-grid">
+          <div class="repo-pillars-grid" style="position:relative;z-index:2">
             ${DATA.repository.categories
               .map(
                 (c) => `
               <article class="repo-pillar ${c.heightClass}" data-repo-cat="${c.id}">
                 <img class="repo-pillar-bg" src="${c.img}" alt="${c.title}" />
-                <div class="repo-pillar-veil"></div>
-                <span class="repo-seal-index">${c.index}</span>
                 <h2 class="repo-vertical-title">${c.title}</h2>
-                <div class="repo-pillar-footer">
-                  <div>
-                    <strong>${c.count}</strong>
-                    <span>${c.en}</span>
-                  </div>
-                  <span class="circle-arrow" style="border-color:rgba(203,176,130,0.6);color:#FAF6EE">${ICONS.arrowRight}</span>
+                <div class="repo-pillar-hover-pill">
+                  <span>进入${c.title}</span>
+                  ${ICONS.arrowRight}
                 </div>
               </article>
             `
@@ -733,9 +867,10 @@
                 ? filtered
                     .map(
                       (item) => `
-                <article class="featured-card" data-open-modal="repo" data-item-id="${item.id}">
+                <a class="featured-card workbench-card-link" data-item-id="${item.id}" href="${resourcesHref}"
+                  target="_blank" rel="noopener" title="在新标签页打开工作台资源库">
                   <div class="featured-thumb">
-                    <img src="${item.img}" alt="${item.name}" />
+                    <img src="${item.img}" alt="" />
                     <span class="media-pill">${item.format}</span>
                   </div>
                   <div class="featured-body">
@@ -748,7 +883,7 @@
                     </div>
                     <span class="circle-arrow">${ICONS.arrowRight}</span>
                   </div>
-                </article>
+                </a>
               `
                     )
                     .join('')
@@ -832,10 +967,8 @@
             <button class="icon-btn" data-action="disp-prev" ${start <= 0 ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>${ICONS.chevronLeft}</button>
             <div class="carousel-grid">
               ${visible
-                .map((c, idx) => {
-                  const globalIdx = start + idx;
-                  return `
-                  <article class="case-card ${state.dispersedPinned === globalIdx ? 'pinned' : ''}" data-pin-case="${globalIdx}">
+                .map((c) => `
+                  <article class="case-card">
                     <div class="case-img-box">
                       <img src="${c.img}" alt="${c.name}" />
                       <span class="case-badge-num">${c.num} / 07</span>
@@ -847,8 +980,7 @@
                       <p>${c.loc} · ${c.type}</p>
                     </div>
                   </article>
-                `;
-                })
+                `)
                 .join('')}
             </div>
             <button class="icon-btn" data-action="disp-next" ${start >= d.cases.length - 4 ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>${ICONS.chevronRight}</button>
@@ -859,7 +991,7 @@
                 .map((p) => `<button class="page-dot ${state.dispersedPage === p ? 'active' : ''}" data-disp-page="${p}"></button>`)
                 .join('')}
             </div>
-            <span style="font-family:var(--font-tech);font-size:12.5px;color:var(--ink-muted)">悬停或点击卡片展开项目说明 · 当前展示 0${start + 1}–0${start + 4} / 07 项案例</span>
+            <span style="font-family:var(--font-tech);font-size:12.5px;color:var(--ink-muted)">鼠标悬停卡片查看项目说明 · 当前展示 0${start + 1}–0${start + 4} / 07 项案例</span>
           </div>
         `;
       } else {
@@ -934,12 +1066,16 @@
               .map(
                 (h, idx) => `
               <article class="dual-highlight-card">
-                ${sliderHTML('dmg-hl-' + idx, h.beforeImg, h.afterImg, '文物现状', '数字复原', '', 50)}
-                <div style="display:flex;flex-direction:column;justify-content:center;padding:8px 6px">
+                <div class="dual-slider-stage" style="background:${h.bg || 'var(--bg-recessed)'}">
+                  <div class="dual-slider-frame" style="aspect-ratio:${h.aspect || '1 / 1'}">
+                    ${sliderHTML('dmg-hl-' + idx, h.beforeImg, h.afterImg, '文物现状', '数字复原', '', h.initialSplit || 50)}
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:center;padding:8px 4px">
                   <span class="section-eyebrow">CASE 0${idx + 1}</span>
-                  <h3 style="font-family:var(--font-serif);font-size:19.5px;color:var(--brand-primary);margin:10px 0 6px;line-height:1.38">${h.title}</h3>
+                  <h3 style="font-family:var(--font-serif);font-size:18px;letter-spacing:0.03em;color:var(--brand-primary);margin:10px 0 6px;line-height:1.4">${h.title}</h3>
                   <div style="font-family:var(--font-tech);font-size:10.5px;letter-spacing:0.08em;color:var(--brand-gold);margin-bottom:14px">${h.en}</div>
-                  <p style="font-size:13.5px;line-height:1.85;color:var(--ink-secondary)">${h.desc}</p>
+                  <p style="font-size:13.2px;line-height:1.85;color:var(--ink-secondary)">${h.desc}</p>
                 </div>
               </article>
             `
@@ -1053,7 +1189,7 @@
               <h2>纹饰图案数据库</h2>
               <p>基于亚毫米级光度立体三维微痕模型构建 · 支持跨洞窟以图搜纹与时代脉络检索</p>
               <div class="pattern-search">
-                <input id="patternSearchInput" type="text" value="${state.patternQuery}" placeholder="搜索龙门石窟文物、洞窟、纹饰名称（如：莲花、忍冬、礼佛）..." />
+                <input id="patternSearchInput" type="text" value="${escapeHtml(state.patternQuery)}" placeholder="搜索龙门石窟文物、洞窟、纹饰名称（如：莲花、忍冬、礼佛）..." />
                 <button data-action="pattern-search">检索纹饰</button>
               </div>
             </div>
@@ -1126,17 +1262,29 @@
 
       let stepBody = '';
       if (state.usageStep === 1) {
+        const uq = state.usageQuery.trim().toLowerCase();
+        const filteredAssets = DATA.security.selectableAssets
+          .map((a, i) => ({ ...a, origIdx: i }))
+          .filter((a) => !uq || a.name.toLowerCase().includes(uq) || a.id.toLowerCase().includes(uq) || a.spec.toLowerCase().includes(uq));
         stepBody = `
-          <div class="section-title-bar">
-            <span class="accent-bar"></span>
-            <h3>① 选择数据</h3>
-            <span class="en-tag">搜索并选择需要申请调用的文物数字资源</span>
+          <div class="sec-search-row">
+            <div class="section-title-bar" style="margin-bottom:0">
+              <span class="accent-bar"></span>
+              <h3>① 选择数据</h3>
+              <span class="en-tag">搜索并选择需要申请调用的文物数字资源</span>
+            </div>
+            <div class="sec-search-bar" style="max-width:440px">
+              <input id="usageSearchInput" type="text" value="${escapeHtml(state.usageQuery)}" placeholder="搜索文物资源名称或编号（如：宾阳、飞天、LMGK）" />
+              <button data-action="usage-search">${ICONS.search} 查询</button>
+            </div>
           </div>
           <div class="selectable-asset-grid">
-            ${DATA.security.selectableAssets
-              .map(
-                (a, i) => `
-              <div class="select-asset-card ${state.usageAssetIdx === i ? 'selected' : ''}" data-select-asset="${i}">
+            ${
+              filteredAssets.length
+                ? filteredAssets
+                    .map(
+                      (a) => `
+              <div class="select-asset-card ${state.usageAssetIdx === a.origIdx ? 'selected' : ''}" data-select-asset="${a.origIdx}">
                 <img src="${a.img}" alt="${a.name}" />
                 <span class="select-check">${ICONS.check}</span>
                 <div class="select-asset-caption">
@@ -1145,8 +1293,10 @@
                 </div>
               </div>
             `
-              )
-              .join('')}
+                    )
+                    .join('')
+                : `<div style="grid-column:1/-1;padding:34px;text-align:center;color:var(--ink-muted);background:var(--bg-surface);border-radius:var(--radius-md);border:1px solid var(--border-hairline)">未找到匹配“${escapeHtml(state.usageQuery)}”的文物数字资源，请清空或更换关键词。</div>`
+            }
           </div>
           <div style="display:flex;justify-content:flex-end">
             <button class="btn-primary" data-usage-step="2">下一步：确定用途 ${ICONS.arrowRight}</button>
@@ -1179,22 +1329,22 @@
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">使用单位<span class="req">*</span></div>
-                <input class="luxury-input" data-bind="usageOrg" value="${state.usageOrg}" />
+                <input class="luxury-input" data-bind="usageOrg" value="${escapeHtml(state.usageOrg)}" />
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">使用项目<span class="req">*</span></div>
-                <input class="luxury-input" data-bind="usageProject" value="${state.usageProject}" />
+                <input class="luxury-input" data-bind="usageProject" value="${escapeHtml(state.usageProject)}" />
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">使用说明<span class="req">*</span></div>
-                <textarea class="luxury-textarea" rows="2" data-bind="usageNote">${state.usageNote}</textarea>
+                <textarea class="luxury-textarea" rows="2" data-bind="usageNote">${escapeHtml(state.usageNote)}</textarea>
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">使用期限<span class="req">*</span></div>
                 <div style="display:flex;align-items:center;gap:12px">
-                  <input class="luxury-input" type="date" data-bind="usageStart" value="${state.usageStart}" />
+                  <input class="luxury-input" type="date" data-bind="usageStart" value="${escapeHtml(state.usageStart)}" />
                   <span style="color:var(--ink-muted)">至</span>
-                  <input class="luxury-input" type="date" data-bind="usageEnd" value="${state.usageEnd}" />
+                  <input class="luxury-input" type="date" data-bind="usageEnd" value="${escapeHtml(state.usageEnd)}" />
                 </div>
               </div>
               <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:16px">
@@ -1225,7 +1375,7 @@
                 <img src="${chosenAsset.img}" alt="${chosenAsset.name}" style="height:218px" />
                 ${
                   state.usageVersionMode === 'watermark'
-                    ? `<div class="watermark-overlay-text ${state.usageWatermarkPos}">${state.usageWatermarkText || '龙门石窟 · 讲解用'}</div>`
+                    ? `<div class="watermark-overlay-text ${state.usageWatermarkPos}">${escapeHtml(state.usageWatermarkText || '龙门石窟 · 讲解用')}</div>`
                     : ''
                 }
               </div>
@@ -1253,7 +1403,7 @@
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">水印内容</div>
-                <input class="luxury-input" data-bind-live="usageWatermarkText" value="${state.usageWatermarkText}" />
+                <input class="luxury-input" data-bind-live="usageWatermarkText" value="${escapeHtml(state.usageWatermarkText)}" />
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">水印位置</div>
@@ -1284,7 +1434,7 @@
               <img src="${chosenAsset.img}" alt="${chosenAsset.name}" />
               <div class="box-foot">
                 <strong style="display:block;color:var(--ink-primary);margin-bottom:5px">${chosenAsset.name}</strong>
-                <div style="font-size:12px;color:var(--ink-secondary);line-height:1.6">用途：${state.usagePurpose} · ${state.usageOrg}<br/>规格：${state.usageSpec}</div>
+                <div style="font-size:12px;color:var(--ink-secondary);line-height:1.6">用途：${state.usagePurpose} · ${escapeHtml(state.usageOrg)}<br/>规格：${state.usageSpec}</div>
               </div>
             </div>
             <div style="padding:18px 22px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-hairline)">
@@ -1335,11 +1485,11 @@
           <div style="display:grid;grid-template-columns:280px 1fr 220px;gap:24px;align-items:center;padding:18px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-hairline)">
             <img src="${chosenAsset.img}" alt="${chosenAsset.name}" style="width:100%;height:175px;object-fit:cover;border-radius:var(--radius-sm)" />
             <div style="display:grid;gap:10px">
-              <div class="ledger-kv"><span>申请用途</span><strong>${state.usagePurpose}（${state.usageOrg}）</strong></div>
+              <div class="ledger-kv"><span>申请用途</span><strong>${state.usagePurpose}（${escapeHtml(state.usageOrg)}）</strong></div>
               <div class="ledger-kv"><span>审批状态</span><strong style="color:var(--status-ok)">✓ 已通过全部内部审批</strong></div>
               <div class="ledger-kv"><span>生成版本</span><strong>V2.1（适用级）</strong></div>
               <div class="ledger-kv"><span>图片规格</span><strong>${state.usageSpec}</strong></div>
-              <div class="ledger-kv"><span>水印信息</span><strong>含水印（${state.usageWatermarkText}）</strong></div>
+              <div class="ledger-kv"><span>水印信息</span><strong>含水印（${escapeHtml(state.usageWatermarkText)}）</strong></div>
             </div>
             <div style="text-align:center">
               <button class="btn-primary" style="width:100%;padding:14px 20px" data-action="simulate-download">
@@ -1367,13 +1517,13 @@
               <img src="${chosenAsset.img}" alt="${chosenAsset.name}" />
               <div class="box-foot">
                 <strong style="display:block;color:var(--ink-primary);margin-bottom:4px">${chosenAsset.name}</strong>
-                <div style="font-size:12px;color:var(--ink-secondary)">单位：${state.usageOrg}</div>
+                <div style="font-size:12px;color:var(--ink-secondary)">单位：${escapeHtml(state.usageOrg)}</div>
               </div>
             </div>
             <div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">使用结果<span class="req">*</span></div>
-                <textarea class="luxury-textarea" rows="2" data-bind="usageResult">${state.usageResult}</textarea>
+                <textarea class="luxury-textarea" rows="2" data-bind="usageResult">${escapeHtml(state.usageResult)}</textarea>
               </div>
               <div class="luxury-form-row">
                 <div class="form-pill-label">完成时间<span class="req">*</span></div>
@@ -1411,7 +1561,7 @@
             <div class="ledger-card">
               <h4>申请信息</h4>
               <div class="ledger-kv"><span>申请编号</span><strong>DSA-202501180026</strong></div>
-              <div class="ledger-kv"><span>使用单位</span><strong>${state.usageOrg}</strong></div>
+              <div class="ledger-kv"><span>使用单位</span><strong>${escapeHtml(state.usageOrg)}</strong></div>
               <div class="ledger-kv"><span>使用用途</span><strong>${state.usagePurpose}</strong></div>
               <div class="ledger-kv"><span>数据资源</span><strong>${chosenAsset.id}</strong></div>
               <div class="ledger-kv"><span>申请时间</span><strong>2025-01-18 10:24</strong></div>
@@ -1420,7 +1570,7 @@
               <h4>加工版本及水印</h4>
               <img src="${chosenAsset.img}" style="width:100%;height:94px;object-fit:cover;border-radius:6px;margin-bottom:10px" />
               <div class="ledger-kv"><span>加工版本</span><strong>适用级 · V1.0</strong></div>
-              <div class="ledger-kv"><span>水印状态</span><strong>已添加（${state.usageWatermarkText}）</strong></div>
+              <div class="ledger-kv"><span>水印状态</span><strong>已添加（${escapeHtml(state.usageWatermarkText)}）</strong></div>
             </div>
             <div class="ledger-card">
               <h4>审批与下载记录</h4>
@@ -1436,7 +1586,7 @@
               <div class="ledger-kv"><span>数据处置</span><strong>${state.usageDisposal}</strong></div>
               <div class="ledger-kv"><span>证明材料</span><strong>证明材料.pdf</strong></div>
             </div>
-            <div class="ledger-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#FAF8F3 0%,#EFECE4 100%)">
+            <div class="ledger-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg-recessed)">
               <div style="width:52px;height:52px;border-radius:50%;background:var(--brand-primary);color:var(--brand-gold-bright);display:flex;align-items:center;justify-content:center;margin-bottom:12px">
                 ${ICONS.check}
               </div>
@@ -1475,14 +1625,19 @@
       const rec = DATA.security.traceabilityRecords[state.traceIdx] || DATA.security.traceabilityRecords[0];
       bodyHTML = `
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-hairline)">
-            <div style="font-size:13.5px;color:var(--ink-secondary)">选择或检索文物数字资产编号，追溯版本演化、处理记录与使用去向。</div>
-            <div style="display:flex;gap:8px">
+          <div style="padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border-hairline)">
+            <div class="sec-search-row" style="margin-bottom:0">
+              <div style="font-size:13.5px;color:var(--ink-secondary)">输入资源名称或编号，查询该数字资源的版本演化、处理记录与使用去向。</div>
+              <div class="sec-search-bar" style="max-width:460px">
+                <input id="traceSearchInput" type="text" value="${escapeHtml(state.traceQuery)}" placeholder="请输入资源名称或编号（如：LY-DEM-001、古阳洞、奉先寺）" />
+                <button data-action="trace-search">${ICONS.search} 查询</button>
+              </div>
+            </div>
+            <div class="sec-quick-hints">
+              <span>快速检索示例：</span>
               ${DATA.security.traceabilityRecords
                 .map(
-                  (r, i) => `
-                <button class="radio-chip ${state.traceIdx === i ? 'active' : ''}" data-trace-idx="${i}">${r.id} · ${r.name}</button>
-              `
+                  (r, i) => `<button class="sec-hint-link ${state.traceIdx === i ? 'active' : ''}" data-trace-idx="${i}">${r.id} · ${r.name}</button>`
                 )
                 .join('')}
             </div>
@@ -1534,14 +1689,19 @@
       const b = DATA.security.backupAssets[state.backupIdx] || DATA.security.backupAssets[0];
       bodyHTML = `
         <div class="glass-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-hairline)">
-            <div style="font-size:13.5px;color:var(--ink-secondary)">存储备份查询：展示文物数字资产的主存储、本地加密与异地容灾实时状态。</div>
-            <div style="display:flex;gap:8px">
+          <div style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border-hairline)">
+            <div class="sec-search-row" style="margin-bottom:0">
+              <div style="font-size:13.5px;color:var(--ink-secondary)">存储备份查询：展示数字资源的主存储、本地加密与异地容灾实时状态。</div>
+              <div class="sec-search-bar" style="max-width:460px">
+                <input id="backupSearchInput" type="text" value="${escapeHtml(state.backupQuery)}" placeholder="请输入资源名称或编号（如：LMGK-IMG-0001、古阳洞、万佛洞）" />
+                <button data-action="backup-search">${ICONS.search} 查询</button>
+              </div>
+            </div>
+            <div class="sec-quick-hints">
+              <span>快速检索示例：</span>
               ${DATA.security.backupAssets
                 .map(
-                  (item, i) => `
-                <button class="radio-chip ${state.backupIdx === i ? 'active' : ''}" data-backup-idx="${i}">${item.id} · ${item.name}</button>
-              `
+                  (item, i) => `<button class="sec-hint-link ${state.backupIdx === i ? 'active' : ''}" data-backup-idx="${i}">${item.id} · ${item.name}</button>`
                 )
                 .join('')}
             </div>
@@ -1610,6 +1770,7 @@
 
   /* ---------- VIEW 6: 数字项目管理 ---------- */
   function renderProjects() {
+    const projectsHref = escapeHtml(workbenchUrl('/projects'));
     return `
       <section class="view-stage">
         <div class="museum-page-header">
@@ -1629,9 +1790,10 @@
           ${DATA.projects
             .map(
               (p) => `
-            <article class="proj-card">
+            <a class="proj-card workbench-card-link" href="${projectsHref}" data-project-code="${p.code}"
+              target="_blank" rel="noopener" title="在新标签页打开工作台项目台账">
               <div class="proj-card-head">
-                <img src="${p.img}" alt="${p.name}" />
+                <img src="${p.img}" alt="" />
                 <span class="media-pill">${p.status}</span>
               </div>
               <div class="proj-card-body">
@@ -1644,7 +1806,7 @@
                   <strong style="color:var(--brand-primary);font-family:var(--font-tech)">${p.progress}%</strong>
                 </div>
               </div>
-            </article>
+            </a>
           `
             )
             .join('')}
@@ -1654,15 +1816,24 @@
   }
 
   /* ---------- Modals & AI Drawer ---------- */
+  let modalOpener = null;
+
+  function closeDetailModal() {
+    state.modalData = null;
+    render();
+    modalOpener?.focus({ preventScroll: true });
+    modalOpener = null;
+  }
+
   function renderModal() {
     if (!state.modalData) return '';
     const m = state.modalData;
     return `
       <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
           <div class="modal-head">
-            <h3>${m.title}</h3>
-            <button class="modal-close" data-action="close-modal">${ICONS.close}</button>
+            <h3 id="detail-modal-title">${m.title}</h3>
+            <button type="button" class="modal-close" aria-label="关闭弹窗" data-action="close-modal">${ICONS.close}</button>
           </div>
           <div class="modal-body">
             ${
@@ -1672,9 +1843,10 @@
             }
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
               <span class="meta-pill-tag">${m.meta || '龙门石窟文物数据底座 · 归档数字资源'}</span>
-              <span style="font-family:var(--font-tech);font-size:12px;color:var(--brand-gold)">VERIFIED ARCHIVE RECORD</span>
+              <span style="font-family:var(--font-tech);font-size:12px;color:var(--brand-gold)">${m.label || 'VERIFIED ARCHIVE RECORD'}</span>
             </div>
             <p style="font-size:14px;line-height:1.85;color:var(--ink-secondary)">${m.desc}</p>
+            ${m.sourceId ? `<p><a href="https://www.lmsk.org.cn/home/whsb_detail.html?id=${m.sourceId}" target="_blank" rel="noopener noreferrer">查看龙门石窟研究院原始对比</a></p>` : ''}
           </div>
         </div>
       </div>
@@ -1695,7 +1867,7 @@
           </div>
           <div class="ai-chat-body" id="aiChatBody">
             ${state.aiMessages
-              .map((msg) => `<div class="chat-bubble ${msg.role}">${msg.text}</div>`)
+              .map((msg) => `<div class="chat-bubble ${msg.role}">${escapeHtml(msg.text)}</div>`)
               .join('')}
           </div>
           <div class="ai-prompts">
@@ -1712,9 +1884,301 @@
     `;
   }
 
+  /* ---------- Bodhi light flow ---------- */
+  const BODHI_ART = { width: 1376, height: 768 };
+  const BODHI_GROWTH = { trunk: 0.85, canopy: 2.3, end: 3.55 };
+  const BODHI_STATUS = {
+    roots: '① 根系聚光 · 微光沿石座根脉向内汇聚',
+    trunk: '② 光沿树干上行 · 在枝杈间依次分流',
+    canopy: '③ 树冠微光亮起 · 应用叶片依次展开',
+    done: '菩提盛放 · 点击 5 大主领域或 23 项叶片查看详情'
+  };
+  let bodhiFrame = null;
+
+  // Trace the veins in source-image pixels so the light follows the same crop as the artwork.
+  const bodhiVeins = [
+    { delay: 0.00, duration: 0.98, points: [[414, 660], [475, 655], [516, 636], [557, 617], [597, 605], [626, 580]] },
+    { delay: 0.10, duration: 0.89, points: [[464, 731], [495, 704], [518, 685], [535, 651], [567, 629], [602, 614], [624, 575]] },
+    { delay: 0.12, duration: 0.87, points: [[974, 739], [947, 712], [912, 694], [868, 691], [832, 670], [818, 639], [788, 618], [759, 575]] },
+    { delay: 0.03, duration: 0.97, points: [[965, 652], [904, 650], [875, 631], [830, 621], [796, 608], [773, 584], [755, 551]] },
+    { delay: 0.23, duration: 0.92, points: [[397, 677], [442, 659], [486, 638], [523, 615], [555, 611], [591, 586], [612, 561]] },
+    { delay: 0.20, duration: 0.94, points: [[903, 733], [879, 718], [849, 711], [833, 686], [809, 668], [795, 646], [777, 631], [754, 608]] },
+
+    { delay: 0.65, duration: 1.13, points: [[626, 580], [630, 542], [642, 500], [651, 466], [650, 439], [625, 400], [610, 369]] },
+    { delay: 0.76, duration: 1.04, points: [[759, 580], [752, 545], [750, 513], [735, 485], [724, 459], [725, 435], [740, 399], [764, 370]] },
+    { delay: 1.08, duration: 0.83, points: [[683, 464], [685, 444], [679, 420], [671, 401], [661, 379], [654, 355], [652, 336]] },
+
+    { delay: 1.42, duration: 1.12, crown: true, points: [[634, 419], [610, 382], [578, 361], [541, 351], [506, 334], [466, 314], [420, 298], [374, 284], [332, 293]] },
+    { delay: 1.51, duration: 1.11, crown: true, points: [[614, 378], [594, 341], [580, 304], [570, 269], [576, 234], [592, 203], [615, 171]] },
+    { delay: 1.65, duration: 1.11, crown: true, points: [[578, 304], [554, 283], [524, 271], [499, 251], [475, 228], [442, 205]] },
+    { delay: 1.56, duration: 1.06, crown: true, points: [[694, 394], [691, 365], [681, 338], [674, 309], [676, 276], [671, 240], [679, 207], [702, 166]] },
+    { delay: 1.44, duration: 1.11, crown: true, points: [[738, 408], [754, 379], [784, 356], [807, 323], [813, 296], [812, 274], [833, 247], [862, 211], [895, 180]] },
+    { delay: 1.73, duration: 1.04, crown: true, points: [[804, 329], [829, 308], [857, 286], [904, 268], [932, 247], [965, 218], [990, 189]] },
+    { delay: 1.58, duration: 1.20, crown: true, points: [[748, 433], [773, 404], [807, 388], [849, 376], [880, 353], [918, 339], [958, 337], [994, 350], [1042, 332]] },
+    { delay: 1.87, duration: 0.93, crown: true, points: [[506, 334], [475, 318], [446, 312], [413, 312], [390, 301], [368, 295], [337, 309], [308, 324]] },
+    { delay: 1.73, duration: 1.04, crown: true, points: [[650, 344], [635, 316], [615, 288], [606, 257], [599, 236], [584, 219], [563, 203], [548, 180]] },
+    { delay: 1.77, duration: 0.98, crown: true, points: [[714, 333], [730, 303], [748, 278], [772, 256], [795, 237], [816, 219], [831, 196], [844, 167]] },
+    { delay: 1.96, duration: 0.96, crown: true, points: [[879, 353], [906, 334], [927, 314], [949, 303], [977, 292], [1003, 276], [1026, 251]] }
+  ].map((vein) => {
+    let length = 0;
+    const stops = vein.points.map(([x, y], index) => {
+      if (index > 0) {
+        const [previousX, previousY] = vein.points[index - 1];
+        length += Math.hypot(x - previousX, y - previousY);
+      }
+      return { x, y, distance: length };
+    });
+    return { ...vein, stops, length };
+  });
+
+  const bodhiMotes = Array.from({ length: 18 }, () => ({
+    x: 280 + Math.random() * 820,
+    y: 220 + Math.random() * 420,
+    drift: 7 + Math.random() * 14,
+    phase: Math.random() * Math.PI * 2,
+    radius: 1.5 + Math.random() * 1.5
+  }));
+
+  function stopBodhiFx() {
+    if (bodhiFrame !== null) cancelAnimationFrame(bodhiFrame);
+    bodhiFrame = null;
+  }
+
+  function setBodhiStatus(text) {
+    state.bodhiPhaseText = text;
+    const status = document.getElementById('bodhiStatusText');
+    if (status) status.textContent = text;
+  }
+
+  function smoothBodhiProgress(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  function bodhiPointAt(vein, distance) {
+    if (distance <= 0) return vein.stops[0];
+    if (distance >= vein.length) return vein.stops[vein.stops.length - 1];
+    const index = vein.stops.findIndex((point) => point.distance >= distance);
+    const to = vein.stops[index];
+    const from = vein.stops[index - 1];
+    const t = (distance - from.distance) / (to.distance - from.distance);
+    return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+  }
+
+  function drawBodhiGlow(ctx, x, y, radius, color, opacity) {
+    const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    glow.addColorStop(0, `rgba(${color}, ${opacity})`);
+    glow.addColorStop(0.28, `rgba(${color}, ${opacity * 0.36})`);
+    glow.addColorStop(1, `rgba(${color}, 0)`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  function drawBodhiPulse(ctx, vein, progress, opacity) {
+    const head = progress * vein.length;
+    const tail = Math.min(158, vein.length * 0.40);
+    if (head <= 0 || head >= vein.length + tail) return;
+
+    const start = bodhiPointAt(vein, Math.max(0, head - tail));
+    const end = bodhiPointAt(vein, Math.min(vein.length, head));
+    const fadeIn = smoothBodhiProgress(progress / 0.09);
+    const fadeOut = smoothBodhiProgress((vein.length + tail - head) / tail);
+    const strength = opacity * fadeIn * fadeOut;
+    const jade = vein.crown ? smoothBodhiProgress((progress - 0.63) / 0.32) : 0;
+    const tint = `${Math.round(239 - 70 * jade)}, ${Math.round(177 + 38 * jade)}, ${Math.round(94 + 86 * jade)}`;
+    const gradient = ctx.createLinearGradient(start.x, start.y, end.x, end.y);
+    gradient.addColorStop(0, `rgba(${tint}, 0)`);
+    gradient.addColorStop(0.36, `rgba(${tint}, ${strength * 0.24})`);
+    gradient.addColorStop(0.74, `rgba(${tint}, ${strength * 0.65})`);
+    gradient.addColorStop(1, `rgba(255, 234, 177, ${strength})`);
+
+    ctx.beginPath();
+    ctx.moveTo(start.x, start.y);
+    for (const point of vein.stops) {
+      if (point.distance > head - tail && point.distance < head) ctx.lineTo(point.x, point.y);
+    }
+    ctx.lineTo(end.x, end.y);
+    ctx.strokeStyle = gradient;
+    ctx.lineWidth = 14;
+    ctx.globalAlpha = 0.19;
+    ctx.stroke();
+    ctx.lineWidth = 7;
+    ctx.globalAlpha = 0.49;
+    ctx.stroke();
+    ctx.lineWidth = 3.1;
+    ctx.globalAlpha = 1;
+    ctx.stroke();
+
+    if (progress < 1) {
+      drawBodhiGlow(ctx, end.x, end.y, vein.crown ? 21 : 26, tint, strength * 0.82);
+      drawBodhiGlow(ctx, end.x, end.y, 5, '255, 239, 193', strength);
+    }
+  }
+
+  function startBodhiCanvasLoop(mode) {
+    stopBodhiFx();
+    const stage = document.getElementById('bodhiStage');
+    const canvas = document.getElementById('bodhiFxCanvas');
+    const ctx = canvas?.getContext('2d');
+    if (!stage || !canvas) return;
+
+    const litTree = stage.querySelector('.bodhi-layer--lit');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startTime = performance.now();
+    let phase = mode;
+
+    function revealCanopy() {
+      state.bodhiGrown = true;
+      stage.classList.add('is-grown');
+    }
+
+    if (reducedMotion || !ctx) {
+      if (mode === 'growing') {
+        revealCanopy();
+        setBodhiStatus(BODHI_STATUS.done);
+      }
+      canvas.width = canvas.height = 1;
+      litTree.style.removeProperty('opacity');
+      return;
+    }
+
+    function frame(now) {
+      if (!stage.isConnected) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      const elapsed = (now - startTime) / 1000;
+      const scale = Math.max(width / BODHI_ART.width, height / BODHI_ART.height);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.setTransform(scale, 0, 0, scale,
+        (width - BODHI_ART.width * scale) / 2, (height - BODHI_ART.height * scale) / 2);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (phase === 'idle') {
+        drawBodhiGlow(ctx, 688, 642, 52, '232, 167, 91', 0.20 + Math.sin(elapsed * 1.7) * 0.055);
+      } else if (phase === 'growing') {
+        litTree.style.opacity = String(smoothBodhiProgress((elapsed - 0.6) / 2.7));
+        if (elapsed >= BODHI_GROWTH.canopy && !state.bodhiGrown) revealCanopy();
+        const status = elapsed >= BODHI_GROWTH.canopy ? BODHI_STATUS.canopy
+          : elapsed >= BODHI_GROWTH.trunk ? BODHI_STATUS.trunk : BODHI_STATUS.roots;
+        if (state.bodhiPhaseText !== status) setBodhiStatus(status);
+        for (const vein of bodhiVeins) {
+          drawBodhiPulse(ctx, vein, (elapsed - vein.delay) / vein.duration, 1);
+        }
+        if (elapsed >= BODHI_GROWTH.end) {
+          phase = 'bloomed';
+          litTree.style.removeProperty('opacity');
+          setBodhiStatus(BODHI_STATUS.done);
+        }
+      } else {
+        bodhiVeins.forEach((vein, index) => {
+          const cycle = 6.6 + (index % 4) * 0.7;
+          const offset = elapsed + index * 0.38;
+          drawBodhiPulse(ctx, vein, (offset % cycle) / (vein.duration * 2.3) - 0.42, 0.69);
+        });
+      }
+
+      if (phase !== 'idle') {
+        const visibility = mode === 'growing' ? smoothBodhiProgress((elapsed - 1.7) / 1.2) : 1;
+        for (const mote of bodhiMotes) {
+          const sway = elapsed * 0.46 + mote.phase;
+          const opacity = (0.08 + 0.18 * (1 + Math.sin(sway * 1.7)) / 2) * visibility;
+          drawBodhiGlow(ctx, mote.x + Math.sin(sway) * mote.drift, mote.y + Math.cos(sway) * 12,
+            mote.radius, '228, 191, 122', opacity);
+        }
+      }
+
+      bodhiFrame = requestAnimationFrame(frame);
+    }
+
+    bodhiFrame = requestAnimationFrame(frame);
+  }
+
   /* ---------- Main Render & Event Wiring ---------- */
+  let renderEvents;
+
+  function renderNodeKey(node) {
+    if (node.nodeType !== Node.ELEMENT_NODE) return '';
+    if (node.id) return `id:${node.id}`;
+    const dataKeys = node.getAttributeNames()
+      .filter((name) => name.startsWith('data-'))
+      .map((name) => `${name}=${node.getAttribute(name)}`);
+    return dataKeys.length ? dataKeys.join('|') : node.classList.item(0) || '';
+  }
+
+  function isSameRenderNode(node, incoming) {
+    return node.nodeType === incoming.nodeType &&
+      node.nodeName === incoming.nodeName &&
+      node.namespaceURI === incoming.namespaceURI &&
+      renderNodeKey(node) === renderNodeKey(incoming);
+  }
+
+  function patchRenderNode(node, incoming) {
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      if (node.nodeValue !== incoming.nodeValue) node.nodeValue = incoming.nodeValue;
+      return;
+    }
+
+    const keepLiveStyle = node.matches('[data-compare-slider], .bodhi-layer--lit');
+    const keepCanvasSize = node.id === 'bodhiFxCanvas';
+    const keepAttribute = (name) => (keepLiveStyle && name === 'style') ||
+      (keepCanvasSize && (name === 'width' || name === 'height'));
+    const updateValue = node.matches('textarea, input:not([type="file"])') &&
+      node.defaultValue !== incoming.defaultValue;
+
+    for (const name of node.getAttributeNames()) {
+      if (!incoming.hasAttribute(name) && !keepAttribute(name)) node.removeAttribute(name);
+    }
+    for (const name of incoming.getAttributeNames()) {
+      const value = incoming.getAttribute(name);
+      if (node.getAttribute(name) !== value && !keepAttribute(name)) node.setAttribute(name, value);
+    }
+
+    patchRenderChildren(node, incoming);
+    if (updateValue && node.value !== incoming.value) node.value = incoming.value;
+  }
+
+  function patchRenderChildren(parent, template) {
+    let current = parent.firstChild;
+    for (const incoming of template.childNodes) {
+      let match = current;
+      while (match && !isSameRenderNode(match, incoming)) match = match.nextSibling;
+      if (!match) {
+        parent.insertBefore(incoming.cloneNode(true), current);
+        continue;
+      }
+
+      // Remove obsolete siblings without detaching the element that survives the update.
+      while (current !== match) {
+        const obsolete = current;
+        current = current.nextSibling;
+        obsolete.remove();
+      }
+      patchRenderNode(match, incoming);
+      current = match.nextSibling;
+    }
+    while (current) {
+      const obsolete = current;
+      current = current.nextSibling;
+      obsolete.remove();
+    }
+  }
+
   function render() {
+    if (document.documentElement.dataset.theme !== state.theme) {
+      document.documentElement.dataset.theme = state.theme;
+    }
     const app = document.getElementById('app');
+    const oldCanvas = app.querySelector('#bodhiFxCanvas');
+    const oldVideoSource = app.querySelector('#bodhiNativeVideo')?.getAttribute('src');
     let viewHTML = '';
     if (state.view === 'home') viewHTML = renderHome();
     else if (state.view === 'lab-overview') viewHTML = renderLabOverview();
@@ -1724,51 +2188,117 @@
     else if (state.view === 'security') viewHTML = renderSecurity();
     else if (state.view === 'projects') viewHTML = renderProjects();
 
-    app.innerHTML = `
+    const template = document.createElement('template');
+    template.innerHTML = `
       <div class="ambient-hills"></div>
-      <div class="app-shell">
+      <div class="app-shell"${state.modalData ? ' inert' : ''}>
         ${renderHeader()}
         ${viewHTML}
       </div>
       ${renderModal()}
       ${renderAiDrawer()}
     `;
+    template.content.querySelector('.view-stage').dataset.renderView = state.view;
+    patchRenderChildren(app, template.content);
 
-    bindEvents(app);
+    renderEvents?.abort();
+    renderEvents = new AbortController();
+    bindEvents(app, renderEvents.signal);
     bindCompareSliders(app);
+
+    const canvas = app.querySelector('#bodhiFxCanvas');
+    const videoSource = app.querySelector('#bodhiNativeVideo')?.getAttribute('src');
+    if (!canvas && oldCanvas) {
+      stopBodhiFx();
+      state.bodhiVideoPlaying = false;
+    } else if (canvas && (canvas !== oldCanvas || videoSource !== oldVideoSource)) {
+      app.querySelector('.bodhi-layer--lit').style.removeProperty('opacity');
+      startBodhiCanvasLoop(state.bodhiGrown ? 'bloomed' : 'idle');
+    }
   }
 
-  function bindEvents(root) {
+  function bindEvents(root, signal) {
+    const listen = (element, type, handler, options) => {
+      element.addEventListener(type, handler, { ...options, signal });
+    };
+    // 6-Scheme Theme Dropdown Switcher
+    const themeToggleBtn = root.querySelector('[data-action="toggle-theme-menu"]');
+    if (themeToggleBtn) {
+      listen(themeToggleBtn, 'click', (e) => {
+        e.stopPropagation();
+        state.themeMenuOpen = !state.themeMenuOpen;
+        render();
+      });
+    }
+    if (state.themeMenuOpen) {
+      listen(root, 'click', () => {
+        if (state.themeMenuOpen) {
+          state.themeMenuOpen = false;
+          render();
+        }
+      }, { once: true });
+    }
+    root.querySelectorAll('[data-set-theme]').forEach((el) =>
+      listen(el, 'click', (e) => {
+        e.stopPropagation();
+        const nextTheme = el.dataset.setTheme;
+        if (THEMES[nextTheme]) {
+          state.theme = nextTheme;
+          state.themeMenuOpen = false;
+          try { localStorage.setItem('longmen_ui_theme', nextTheme); } catch (_) {}
+          render();
+        }
+      })
+    );
+
     // Go home
     root.querySelectorAll('[data-action="go-home"]').forEach((el) =>
-      el.addEventListener('click', () => navigate({ view: 'home' }))
+      listen(el, 'click', () => {
+        if (state.view === 'home') {
+          window.scrollTo({ top: 0 });
+          return;
+        }
+        navigate({ view: 'home' });
+      })
     );
 
     // Top nav & direct nav clicks
     root.querySelectorAll('[data-nav]').forEach((el) =>
-      el.addEventListener('click', () => navigate({ view: el.dataset.nav }))
+      listen(el, 'click', () => navigate({ view: el.dataset.nav }))
     );
 
     // Home module cards: hover switches preview hero, click enters module
-    root.querySelectorAll('[data-home-mod]').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        const idx = Number(el.dataset.homeMod);
-        if (state.homeActiveMod !== idx) {
-          state.homeActiveMod = idx;
-          render();
-        }
+    const homeHero = root.querySelector('.home-hero-card');
+    const homeImages = homeHero?.querySelectorAll('.home-hero-bg');
+    const homeCards = root.querySelectorAll('[data-home-mod]');
+    homeCards.forEach((el, index) => {
+      listen(el, 'mouseenter', () => {
+        const previous = state.homeActiveMod;
+        if (previous === index) return;
+
+        const module = DATA.homeModules[index];
+        state.homeActiveMod = index;
+        homeImages[previous].classList.remove('active');
+        homeImages[index].classList.add('active');
+        homeCards[previous].classList.remove('active');
+        el.classList.add('active');
+        homeHero.dataset.nav = module.id;
+        homeHero.querySelector('.hero-badge').textContent = module.badge;
+        homeHero.querySelector('.hero-main-copy h2').textContent = module.title;
+        homeHero.querySelector('.hero-en-subtitle').textContent = module.en;
+        homeHero.querySelector('.hero-desc').textContent = module.desc;
       });
-      el.addEventListener('click', () => navigate({ view: el.dataset.navClick }));
+      listen(el, 'click', () => navigate({ view: el.dataset.navClick }));
     });
 
     // Home workflow ribbon
     root.querySelectorAll('[data-go-wf]').forEach((el) =>
-      el.addEventListener('click', () => navigate({ view: 'workflow', wfStage: el.dataset.goWf }))
+      listen(el, 'click', () => navigate({ view: 'workflow', wfStage: el.dataset.goWf }))
     );
 
     // Home bottom featured cards
     root.querySelectorAll('[data-home-feat]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         const target = DATA.homeFeatured[Number(el.dataset.homeFeat)].target;
         navigate(target);
       })
@@ -1776,67 +2306,145 @@
 
     // Lab overview sidebar tabs
     root.querySelectorAll('[data-lab-id]').forEach((el) =>
-      el.addEventListener('click', () => {
-        state.activeLab = el.dataset.labId;
-        render();
+      listen(el, 'click', () => {
+        const lab = DATA.labs.find((item) => item.id === el.dataset.labId);
+        if (lab.id === state.activeLab) return;
+
+        const oldTab = root.querySelector('.lab-tab-btn.active');
+        const oldImage = root.querySelector('.lab-stage-image.active');
+        const image = root.querySelector(`[data-lab-image="${lab.id}"]`);
+        const detail = root.querySelector('.lab-detail-panel');
+
+        state.activeLab = lab.id;
+        oldTab.classList.remove('active');
+        oldTab.setAttribute('aria-pressed', 'false');
+        el.classList.add('active');
+        el.setAttribute('aria-pressed', 'true');
+        oldImage.classList.remove('active');
+        oldImage.setAttribute('aria-hidden', 'true');
+        image.classList.add('active');
+        image.setAttribute('aria-hidden', 'false');
+        detail.querySelector('.lab-detail-index').textContent = lab.num;
+        detail.querySelector('h2').textContent = lab.name;
+        detail.querySelector('.lab-detail-en').textContent = lab.en;
+        detail.querySelector('.lab-detail-desc').textContent = lab.desc;
+        detail.querySelector('.tag-cloud').innerHTML = renderLabEquipment(lab);
       })
     );
 
     // Workflow stage switcher & sub interactions
     root.querySelectorAll('[data-wf-stage]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         state.wfStage = el.dataset.wfStage;
         render();
       })
     );
     root.querySelectorAll('[data-wf-collect]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         state.wfCollectActive = Number(el.dataset.wfCollect);
         render();
       })
     );
-    root.querySelectorAll('[data-wf-platform]').forEach((el) =>
-      el.addEventListener('click', () => {
-        const target = DATA.workflow.database.platforms[Number(el.dataset.wfPlatform)].target;
-        navigate(target);
-      })
-    );
     root.querySelectorAll('[data-toggle-method]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         const idx = Number(el.dataset.toggleMethod);
         if (state.wfOpenMethods.includes(idx)) state.wfOpenMethods = state.wfOpenMethods.filter((i) => i !== idx);
         else state.wfOpenMethods.push(idx);
         render();
       })
     );
-    root.querySelectorAll('[data-bodhi-node]').forEach((el) =>
-      el.addEventListener('click', () => {
-        state.bodhiActiveNode = el.dataset.bodhiNode;
+    // Video-Driven Bodhi Tree controls (MP4 video playback + cinema-grade CG light-sweep fallback)
+    const videoInput = root.querySelector('#bodhiVideoInput');
+    if (videoInput) {
+      listen(videoInput, 'change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        e.target.value = '';
+        if (state.bodhiVideoUrl) URL.revokeObjectURL(state.bodhiVideoUrl);
+        state.bodhiVideoUrl = URL.createObjectURL(file);
+        state.bodhiGrown = false;
+        state.bodhiVideoPlaying = false;
+        state.bodhiPhaseText = `已载入影片「${file.name}」· 点击底部按钮立即播放`;
+        render();
+      });
+    }
+    root.querySelectorAll('[data-bodhi-cat-btn]').forEach((el) =>
+      listen(el, 'click', () => {
+        state.bodhiActiveCat = el.dataset.bodhiCatBtn;
+        state.bodhiActiveLeaf = null;
+        if (!state.bodhiGrown) {
+          state.bodhiGrown = true;
+          state.bodhiPhaseText = '应用树已展开 · 点击树冠五大领域或 23 项应用标签查看详情';
+        }
+        render();
+      })
+    );
+    root.querySelectorAll('[data-bodhi-leaf]').forEach((el) =>
+      listen(el, 'click', (e) => {
+        e.stopPropagation();
+        state.bodhiActiveLeaf = el.dataset.bodhiLeaf;
+        state.bodhiActiveCat = el.dataset.bodhiCat;
+        if (!state.bodhiGrown) {
+          state.bodhiGrown = true;
+          state.bodhiPhaseText = '应用树已展开 · 点击树冠五大领域或 23 项应用标签查看详情';
+        }
         render();
       })
     );
     const triggerBodhi = root.querySelector('[data-action="trigger-bodhi"]');
     if (triggerBodhi) {
-      triggerBodhi.addEventListener('click', () => {
-        state.bodhiBloomed = false;
-        render();
-        setTimeout(() => {
-          state.bodhiBloomed = true;
-          render();
-        }, 120);
+      listen(triggerBodhi, 'click', () => {
+        const stage = document.getElementById('bodhiStage');
+        const video = document.getElementById('bodhiNativeVideo');
+        if (!stage) return;
+
+        const runParticleGrowth = () => {
+          if (!stage.isConnected) return;
+          state.bodhiVideoPlaying = false;
+          stage.classList.remove('has-video-playing', 'is-grown');
+          state.bodhiGrown = false;
+          stage.querySelector('.bodhi-layer--lit').style.opacity = '0';
+          setBodhiStatus(BODHI_STATUS.roots);
+          const enSpan = triggerBodhi.querySelector('.en');
+          if (enSpan) enSpan.textContent = 'Digital Preservation of Cultural Relics · 点击重播光粒子生长';
+
+          startBodhiCanvasLoop('growing');
+        };
+
+        // An imported clip takes priority over the canvas animation.
+        if (video && state.bodhiVideoUrl) {
+          stopBodhiFx();
+          video.currentTime = 0;
+          video.play().then(() => {
+            if (!stage.isConnected) return;
+            state.bodhiVideoPlaying = true;
+            state.bodhiGrown = false;
+            stage.classList.remove('is-grown');
+            stage.classList.add('has-video-playing');
+            setBodhiStatus('正在播放数字化菩提树自定义生长影片...');
+            video.onended = () => {
+              if (!stage.isConnected) return;
+              state.bodhiGrown = true;
+              stage.classList.add('is-grown');
+              setBodhiStatus('播放完成 · 点击 5 大领域或 23 项应用叶片查看详情');
+            };
+          }).catch(runParticleGrowth);
+        } else {
+          runParticleGrowth();
+        }
       });
     }
 
     // Repository search & category cards
     root.querySelectorAll('[data-repo-cat]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         state.repoCategory = el.dataset.repoCat;
         render();
       })
     );
     const repoReset = root.querySelector('[data-action="repo-reset"]');
     if (repoReset) {
-      repoReset.addEventListener('click', () => {
+      listen(repoReset, 'click', () => {
         state.repoCategory = null;
         state.repoQuery = '';
         render();
@@ -1850,89 +2458,82 @@
       }
     };
     if (repoInput) {
-      repoInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') doRepoSearch(); });
+      listen(repoInput, 'keydown', (e) => { if (e.key === 'Enter') doRepoSearch(); });
     }
     const repoSearchBtn = root.querySelector('[data-action="repo-search"]');
-    if (repoSearchBtn) repoSearchBtn.addEventListener('click', doRepoSearch);
+    if (repoSearchBtn) listen(repoSearchBtn, 'click', doRepoSearch);
 
     // Outcomes topic & sub-tabs
     root.querySelectorAll('[data-outcome-topic]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         state.outcomeTopic = el.dataset.outcomeTopic;
         state.outcomeSub = 'overview';
         render();
       })
     );
     root.querySelectorAll('[data-outcome-sub]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         state.outcomeSub = el.dataset.outcomeSub;
         render();
       })
     );
     const prevBtn = root.querySelector('[data-action="disp-prev"]');
-    if (prevBtn) prevBtn.addEventListener('click', () => { state.dispersedPage = Math.max(0, state.dispersedPage - 1); render(); });
+    if (prevBtn) listen(prevBtn, 'click', () => { state.dispersedPage = Math.max(0, state.dispersedPage - 1); render(); });
     const nextBtn = root.querySelector('[data-action="disp-next"]');
-    if (nextBtn) nextBtn.addEventListener('click', () => { state.dispersedPage = Math.min(3, state.dispersedPage + 1); render(); });
+    if (nextBtn) listen(nextBtn, 'click', () => { state.dispersedPage = Math.min(3, state.dispersedPage + 1); render(); });
     root.querySelectorAll('[data-disp-page]').forEach((el) =>
-      el.addEventListener('click', () => { state.dispersedPage = Number(el.dataset.dispPage); render(); })
-    );
-    root.querySelectorAll('[data-pin-case]').forEach((el) =>
-      el.addEventListener('click', () => {
-        const idx = Number(el.dataset.pinCase);
-        state.dispersedPinned = state.dispersedPinned === idx ? -1 : idx;
-        render();
-      })
+      listen(el, 'click', () => { state.dispersedPage = Number(el.dataset.dispPage); render(); })
     );
     root.querySelectorAll('[data-pattern-nav]').forEach((el) =>
-      el.addEventListener('click', () => { state.patternNav = el.dataset.patternNav; render(); })
+      listen(el, 'click', () => { state.patternNav = el.dataset.patternNav; render(); })
     );
     const pSearchBtn = root.querySelector('[data-action="pattern-search"]');
     const pSearchInput = root.querySelector('#patternSearchInput');
     if (pSearchBtn && pSearchInput) {
       const runP = () => { state.patternQuery = pSearchInput.value; render(); };
-      pSearchBtn.addEventListener('click', runP);
-      pSearchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runP(); });
+      listen(pSearchBtn, 'click', runP);
+      listen(pSearchInput, 'keydown', (e) => { if (e.key === 'Enter') runP(); });
     }
 
     // Security module tabs & 7-step workflow controls
     root.querySelectorAll('[data-sec-tab]').forEach((el) =>
-      el.addEventListener('click', () => { state.secTab = el.dataset.secTab; render(); })
+      listen(el, 'click', () => { state.secTab = el.dataset.secTab; render(); })
     );
     root.querySelectorAll('[data-usage-step]').forEach((el) =>
-      el.addEventListener('click', () => { state.usageStep = Number(el.dataset.usageStep); render(); })
+      listen(el, 'click', () => { state.usageStep = Number(el.dataset.usageStep); render(); })
     );
     root.querySelectorAll('[data-select-asset]').forEach((el) =>
-      el.addEventListener('click', () => { state.usageAssetIdx = Number(el.dataset.selectAsset); render(); })
+      listen(el, 'click', () => { state.usageAssetIdx = Number(el.dataset.selectAsset); render(); })
     );
     root.querySelectorAll('[data-usage-purpose]').forEach((el) =>
-      el.addEventListener('click', () => { state.usagePurpose = el.dataset.usagePurpose; render(); })
+      listen(el, 'click', () => { state.usagePurpose = el.dataset.usagePurpose; render(); })
     );
     root.querySelectorAll('[data-usage-disposal]').forEach((el) =>
-      el.addEventListener('click', () => { state.usageDisposal = el.dataset.usageDisposal; render(); })
+      listen(el, 'click', () => { state.usageDisposal = el.dataset.usageDisposal; render(); })
     );
     root.querySelectorAll('[data-wm-mode]').forEach((el) =>
-      el.addEventListener('click', () => { state.usageVersionMode = el.dataset.wmMode; render(); })
+      listen(el, 'click', () => { state.usageVersionMode = el.dataset.wmMode; render(); })
     );
     root.querySelectorAll('[data-wm-pos]').forEach((el) =>
-      el.addEventListener('click', () => { state.usageWatermarkPos = el.dataset.wmPos; render(); })
+      listen(el, 'click', () => { state.usageWatermarkPos = el.dataset.wmPos; render(); })
     );
     root.querySelectorAll('[data-bind]').forEach((el) =>
-      el.addEventListener('change', () => { state[el.dataset.bind] = el.value; })
+      listen(el, 'change', () => { state[el.dataset.bind] = el.value; })
     );
     root.querySelectorAll('[data-bind-live]').forEach((el) =>
-      el.addEventListener('input', () => {
+      listen(el, 'input', () => {
         state[el.dataset.bindLive] = el.value;
         const wmEl = root.querySelector('.watermark-overlay-text');
         if (wmEl) wmEl.textContent = el.value || '龙门石窟 · 讲解用';
       })
     );
     const simApprove = root.querySelector('[data-action="simulate-approve"]');
-    if (simApprove) simApprove.addEventListener('click', () => { state.usageApproved = true; render(); });
+    if (simApprove) listen(simApprove, 'click', () => { state.usageApproved = true; render(); });
     const simDl = root.querySelector('[data-action="simulate-download"]');
-    if (simDl) simDl.addEventListener('click', () => { state.usageDownloaded = true; render(); });
+    if (simDl) listen(simDl, 'click', () => { state.usageDownloaded = true; render(); });
     const restartBtn = root.querySelector('[data-action="usage-restart"]');
     if (restartBtn) {
-      restartBtn.addEventListener('click', () => {
+      listen(restartBtn, 'click', () => {
         state.usageStep = 1;
         state.usageApproved = false;
         state.usageDownloaded = false;
@@ -1940,20 +2541,71 @@
       });
     }
     root.querySelectorAll('[data-trace-idx]').forEach((el) =>
-      el.addEventListener('click', () => { state.traceIdx = Number(el.dataset.traceIdx); render(); })
+      listen(el, 'click', () => {
+        state.traceIdx = Number(el.dataset.traceIdx);
+        state.traceQuery = DATA.security.traceabilityRecords[state.traceIdx].id;
+        render();
+      })
     );
     root.querySelectorAll('[data-backup-idx]').forEach((el) =>
-      el.addEventListener('click', () => { state.backupIdx = Number(el.dataset.backupIdx); render(); })
+      listen(el, 'click', () => {
+        state.backupIdx = Number(el.dataset.backupIdx);
+        state.backupQuery = DATA.security.backupAssets[state.backupIdx].id;
+        render();
+      })
     );
+
+    // Security search bars (Step 1 Usage, Version Traceability, Storage Backup)
+    const uSearchInput = root.querySelector('#usageSearchInput');
+    const uSearchBtn = root.querySelector('[data-action="usage-search"]');
+    if (uSearchInput && uSearchBtn) {
+      const runU = () => { state.usageQuery = uSearchInput.value; render(); };
+      listen(uSearchBtn, 'click', runU);
+      listen(uSearchInput, 'keydown', (e) => { if (e.key === 'Enter') runU(); });
+    }
+    const tSearchInput = root.querySelector('#traceSearchInput');
+    const tSearchBtn = root.querySelector('[data-action="trace-search"]');
+    if (tSearchInput && tSearchBtn) {
+      const runT = () => {
+        state.traceQuery = tSearchInput.value;
+        const q = state.traceQuery.trim().toLowerCase();
+        if (q) {
+          const hit = DATA.security.traceabilityRecords.findIndex(
+            (r) => r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)
+          );
+          if (hit >= 0) state.traceIdx = hit;
+        }
+        render();
+      };
+      listen(tSearchBtn, 'click', runT);
+      listen(tSearchInput, 'keydown', (e) => { if (e.key === 'Enter') runT(); });
+    }
+    const bSearchInput = root.querySelector('#backupSearchInput');
+    const bSearchBtn = root.querySelector('[data-action="backup-search"]');
+    if (bSearchInput && bSearchBtn) {
+      const runB = () => {
+        state.backupQuery = bSearchInput.value;
+        const q = state.backupQuery.trim().toLowerCase();
+        if (q) {
+          const hit = DATA.security.backupAssets.findIndex(
+            (r) => r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.project.toLowerCase().includes(q)
+          );
+          if (hit >= 0) state.backupIdx = hit;
+        }
+        render();
+      };
+      listen(bSearchBtn, 'click', runB);
+      listen(bSearchInput, 'keydown', (e) => { if (e.key === 'Enter') runB(); });
+    }
 
     // Detail Modals
     root.querySelectorAll('[data-open-modal]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         const kind = el.dataset.openModal;
         const id = el.dataset.itemId;
-        if (kind === 'repo') {
-          const item = DATA.repository.sampleItems.find((x) => x.id === id);
-          if (item) state.modalData = { title: item.name, img: item.img, meta: `${item.id} · ${item.era} · ${item.format} · ${item.size}`, desc: item.desc };
+        if (kind === 'collect') {
+          const item = DATA.workflow.collect.types[Number(id)];
+          if (item) state.modalData = { title: item.title, img: item.img, meta: item.sub, label: '采集方式', desc: item.desc };
         } else if (kind === 'disp-arc') {
           const item = DATA.outcomes.dispersed.archives.find((x) => x.id === id);
           if (item) state.modalData = { title: item.title, img: item.img, meta: `${item.id} · ${item.era} · ${item.tag}`, desc: item.desc };
@@ -1962,24 +2614,39 @@
           if (item) state.modalData = { title: item.title, img: item.img, meta: `${item.id} · ${item.type}`, desc: item.desc };
         } else if (kind === 'micro-sp') {
           const sp = DATA.outcomes.microtrace.specimens[Number(id)];
-          if (sp) state.modalData = { title: sp.title, compare: true, left: sp.left, right: sp.right, sub: sp.loc, meta: `探元计划 · 微痕浅浮雕法线增强 · ${sp.loc}`, desc: '通过多方向光度立体三维重建与法线增强渲染，清晰揭示千年风化表面下的细微浅浮雕刀痕与造像铭文细节。' };
+          if (sp) state.modalData = { title: sp.title, compare: true, left: sp.left, right: sp.right, sub: sp.loc, sourceId: sp.sourceId, meta: `云上龙门 · 微痕识别 · ${sp.loc}`, desc: '拖动滑块，对照同一窟龛或题记的完整原图和识别图。' };
         } else if (kind === 'motif') {
           const m = DATA.outcomes.microtrace.patternMotifs[Number(id)];
           if (m) state.modalData = { title: m.name, img: m.img, meta: `${m.cave} · 视觉大模型识别置信度 ${m.similarity}`, desc: '该纹饰已收录入龙门石窟浅浮雕纹饰图案智能数据集，支持跨窟龛形态相似度比对与时代演变谱系追踪。' };
         }
-        render();
+        if (state.modalData) {
+          modalOpener = el;
+          render();
+          root.querySelector('.modal-card .modal-close')?.focus({ preventScroll: true });
+        }
       })
     );
     root.querySelectorAll('[data-action="close-modal"]').forEach((el) =>
-      el.addEventListener('click', () => { state.modalData = null; render(); })
+      listen(el, 'click', (event) => {
+        if (el.classList.contains('modal-backdrop') && event.target !== el) return;
+        closeDetailModal();
+      })
     );
+    if (state.modalData) {
+      listen(root, 'keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeDetailModal();
+        }
+      });
+    }
 
     // AI Assistant Drawer
     root.querySelectorAll('[data-action="toggle-ai"]').forEach((el) =>
-      el.addEventListener('click', () => { state.aiOpen = !state.aiOpen; render(); })
+      listen(el, 'click', () => { state.aiOpen = !state.aiOpen; render(); })
     );
     root.querySelectorAll('[data-ai-q]').forEach((el) =>
-      el.addEventListener('click', () => {
+      listen(el, 'click', () => {
         const qa = DATA.aiAssistant.qa[Number(el.dataset.aiQ)];
         state.aiMessages.push({ role: 'user', text: qa.q });
         state.aiMessages.push({ role: 'bot', text: qa.a });
@@ -1994,6 +2661,7 @@
       const sendMsg = () => {
         const text = aiInput.value.trim();
         if (!text) return;
+        aiInput.value = '';
         state.aiMessages.push({ role: 'user', text });
         const matched = DATA.aiAssistant.qa.find((x) => text.includes('实验室') && x.q.includes('空间') || text.includes('流散') && x.q.includes('流散') || text.includes('安全') && x.q.includes('安全') || text.includes('万佛') && x.q.includes('万佛'));
         state.aiMessages.push({
@@ -2006,8 +2674,8 @@
         const body = document.getElementById('aiChatBody');
         if (body) body.scrollTop = body.scrollHeight;
       };
-      aiSend.addEventListener('click', sendMsg);
-      aiInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
+      listen(aiSend, 'click', sendMsg);
+      listen(aiInput, 'keydown', (e) => { if (e.key === 'Enter') sendMsg(); });
     }
   }
 

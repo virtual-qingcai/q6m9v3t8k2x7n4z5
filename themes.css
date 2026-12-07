@@ -1,0 +1,1160 @@
+/* ==========================================================================
+   龙门石窟数字保护实验室 · 多方案视觉主题体系 (themes.css)
+   Scheme 1 (default / data-theme="stone"):     石韵黛青 · 鎏金素笺（博物雅境）
+   Scheme 2 (data-theme="classical"):           丹陛古韵 · 盛唐绢金（中国古典）
+   Scheme 3 (data-theme="tech"):                玄穹智境 · 蓝金星石（高级科技）
+   ========================================================================== */
+
+/* ---------- Top Header Theme Switcher Pill ---------- */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 249, 0.78);
+  border: 1px solid var(--border-medium);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-xs);
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--dur-fast) var(--ease-luxury);
+  white-space: nowrap;
+}
+
+.theme-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-pill[data-set-theme="stone"] .dot     { background: #1E3A36; box-shadow: 0 0 0 1.5px #A87F49; }
+.theme-pill[data-set-theme="classical"] .dot { background: #7C2B24; box-shadow: 0 0 0 1.5px #C89B54; }
+.theme-pill[data-set-theme="tech"] .dot      { background: #38BDF8; box-shadow: 0 0 0 1.5px #0E2A44; }
+
+.theme-pill:hover {
+  color: var(--ink-primary);
+  background: var(--brand-primary-tint);
+}
+
+.theme-pill.active {
+  background: var(--brand-primary);
+  color: var(--ink-on-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* ==========================================================================
+   SCHEME 2: 中国古典色系 — 「丹陛古韵 · 盛唐绢金」
+   Inspired by Tang Luoyang Palace Cinnabar, Aged Silk Scroll & Gilt Bronze
+   ========================================================================== */
+[data-theme="classical"] {
+  --bg-canvas: #F2EAE0;
+  --bg-canvas-deep: #E5D9C7;
+  --bg-surface: #FCF8F1;
+  --bg-surface-soft: #F7F1E7;
+  --bg-glass: rgba(252, 247, 239, 0.88);
+  --bg-recessed: #EAE0D1;
+  --bg-stage-dark: #1B1210;
+  --bg-stage-mid: #271916;
+
+  --brand-primary: #7B2B24;        /* 故宫丹朱 · 盛唐朱漆 */
+  --brand-primary-hover: #91362D;
+  --brand-primary-deep: #561C17;
+  --brand-primary-tint: rgba(123, 43, 36, 0.08);
+  --brand-primary-tint-strong: rgba(123, 43, 36, 0.15);
+
+  --brand-gold: #B0823E;           /* 泥金古铜 · 敦煌金箔 */
+  --brand-gold-bright: #DFBE82;
+  --brand-gold-tint: rgba(176, 130, 62, 0.14);
+  --brand-seal: #942B22;           /* 宫廷印泥 */
+  --brand-seal-tint: rgba(148, 43, 34, 0.11);
+
+  --status-ok: #2B5956;            /* 复古石青绿 */
+  --status-ok-bg: rgba(43, 89, 86, 0.11);
+
+  --ink-primary: #271C19;          /* 玄檀墨褐 */
+  --ink-secondary: #584640;        /* 栗烟褐 */
+  --ink-muted: #8A776E;
+  --ink-on-dark: #FAF3E8;
+  --ink-on-dark-muted: rgba(250, 243, 232, 0.72);
+
+  --border-hairline: rgba(123, 43, 36, 0.11);
+  --border-medium: rgba(154, 114, 62, 0.26);
+  --border-gold: rgba(176, 130, 62, 0.46);
+
+  --shadow-xs: 0 2px 8px rgba(56, 26, 20, 0.05);
+  --shadow-sm: 0 8px 22px -6px rgba(56, 26, 20, 0.09);
+  --shadow-md: 0 16px 38px -12px rgba(56, 26, 20, 0.14);
+  --shadow-lg: 0 26px 56px -16px rgba(42, 18, 14, 0.22);
+}
+
+[data-theme="classical"] body {
+  background:
+    radial-gradient(ellipse 85% 58% at 84% -6%, rgba(176, 130, 62, 0.14), transparent 62%),
+    radial-gradient(ellipse 70% 52% at 8% 104%, rgba(123, 43, 36, 0.08), transparent 62%),
+    linear-gradient(180deg, #F6EFE4 0%, #EFE5D5 52%, #E8DBC7 100%);
+}
+
+[data-theme="classical"] .ambient-hills {
+  filter: sepia(0.32) saturate(0.95);
+  opacity: 0.34;
+}
+
+/* Classical Gilt Double-Border Craftsmanship */
+[data-theme="classical"] .top-header {
+  border-bottom: 1px solid rgba(176, 130, 62, 0.30);
+}
+
+[data-theme="classical"] .top-header::after {
+  width: 220px;
+  height: 2px;
+  background: linear-gradient(90deg, #7B2B24, #B0823E 62%, transparent);
+}
+
+[data-theme="classical"] .ai-pill-btn,
+[data-theme="classical"] .btn-primary,
+[data-theme="classical"] .module-nav-item.active,
+[data-theme="classical"] .home-module-card.active,
+[data-theme="classical"] .wf-stage-pill.active,
+[data-theme="classical"] .sec-mode-btn.active,
+[data-theme="classical"] .step-chevron.active {
+  background: linear-gradient(135deg, #7C2B24 0%, #5B1E19 100%);
+  border-color: rgba(223, 190, 130, 0.56);
+  box-shadow: 0 8px 22px -6px rgba(91, 30, 25, 0.42);
+}
+
+[data-theme="classical"] .glass-panel,
+[data-theme="classical"] .lab-detail-panel,
+[data-theme="classical"] .wf-hero-copy,
+[data-theme="classical"] .dual-highlight-card,
+[data-theme="classical"] .featured-card,
+[data-theme="classical"] .case-card,
+[data-theme="classical"] .proj-card,
+[data-theme="classical"] .ledger-card {
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px rgba(176, 130, 62, 0.14);
+}
+
+[data-theme="classical"] .home-hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(35, 18, 15, 0.90) 0%, rgba(35, 18, 15, 0.62) 44%, rgba(35, 18, 15, 0.14) 100%),
+    linear-gradient(180deg, rgba(35, 18, 15, 0.10) 0%, rgba(35, 18, 15, 0.56) 100%);
+}
+
+[data-theme="classical"] .featured-body {
+  background: linear-gradient(180deg, #FCF8F1 0%, #F4EBDD 100%);
+}
+
+[data-theme="classical"] .bodhi-video-stage {
+  border-color: rgba(223, 190, 130, 0.50);
+  box-shadow: 0 24px 56px -14px rgba(42, 18, 14, 0.36);
+}
+
+[data-theme="classical"] .pattern-db-hero {
+  background:
+    radial-gradient(ellipse 65% 70% at 22% 55%, rgba(223, 190, 130, 0.18), transparent 65%),
+    radial-gradient(ellipse 60% 65% at 80% 45%, rgba(123, 43, 36, 0.55), transparent 70%),
+    linear-gradient(135deg, #1A110F 0%, #2B1714 52%, #130C0B 100%);
+}
+
+[data-theme="classical"] .case-hover-drawer {
+  background: linear-gradient(180deg, rgba(44, 20, 17, 0.64) 0%, rgba(32, 14, 12, 0.80) 100%);
+}
+
+[data-theme="classical"] .repo-bg-mountains,
+[data-theme="classical"] .repo-bg-buddha {
+  filter: sepia(0.36) saturate(0.9);
+  opacity: 0.46;
+}
+
+[data-theme="classical"] .ai-drawer-head,
+[data-theme="classical"] .modal-head {
+  background: linear-gradient(135deg, #7C2B24 0%, #521A15 100%);
+}
+
+[data-theme="classical"] .luxury-table thead th {
+  background: linear-gradient(180deg, #7B2B24 0%, #63211B 100%);
+}
+
+/* ==========================================================================
+   SCHEME 3: 高级科技风格 — 「玄穹智境 · 蓝金星石」
+   Deep Layered Obsidian-Sapphire Glass · Laser-Scan Cyan · Champagne Gold
+   ========================================================================== */
+[data-theme="tech"] {
+  --bg-canvas: #070D16;
+  --bg-canvas-deep: #04080F;
+  --bg-surface: #0F1A2B;
+  --bg-surface-soft: #0C1524;
+  --bg-glass: rgba(13, 23, 38, 0.80);
+  --bg-recessed: rgba(24, 39, 62, 0.72);
+  --bg-stage-dark: #060B13;
+  --bg-stage-mid: #0D1829;
+
+  --brand-primary: #38BDF8;        /* 精密激光青蓝 */
+  --brand-primary-hover: #5ED0FA;
+  --brand-primary-deep: #0E344D;
+  --brand-primary-tint: rgba(56, 189, 248, 0.12);
+  --brand-primary-tint-strong: rgba(56, 189, 248, 0.22);
+
+  --brand-gold: #D8B376;           /* 鎏光星金（科技与文明桥梁） */
+  --brand-gold-bright: #ECD09A;
+  --brand-gold-tint: rgba(216, 179, 118, 0.16);
+  --brand-seal: #E07A5F;
+  --brand-seal-tint: rgba(224, 122, 95, 0.14);
+
+  --status-ok: #34D399;
+  --status-ok-bg: rgba(52, 211, 153, 0.14);
+
+  --ink-primary: #F1F6FD;
+  --ink-secondary: #BCCDE0;
+  --ink-muted: #8EA5BF;
+  --ink-on-dark: #F4F8FD;
+  --ink-on-dark-muted: rgba(230, 240, 250, 0.78);
+
+  --border-hairline: rgba(120, 188, 238, 0.14);
+  --border-medium: rgba(120, 188, 238, 0.24);
+  --border-gold: rgba(216, 179, 118, 0.42);
+
+  --shadow-xs: 0 4px 12px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 10px 28px -6px rgba(0, 0, 0, 0.48);
+  --shadow-md: 0 18px 44px -10px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.78);
+}
+
+[data-theme="tech"] html,
+[data-theme="tech"] body {
+  background-color: #070D16;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 82% -8%, rgba(28, 86, 138, 0.36), transparent 62%),
+    radial-gradient(ellipse 68% 50% at 10% 106%, rgba(16, 68, 96, 0.28), transparent 60%),
+    linear-gradient(rgba(86, 194, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(86, 194, 232, 0.032) 1px, transparent 1px),
+    linear-gradient(180deg, #09111E 0%, #070D16 54%, #050911 100%);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  color: var(--ink-primary);
+}
+
+/* Ethereal Laser-Scan Mountain & Buddha Watermark in Dark Mode */
+[data-theme="tech"] .ambient-hills {
+  mix-blend-mode: screen;
+  filter: invert(0.92) sepia(0.35) hue-rotate(174deg) saturate(1.5) brightness(0.42) contrast(1.2);
+  opacity: 0.42;
+}
+
+[data-theme="tech"] .repo-bg-mountains,
+[data-theme="tech"] .repo-bg-buddha {
+  mix-blend-mode: screen;
+  filter: invert(0.92) sepia(0.32) hue-rotate(174deg) saturate(1.4) brightness(0.38) contrast(1.2);
+  opacity: 0.44;
+}
+
+/* Luminous Dark Glass Top Bar & Nav */
+[data-theme="tech"] .top-header {
+  border-bottom: 1px solid rgba(112, 184, 236, 0.16);
+}
+
+[data-theme="tech"] .top-header::after {
+  width: 240px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #38BDF8, #D8B376 58%, transparent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+
+[data-theme="tech"] .theme-switcher,
+[data-theme="tech"] .module-nav-bar,
+[data-theme="tech"] .security-mode-switch {
+  background: rgba(12, 22, 36, 0.84);
+  border-color: rgba(112, 184, 236, 0.22);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(186, 226, 255, 0.08);
+}
+
+[data-theme="tech"] .spec-link-btn,
+[data-theme="tech"] .icon-btn {
+  background: rgba(16, 28, 46, 0.82);
+  border-color: rgba(112, 184, 236, 0.24);
+  color: var(--ink-primary);
+}
+
+[data-theme="tech"] .spec-link-btn:hover,
+[data-theme="tech"] .icon-btn:hover,
+[data-theme="tech"] .icon-btn.active {
+  background: linear-gradient(135deg, #134666 0%, #0D2D46 100%);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #FFFFFF;
+}
+
+[data-theme="tech"] .theme-pill.active,
+[data-theme="tech"] .module-nav-item.active,
+[data-theme="tech"] .sub-tab-btn.active,
+[data-theme="tech"] .sec-mode-btn.active,
+[data-theme="tech"] .wf-stage-pill.active,
+[data-theme="tech"] .ai-pill-btn,
+[data-theme="tech"] .btn-primary,
+[data-theme="tech"] .step-chevron.active {
+  background: linear-gradient(135deg, #165578 0%, #0D324D 100%);
+  border: 1px solid rgba(86, 194, 232, 0.56);
+  color: #F4F9FF;
+  box-shadow: 0 8px 24px -4px rgba(14, 96, 148, 0.52), inset 0 1px 0 rgba(160, 228, 255, 0.25);
+}
+
+[data-theme="tech"] .module-nav-item.active::after {
+  background: linear-gradient(90deg, #38BDF8, #D8B376);
+}
+
+/* Layered Smoked Glass Cards with Subtle Specular Top Edge */
+[data-theme="tech"] .glass-panel,
+[data-theme="tech"] .home-module-card,
+[data-theme="tech"] .home-workflow-ribbon,
+[data-theme="tech"] .wf-stepper-bar,
+[data-theme="tech"] .lab-detail-panel,
+[data-theme="tech"] .lab-kpi,
+[data-theme="tech"] .wf-hero-copy,
+[data-theme="tech"] .process-strip,
+[data-theme="tech"] .dual-highlight-card,
+[data-theme="tech"] .proj-kpi-card {
+  background: linear-gradient(180deg, rgba(16, 28, 46, 0.84) 0%, rgba(11, 20, 34, 0.88) 100%);
+  border: 1px solid rgba(112, 184, 236, 0.16);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(176, 224, 255, 0.09);
+}
+
+[data-theme="tech"] .home-module-card:hover {
+  background: rgba(20, 36, 58, 0.92);
+  border-color: rgba(86, 194, 232, 0.45);
+}
+
+[data-theme="tech"] .home-module-card.active {
+  background: linear-gradient(135deg, rgba(20, 74, 108, 0.92) 0%, rgba(12, 42, 66, 0.96) 100%);
+  border-color: rgba(86, 194, 232, 0.68);
+  box-shadow: 0 12px 30px -8px rgba(14, 116, 174, 0.45), inset 0 1px 0 rgba(160, 228, 255, 0.22);
+}
+
+[data-theme="tech"] .home-mod-icon,
+[data-theme="tech"] .lab-tab-icon,
+[data-theme="tech"] .ribbon-step-icon {
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #67D4F8;
+}
+
+[data-theme="tech"] .home-module-card.active .home-mod-icon,
+[data-theme="tech"] .lab-tab-btn.active .lab-tab-icon {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(216, 179, 118, 0.6);
+  color: #ECD09A;
+}
+
+[data-theme="tech"] .lab-tab-btn:hover {
+  background: rgba(20, 36, 58, 0.65);
+  color: #EEF4FC;
+}
+
+[data-theme="tech"] .lab-tab-btn.active {
+  background: linear-gradient(135deg, rgba(20, 56, 84, 0.86) 0%, rgba(13, 33, 54, 0.92) 100%);
+  border-color: rgba(86, 194, 232, 0.5);
+  color: #F4F9FF;
+}
+
+[data-theme="tech"] .lab-main-heading h1,
+[data-theme="tech"] .museum-page-header h1,
+[data-theme="tech"] .lab-detail-panel h2,
+[data-theme="tech"] .wf-hero-copy h2,
+[data-theme="tech"] .ribbon-label-text h4,
+[data-theme="tech"] .lab-kpi strong,
+[data-theme="tech"] .proj-kpi-card strong {
+  color: #F1F6FD;
+}
+
+[data-theme="tech"] .home-hero-card {
+  border-color: rgba(86, 194, 232, 0.34);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.72), 0 0 36px -12px rgba(56, 189, 248, 0.26);
+}
+
+[data-theme="tech"] .home-hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(6, 12, 22, 0.92) 0%, rgba(8, 18, 32, 0.66) 46%, rgba(8, 18, 32, 0.16) 100%),
+    linear-gradient(180deg, rgba(6, 12, 22, 0.10) 0%, rgba(6, 12, 22, 0.58) 100%);
+}
+
+[data-theme="tech"] .featured-card,
+[data-theme="tech"] .collect-card,
+[data-theme="tech"] .method-card,
+[data-theme="tech"] .case-card,
+[data-theme="tech"] .archive-card,
+[data-theme="tech"] .micro-card,
+[data-theme="tech"] .process-mini-card,
+[data-theme="tech"] .proj-card,
+[data-theme="tech"] .select-asset-card,
+[data-theme="tech"] .selected-preview-box,
+[data-theme="tech"] .ledger-card,
+[data-theme="tech"] .bodhi-node-card {
+  background: rgba(15, 26, 43, 0.90);
+  border-color: rgba(112, 184, 236, 0.18);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(176, 224, 255, 0.07);
+}
+
+[data-theme="tech"] .featured-body {
+  background: linear-gradient(180deg, rgba(17, 30, 50, 0.95) 0%, rgba(12, 22, 38, 0.98) 100%);
+}
+
+[data-theme="tech"] .method-body {
+  background: rgba(10, 18, 31, 0.85);
+}
+
+[data-theme="tech"] .featured-card:hover,
+[data-theme="tech"] .collect-card:hover,
+[data-theme="tech"] .case-card:hover,
+[data-theme="tech"] .archive-card:hover,
+[data-theme="tech"] .proj-card:hover {
+  border-color: rgba(86, 194, 232, 0.55);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65), 0 0 24px -6px rgba(56, 189, 248, 0.24);
+}
+
+[data-theme="tech"] .circle-arrow {
+  border-color: rgba(112, 184, 236, 0.34);
+  color: #67D4F8;
+}
+
+[data-theme="tech"] .featured-card:hover .circle-arrow,
+[data-theme="tech"] .hover-parent:hover .circle-arrow {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #06101C;
+}
+
+/* Tech Search Bars, Inputs, Forms & Tables */
+[data-theme="tech"] .repo-search-bar,
+[data-theme="tech"] .sec-search-bar {
+  background: rgba(12, 22, 38, 0.92);
+  border-color: rgba(112, 184, 236, 0.28);
+}
+
+[data-theme="tech"] .repo-search-bar button,
+[data-theme="tech"] .sec-search-bar button {
+  background: linear-gradient(135deg, #1B6891 0%, #104163 100%);
+  color: #F2F8FF;
+}
+
+[data-theme="tech"] .luxury-input,
+[data-theme="tech"] .luxury-textarea,
+[data-theme="tech"] .luxury-select,
+[data-theme="tech"] .radio-chip,
+[data-theme="tech"] .btn-outline {
+  background: rgba(11, 20, 34, 0.92);
+  border-color: rgba(112, 184, 236, 0.26);
+  color: #E8F1FC;
+}
+
+[data-theme="tech"] .radio-chip.active {
+  background: linear-gradient(135deg, #165578 0%, #0D324D 100%);
+  border-color: rgba(86, 194, 232, 0.65);
+  color: #FFFFFF;
+}
+
+[data-theme="tech"] .form-pill-label,
+[data-theme="tech"] .selected-preview-box .box-head,
+[data-theme="tech"] .spec-tag {
+  background: rgba(24, 42, 68, 0.78);
+  border-color: rgba(112, 184, 236, 0.20);
+  color: #BBD0E6;
+}
+
+[data-theme="tech"] .step-chevron {
+  background: rgba(15, 27, 45, 0.84);
+  border-color: rgba(112, 184, 236, 0.18);
+  color: #CBD9E8;
+}
+
+[data-theme="tech"] .step-chevron.completed {
+  background: rgba(22, 64, 94, 0.42);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+[data-theme="tech"] .step-num-badge {
+  background: rgba(56, 189, 248, 0.16);
+  color: #67D4F8;
+}
+
+[data-theme="tech"] .luxury-table thead th {
+  background: linear-gradient(180deg, #133652 0%, #0D263C 100%);
+  border-bottom: 1px solid rgba(86, 194, 232, 0.32);
+  color: #EEF5FD;
+}
+
+[data-theme="tech"] .luxury-table tbody tr {
+  background: rgba(15, 27, 44, 0.88);
+}
+
+[data-theme="tech"] .luxury-table tbody td {
+  color: #C2D2E4;
+  border-color: rgba(112, 184, 236, 0.14);
+}
+
+[data-theme="tech"] .meta-pill-tag {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7AD9FA;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="tech"] .sec-hint-link {
+  background: rgba(56, 189, 248, 0.12);
+  color: #8DDDFB;
+}
+
+[data-theme="tech"] .sec-hint-link.active,
+[data-theme="tech"] .sec-hint-link:hover {
+  background: #165578;
+  color: #FFFFFF;
+}
+
+[data-theme="tech"] .select-asset-card.selected {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="tech"] .select-asset-card.selected .select-check {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #06101C;
+}
+
+[data-theme="tech"] .approval-node.done .approval-circle {
+  background: #144A6A;
+  border-color: #38BDF8;
+  color: #ECD09A;
+}
+
+[data-theme="tech"] .repo-pillar {
+  border-color: rgba(216, 179, 118, 0.36);
+  box-shadow: 0 22px 54px -10px rgba(0, 0, 0, 0.72), 0 0 24px -8px rgba(56, 189, 248, 0.20);
+}
+
+[data-theme="tech"] .repo-pillar:hover {
+  border-color: #56C2E8;
+  box-shadow: 0 28px 64px -10px rgba(0, 0, 0, 0.84), 0 0 34px -6px rgba(56, 189, 248, 0.38);
+}
+
+[data-theme="tech"] .repo-vertical-title {
+  color: #162B38;
+  border-left-color: rgba(168, 127, 73, 0.55);
+}
+
+/* Tech Modals & AI Drawer */
+[data-theme="tech"] .modal-card,
+[data-theme="tech"] .ai-drawer {
+  background: #0B1422;
+  border-color: rgba(86, 194, 232, 0.36);
+  color: #EEF4FC;
+}
+
+[data-theme="tech"] .modal-head,
+[data-theme="tech"] .ai-drawer-head {
+  background: linear-gradient(135deg, #10324D 0%, #0A2033 100%);
+  border-bottom: 1px solid rgba(86, 194, 232, 0.24);
+}
+
+[data-theme="tech"] .chat-bubble.bot {
+  background: rgba(18, 32, 52, 0.92);
+  border-color: rgba(112, 184, 236, 0.20);
+  color: #E2ECF7;
+}
+
+[data-theme="tech"] .chat-bubble.user {
+  background: linear-gradient(135deg, #165578 0%, #0E3754 100%);
+}
+
+[data-theme="tech"] .ai-prompts,
+[data-theme="tech"] .ai-input-row {
+  background: rgba(9, 17, 29, 0.95);
+  border-top-color: rgba(112, 184, 236, 0.16);
+}
+
+[data-theme="tech"] .ai-prompt-chip {
+  background: rgba(18, 34, 56, 0.88);
+  border-color: rgba(112, 184, 236, 0.24);
+  color: #9DDDFB;
+}
+
+[data-theme="tech"] .ai-prompt-chip:hover {
+  background: #165578;
+  color: #FFFFFF;
+}
+
+[data-theme="tech"] .bodhi-video-stage {
+  border-color: rgba(86, 194, 232, 0.40);
+  box-shadow: 0 26px 64px -14px rgba(0, 0, 0, 0.78), 0 0 36px -10px rgba(56, 189, 248, 0.24);
+}
+
+[data-theme="tech"] .pattern-db-hero {
+  background:
+    radial-gradient(ellipse 65% 70% at 22% 55%, rgba(56, 189, 248, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 65% at 80% 45%, rgba(216, 179, 118, 0.18), transparent 70%),
+    linear-gradient(135deg, #081220 0%, #0E233B 52%, #070E18 100%);
+}
+
+[data-theme="tech"] .survey-ruler-svg line { stroke: rgba(103, 212, 248, 0.45); }
+[data-theme="tech"] .survey-ruler-svg polygon:last-child { stroke: #38BDF8; fill: rgba(56, 189, 248, 0.14); }
+
+/* ==========================================================================
+   Sleek 6-Scheme Theme Dropdown Switcher (Clean Museum Header Control)
+   ========================================================================== */
+.theme-dropdown-wrap {
+  position: relative;
+}
+
+.theme-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px 0 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-glass);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--dur-fast) ease;
+  white-space: nowrap;
+}
+
+.theme-dropdown-trigger:hover {
+  border-color: var(--brand-primary);
+  background: var(--bg-surface);
+}
+
+.theme-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.theme-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 288px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-lg);
+  z-index: 95;
+  animation: fadeSlideIn 0.2s var(--ease-luxury);
+}
+
+.theme-menu-group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  padding: 6px 10px 4px;
+  text-transform: uppercase;
+}
+
+.theme-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--dur-fast) ease;
+}
+
+.theme-menu-item:hover {
+  background: var(--brand-primary-tint);
+}
+
+.theme-menu-item.active {
+  background: var(--brand-primary-tint-strong);
+  border-color: var(--border-medium);
+}
+
+.theme-menu-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.theme-menu-name {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: block;
+  line-height: 1.25;
+}
+
+.theme-menu-desc {
+  font-size: 11px;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.theme-mini-chips {
+  display: inline-flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.theme-mini-chips span {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.theme-menu-divider {
+  height: 1px;
+  background: var(--border-hairline);
+  margin: 6px 4px;
+}
+
+/* ==========================================================================
+   SCHEME 4: 中性色极简静奢 — 「素灰玄石 · 建筑雅境」
+   Suzhou Museum / International Gallery Quiet Luxury (Zero Green / Red / Gold)
+   ========================================================================== */
+[data-theme="neutral"] {
+  --bg-canvas: #F1F0ED;
+  --bg-canvas-deep: #E7E5E0;
+  --bg-surface: #FCFCFA;
+  --bg-surface-soft: #F6F5F2;
+  --bg-glass: rgba(252, 252, 250, 0.90);
+  --bg-recessed: #E7E5DF;
+  --bg-stage-dark: #1A1B1D;
+  --bg-stage-mid: #242528;
+
+  --brand-primary: #242527;        /* 玄石炭墨 */
+  --brand-primary-hover: #383A3D;
+  --brand-primary-deep: #141517;
+  --brand-primary-tint: rgba(36, 37, 39, 0.06);
+  --brand-primary-tint-strong: rgba(36, 37, 39, 0.11);
+
+  --brand-gold: #78736A;           /* 暖岩灰褐（纯中性石影，无金色） */
+  --brand-gold-bright: #C8C4BC;    /* 铂灰银白 */
+  --brand-gold-tint: rgba(120, 115, 106, 0.12);
+  --brand-seal: #5A5752;           /* 烟灰石印 */
+  --brand-seal-tint: rgba(90, 87, 82, 0.10);
+
+  --status-ok: #3B4248;
+  --status-ok-bg: rgba(59, 66, 72, 0.10);
+
+  --ink-primary: #1A1B1D;
+  --ink-secondary: #525356;
+  --ink-muted: #848588;
+  --ink-on-dark: #F6F5F2;
+  --ink-on-dark-muted: rgba(246, 245, 242, 0.68);
+
+  --border-hairline: rgba(26, 27, 29, 0.08);
+  --border-medium: rgba(26, 27, 29, 0.16);
+  --border-gold: rgba(120, 115, 106, 0.34);
+
+  --shadow-xs: 0 1px 4px rgba(18, 19, 20, 0.04);
+  --shadow-sm: 0 6px 20px -8px rgba(18, 19, 20, 0.07);
+  --shadow-md: 0 16px 36px -14px rgba(18, 19, 20, 0.10);
+  --shadow-lg: 0 24px 54px -18px rgba(18, 19, 20, 0.16);
+}
+
+[data-theme="neutral"] body {
+  background: linear-gradient(180deg, #F5F4F1 0%, #EFECE7 55%, #E9E6E0 100%);
+}
+
+[data-theme="neutral"] .ambient-hills,
+[data-theme="neutral"] .repo-bg-mountains,
+[data-theme="neutral"] .repo-bg-buddha {
+  filter: grayscale(1) contrast(1.06) brightness(1.03);
+  opacity: 0.28;
+}
+
+[data-theme="neutral"] .top-header::after {
+  width: 120px;
+  height: 1.5px;
+  background: #242527;
+}
+
+/* Architectural Matte Quiet-Luxury Surfaces (No glossy gradients!) */
+[data-theme="neutral"] .ai-pill-btn,
+[data-theme="neutral"] .btn-primary,
+[data-theme="neutral"] .module-nav-item.active,
+[data-theme="neutral"] .home-module-card.active,
+[data-theme="neutral"] .wf-stage-pill.active,
+[data-theme="neutral"] .sec-mode-btn.active,
+[data-theme="neutral"] .step-chevron.active {
+  background: #242527;
+  border-color: #242527;
+  box-shadow: 0 6px 18px -6px rgba(20, 21, 23, 0.28);
+}
+
+[data-theme="neutral"] .ai-pill-btn:hover,
+[data-theme="neutral"] .btn-primary:hover {
+  background: #383A3D;
+  border-color: #383A3D;
+}
+
+[data-theme="neutral"] .module-nav-item.active::after {
+  background: #B8B4AC;
+}
+
+[data-theme="neutral"] .section-title-bar .accent-bar,
+[data-theme="neutral"] .featured-bar,
+[data-theme="neutral"] .lab-main-heading .pillar,
+[data-theme="neutral"] .lab-tab-btn.active::before,
+[data-theme="neutral"] .topic-tab-btn.active::after,
+[data-theme="neutral"] .proj-progress-fill {
+  background: linear-gradient(180deg, #242527 0%, #8A867E 100%);
+}
+
+[data-theme="neutral"] .topic-tab-btn.active::after,
+[data-theme="neutral"] .proj-progress-fill {
+  background: linear-gradient(90deg, #242527 0%, #8A867E 100%);
+}
+
+[data-theme="neutral"] .featured-body {
+  background: #FCFCFA;
+}
+
+[data-theme="neutral"] .case-badge-type {
+  background: rgba(36, 37, 39, 0.84);
+}
+
+[data-theme="neutral"] .home-hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(18, 19, 21, 0.88) 0%, rgba(18, 19, 21, 0.56) 44%, rgba(18, 19, 21, 0.12) 100%),
+    linear-gradient(180deg, rgba(18, 19, 21, 0.08) 0%, rgba(18, 19, 21, 0.48) 100%);
+}
+
+[data-theme="neutral"] .case-hover-drawer,
+[data-theme="neutral"] .collect-overlay-info {
+  background: linear-gradient(180deg, rgba(24, 25, 27, 0.62) 0%, rgba(18, 19, 21, 0.78) 100%);
+  border-top-color: rgba(200, 196, 188, 0.40);
+}
+
+[data-theme="neutral"] .pattern-db-hero {
+  background:
+    radial-gradient(ellipse 65% 70% at 24% 50%, rgba(200, 196, 188, 0.12), transparent 65%),
+    linear-gradient(135deg, #17181A 0%, #232427 52%, #141517 100%);
+}
+
+[data-theme="neutral"] .pattern-search button,
+[data-theme="neutral"] .bodhi-trigger-btn,
+[data-theme="neutral"] .bodhi-domain-node {
+  background: linear-gradient(135deg, #2F3135 0%, #1B1C1F 100%);
+  border-color: rgba(214, 210, 202, 0.68);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="neutral"] .bodhi-leaf-pill {
+  background: rgba(22, 23, 25, 0.78);
+  border-color: rgba(200, 196, 188, 0.45);
+}
+
+[data-theme="neutral"] .bodhi-leaf-pill::before { background: #D2CEC6; }
+[data-theme="neutral"] .ai-pulse-dot { background: #D8D4CC; }
+[data-theme="neutral"] .luxury-table thead th { background: #242527; }
+[data-theme="neutral"] .ai-drawer-head,
+[data-theme="neutral"] .modal-head { background: #242527; }
+
+/* ==========================================================================
+   SCHEME 5: 莫兰迪低饱和美学 — 「雾蓝陶灰 · 静谧展陈」
+   Giorgio Morandi Dusty Slate-Blue & Muted Clay-Greige (Zero Green / Red / Gold)
+   ========================================================================== */
+[data-theme="morandi"] {
+  --bg-canvas: #ECE8E2;
+  --bg-canvas-deep: #E2DCD4;
+  --bg-surface: #F9F7F4;
+  --bg-surface-soft: #F3EFEA;
+  --bg-glass: rgba(249, 247, 244, 0.88);
+  --bg-recessed: #E2DCD4;
+  --bg-stage-dark: #232B32;
+  --bg-stage-mid: #2E3841;
+
+  --brand-primary: #4E606E;        /* 莫兰迪静蓝灰 */
+  --brand-primary-hover: #5E7383;
+  --brand-primary-deep: #394854;
+  --brand-primary-tint: rgba(78, 96, 110, 0.08);
+  --brand-primary-tint-strong: rgba(78, 96, 110, 0.15);
+
+  --brand-gold: #9B8579;           /* 莫兰迪干枯陶灰（灰陶棕，无金色） */
+  --brand-gold-bright: #CFC0B6;    /* 柔雾藕陶 */
+  --brand-gold-tint: rgba(155, 133, 121, 0.14);
+  --brand-seal: #8D756C;           /* 烟粉陶印 */
+  --brand-seal-tint: rgba(141, 117, 108, 0.12);
+
+  --status-ok: #506673;
+  --status-ok-bg: rgba(80, 102, 115, 0.12);
+
+  --ink-primary: #2D3338;          /* 柔墨灰蓝 */
+  --ink-secondary: #5B6268;
+  --ink-muted: #8C8A87;
+  --ink-on-dark: #F5F2EE;
+  --ink-on-dark-muted: rgba(245, 242, 238, 0.72);
+
+  --border-hairline: rgba(78, 96, 110, 0.11);
+  --border-medium: rgba(78, 96, 110, 0.20);
+  --border-gold: rgba(155, 133, 121, 0.38);
+
+  --shadow-xs: 0 2px 8px rgba(48, 56, 64, 0.04);
+  --shadow-sm: 0 8px 22px -8px rgba(48, 56, 64, 0.08);
+  --shadow-md: 0 16px 38px -14px rgba(48, 56, 64, 0.12);
+  --shadow-lg: 0 24px 54px -16px rgba(36, 44, 52, 0.18);
+}
+
+[data-theme="morandi"] body {
+  background:
+    radial-gradient(ellipse 82% 56% at 84% -6%, rgba(155, 133, 121, 0.12), transparent 62%),
+    radial-gradient(ellipse 72% 52% at 10% 104%, rgba(78, 96, 110, 0.09), transparent 62%),
+    linear-gradient(180deg, #F1EDE7 0%, #EAE5DE 52%, #E3DDD4 100%);
+}
+
+[data-theme="morandi"] .ambient-hills,
+[data-theme="morandi"] .repo-bg-mountains,
+[data-theme="morandi"] .repo-bg-buddha {
+  filter: saturate(0.45) contrast(0.95) brightness(1.02);
+  opacity: 0.32;
+}
+
+[data-theme="morandi"] .top-header::after {
+  width: 180px;
+  background: linear-gradient(90deg, #4E606E, #9B8579 65%, transparent);
+}
+
+[data-theme="morandi"] .ai-pill-btn,
+[data-theme="morandi"] .btn-primary,
+[data-theme="morandi"] .module-nav-item.active,
+[data-theme="morandi"] .home-module-card.active,
+[data-theme="morandi"] .wf-stage-pill.active,
+[data-theme="morandi"] .sec-mode-btn.active,
+[data-theme="morandi"] .step-chevron.active {
+  background: linear-gradient(135deg, #536675 0%, #3E4F5C 100%);
+  border-color: rgba(207, 192, 182, 0.45);
+  box-shadow: 0 8px 20px -6px rgba(62, 79, 92, 0.34);
+}
+
+[data-theme="morandi"] .module-nav-item.active::after {
+  background: #CFC0B6;
+}
+
+[data-theme="morandi"] .section-title-bar .accent-bar,
+[data-theme="morandi"] .featured-bar,
+[data-theme="morandi"] .lab-main-heading .pillar,
+[data-theme="morandi"] .lab-tab-btn.active::before {
+  background: linear-gradient(180deg, #4E606E 0%, #9B8579 100%);
+}
+
+[data-theme="morandi"] .topic-tab-btn.active::after,
+[data-theme="morandi"] .proj-progress-fill {
+  background: linear-gradient(90deg, #4E606E 0%, #9B8579 100%);
+}
+
+[data-theme="morandi"] .featured-body {
+  background: linear-gradient(180deg, #F9F7F4 0%, #F1ECE6 100%);
+}
+
+[data-theme="morandi"] .case-badge-type {
+  background: rgba(141, 117, 108, 0.90);
+}
+
+[data-theme="morandi"] .home-hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(34, 42, 49, 0.88) 0%, rgba(34, 42, 49, 0.58) 44%, rgba(34, 42, 49, 0.14) 100%),
+    linear-gradient(180deg, rgba(34, 42, 49, 0.08) 0%, rgba(34, 42, 49, 0.50) 100%);
+}
+
+[data-theme="morandi"] .case-hover-drawer,
+[data-theme="morandi"] .collect-overlay-info {
+  background: linear-gradient(180deg, rgba(44, 54, 62, 0.64) 0%, rgba(32, 40, 46, 0.80) 100%);
+  border-top-color: rgba(207, 192, 182, 0.48);
+}
+
+[data-theme="morandi"] .pattern-db-hero {
+  background:
+    radial-gradient(ellipse 65% 70% at 24% 50%, rgba(155, 133, 121, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 65% at 80% 45%, rgba(78, 96, 110, 0.45), transparent 70%),
+    linear-gradient(135deg, #212930 0%, #2F3A44 52%, #1C2329 100%);
+}
+
+[data-theme="morandi"] .pattern-search button,
+[data-theme="morandi"] .bodhi-trigger-btn,
+[data-theme="morandi"] .bodhi-domain-node {
+  background: linear-gradient(135deg, rgba(96, 114, 128, 0.92) 0%, rgba(64, 78, 90, 0.96) 100%);
+  border-color: rgba(207, 192, 182, 0.78);
+  box-shadow: 0 8px 24px rgba(34, 42, 49, 0.45);
+}
+
+[data-theme="morandi"] .bodhi-leaf-pill {
+  background: rgba(34, 43, 50, 0.78);
+  border-color: rgba(207, 192, 182, 0.50);
+}
+
+[data-theme="morandi"] .bodhi-leaf-pill::before { background: #CFC0B6; }
+[data-theme="morandi"] .ai-pulse-dot { background: #CFC0B6; }
+[data-theme="morandi"] .luxury-table thead th { background: #4E606E; }
+[data-theme="morandi"] .ai-drawer-head,
+[data-theme="morandi"] .modal-head { background: linear-gradient(135deg, #4E606E 0%, #3A4955 100%); }
+
+/* ==========================================================================
+   SCHEME 6: 中国传统非红绿金雅色 — 「宋韵靛青 · 月白藕荷」
+   Song Dynasty Ru-Kiln Moon White, Classical Indigo (花青/靛青) & Ouhe Mauve-Gray (藕荷)
+   ========================================================================== */
+[data-theme="song"] {
+  --bg-canvas: #EEF1F5;
+  --bg-canvas-deep: #E3E8EE;
+  --bg-surface: #FAFBFD;
+  --bg-surface-soft: #F3F6FA;
+  --bg-glass: rgba(250, 251, 253, 0.88);
+  --bg-recessed: #E2E7EE;
+  --bg-stage-dark: #141E2B;
+  --bg-stage-mid: #1D2B3D;
+
+  --brand-primary: #2B445E;        /* 宋瓷靛青 · 传统花青 */
+  --brand-primary-hover: #375675;
+  --brand-primary-deep: #1D3044;
+  --brand-primary-tint: rgba(43, 68, 94, 0.08);
+  --brand-primary-tint-strong: rgba(43, 68, 94, 0.14);
+
+  --brand-gold: #7C6E7C;           /* 传统藕荷灰紫（替代金色，雅致清贵） */
+  --brand-gold-bright: #B8C7D6;    /* 汝窑月白天青 */
+  --brand-gold-tint: rgba(124, 110, 124, 0.12);
+  --brand-seal: #6E5D70;           /* 黛紫印章 */
+  --brand-seal-tint: rgba(110, 93, 112, 0.11);
+
+  --status-ok: #3B607A;            /* 群青石蓝 */
+  --status-ok-bg: rgba(59, 96, 122, 0.11);
+
+  --ink-primary: #1B2530;          /* 徽墨靛黑 */
+  --ink-secondary: #4D5B6B;
+  --ink-muted: #7E8B99;
+  --ink-on-dark: #F3F6FA;
+  --ink-on-dark-muted: rgba(243, 246, 250, 0.72);
+
+  --border-hairline: rgba(43, 68, 94, 0.10);
+  --border-medium: rgba(43, 68, 94, 0.19);
+  --border-gold: rgba(110, 138, 163, 0.38);
+
+  --shadow-xs: 0 2px 8px rgba(24, 38, 56, 0.04);
+  --shadow-sm: 0 8px 22px -8px rgba(24, 38, 56, 0.08);
+  --shadow-md: 0 16px 38px -14px rgba(24, 38, 56, 0.12);
+  --shadow-lg: 0 26px 56px -16px rgba(20, 32, 48, 0.18);
+}
+
+[data-theme="song"] body {
+  background:
+    radial-gradient(ellipse 84% 58% at 84% -6%, rgba(124, 110, 124, 0.10), transparent 62%),
+    radial-gradient(ellipse 72% 54% at 10% 104%, rgba(43, 68, 94, 0.08), transparent 62%),
+    linear-gradient(180deg, #F4F6F9 0%, #ECF0F5 52%, #E3E9F0 100%);
+}
+
+[data-theme="song"] .ambient-hills,
+[data-theme="song"] .repo-bg-mountains,
+[data-theme="song"] .repo-bg-buddha {
+  filter: grayscale(0.75) sepia(0.18) hue-rotate(175deg) brightness(1.03);
+  opacity: 0.30;
+}
+
+[data-theme="song"] .top-header::after {
+  width: 200px;
+  background: linear-gradient(90deg, #2B445E, #7C6E7C 64%, transparent);
+}
+
+[data-theme="song"] .ai-pill-btn,
+[data-theme="song"] .btn-primary,
+[data-theme="song"] .module-nav-item.active,
+[data-theme="song"] .home-module-card.active,
+[data-theme="song"] .wf-stage-pill.active,
+[data-theme="song"] .sec-mode-btn.active,
+[data-theme="song"] .step-chevron.active {
+  background: linear-gradient(135deg, #2E4A66 0%, #1F344A 100%);
+  border-color: rgba(184, 199, 214, 0.45);
+  box-shadow: 0 8px 22px -6px rgba(31, 52, 74, 0.36);
+}
+
+[data-theme="song"] .module-nav-item.active::after {
+  background: #B8C7D6;
+}
+
+[data-theme="song"] .section-title-bar .accent-bar,
+[data-theme="song"] .featured-bar,
+[data-theme="song"] .lab-main-heading .pillar,
+[data-theme="song"] .lab-tab-btn.active::before {
+  background: linear-gradient(180deg, #2B445E 0%, #7C6E7C 100%);
+}
+
+[data-theme="song"] .topic-tab-btn.active::after,
+[data-theme="song"] .proj-progress-fill {
+  background: linear-gradient(90deg, #2B445E 0%, #6E8AA3 55%, #7C6E7C 100%);
+}
+
+[data-theme="song"] .featured-body {
+  background: linear-gradient(180deg, #FAFBFD 0%, #F1F4F8 100%);
+}
+
+[data-theme="song"] .case-badge-type {
+  background: rgba(110, 93, 112, 0.90);
+}
+
+[data-theme="song"] .home-hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(20, 30, 43, 0.88) 0%, rgba(20, 30, 43, 0.58) 44%, rgba(20, 30, 43, 0.14) 100%),
+    linear-gradient(180deg, rgba(20, 30, 43, 0.08) 0%, rgba(20, 30, 43, 0.52) 100%);
+}
+
+[data-theme="song"] .case-hover-drawer,
+[data-theme="song"] .collect-overlay-info {
+  background: linear-gradient(180deg, rgba(24, 38, 54, 0.64) 0%, rgba(16, 26, 38, 0.80) 100%);
+  border-top-color: rgba(184, 199, 214, 0.45);
+}
+
+[data-theme="song"] .pattern-db-hero {
+  background:
+    radial-gradient(ellipse 65% 70% at 24% 50%, rgba(124, 110, 124, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 65% at 80% 45%, rgba(43, 68, 94, 0.58), transparent 70%),
+    linear-gradient(135deg, #131E2B 0%, #1E3248 52%, #101924 100%);
+}
+
+[data-theme="song"] .pattern-search button,
+[data-theme="song"] .bodhi-trigger-btn,
+[data-theme="song"] .bodhi-domain-node {
+  background: linear-gradient(135deg, rgba(50, 78, 108, 0.92) 0%, rgba(30, 50, 72, 0.96) 100%);
+  border-color: rgba(184, 199, 214, 0.78);
+  box-shadow: 0 8px 24px rgba(18, 30, 46, 0.48);
+}
+
+[data-theme="song"] .bodhi-leaf-pill {
+  background: rgba(20, 32, 46, 0.78);
+  border-color: rgba(184, 199, 214, 0.48);
+}
+
+[data-theme="song"] .bodhi-leaf-pill::before { background: #B8C7D6; }
+[data-theme="song"] .ai-pulse-dot { background: #B8C7D6; }
+[data-theme="song"] .luxury-table thead th { background: #2B445E; }
+[data-theme="song"] .ai-drawer-head,
+[data-theme="song"] .modal-head { background: linear-gradient(135deg, #2B445E 0%, #1C2F43 100%); }

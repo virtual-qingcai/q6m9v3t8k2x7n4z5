@@ -1,150 +1,217 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="neutral">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>视觉设计规范总览 · 龙门石窟数字保护实验室</title>
+  <title>六套 UI 视觉提案设计规范总览 · 龙门石窟数字保护实验室</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./themes.css" />
   <style>
-    .spec-wrap { max-width: 1420px; margin: 0 auto; padding: 28px 36px 64px; position: relative; z-index: 1; }
-    .spec-section { margin-top: 34px; }
-    .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .swatch-card { border-radius: var(--radius-md); overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-xs); }
-    .swatch-color { height: 108px; position: relative; padding: 12px; display: flex; align-items: flex-end; }
-    .swatch-hex { font-family: var(--font-tech); font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.88); color: #18201E; }
-    .swatch-meta { padding: 13px 15px; }
-    .swatch-meta strong { display: block; font-family: var(--font-serif); font-size: 15px; color: var(--ink-primary); margin-bottom: 3px; }
-    .swatch-meta span { font-size: 12px; color: var(--ink-muted); line-height: 1.5; display: block; }
-    .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .logo-board { padding: 34px 28px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
-    .logo-board img { height: 58px; width: auto; }
-    .typo-table { display: grid; gap: 12px; }
-    .typo-row { display: grid; grid-template-columns: 200px 1fr 240px; align-items: center; gap: 20px; padding: 18px 22px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-hairline); }
+    .spec-wrap { max-width: 1460px; margin: 0 auto; padding: 20px 36px 64px; position: relative; z-index: 1; }
+    .spec-section { margin-top: 30px; }
+    .schemes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .scheme-card { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-medium); background: var(--bg-surface); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: transform 0.25s ease; }
+    .scheme-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .scheme-preview-banner { padding: 24px 22px 20px; display: flex; flex-direction: column; gap: 15px; position: relative; }
+    .scheme-preview-banner img { height: 40px; width: auto; align-self: flex-start; }
+    .scheme-swatches { display: flex; gap: 8px; }
+    .scheme-swatches span { flex: 1; height: 32px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.10); position: relative; }
+    .scheme-swatches span i { position: absolute; left: 6px; bottom: 4px; font-style: normal; font-family: var(--font-tech); font-size: 9.5px; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,0.48); color: #FFF; }
+    .scheme-body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .scheme-body h3 { font-family: var(--font-serif); font-size: 19px; color: var(--ink-primary); margin-bottom: 4px; }
+    .scheme-body .tag { font-size: 11px; letter-spacing: 0.12em; color: var(--brand-gold); font-family: var(--font-tech); text-transform: uppercase; }
+    .scheme-body p { font-size: 12.8px; color: var(--ink-secondary); line-height: 1.76; }
+    .scheme-badge-new { position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; background: rgba(26,27,29,0.82); color: #FFF; }
+    .scheme-actions { display: flex; gap: 10px; }
   </style>
 </head>
 <body>
   <div class="ambient-hills"></div>
   <div class="spec-wrap">
-    <header class="top-header" style="margin-bottom:28px">
+    <header class="top-header" style="margin-bottom:24px">
       <div class="brand-lockup" onclick="location.href='./index.html'">
-        <img class="brand-logo" src="./assets/logo-primary.png" alt="龙门石窟研究院" />
+        <img id="specLogo" class="brand-logo" src="./assets/logo-neutral.png" alt="龙门石窟研究院" />
         <div class="brand-divider"></div>
         <div class="brand-titles">
           <div class="brand-title-main">
             <span>龙门石窟数字保护实验室</span>
             <span class="sep">/</span>
-            <span>统一视觉设计规范 (Design System)</span>
+            <span>六套 UI 视觉提案全景对照</span>
           </div>
-          <div class="brand-title-sub">AESTHETIC DIRECTION · 「石韵黛青 · 鎏金素笺」</div>
+          <div class="brand-title-sub">CURATED DESIGN DIRECTIONS · NEUTRAL · MORANDI · SONG TRADITIONAL · CLASSIC</div>
         </div>
       </div>
-      <a class="btn-primary" style="text-decoration:none" href="./index.html">进入交互演示大屏 →</a>
+      <div class="header-actions">
+        <a id="enterBtn" class="btn-primary" style="text-decoration:none;padding:9px 22px;font-size:13px" href="./index.html">进入交互演示大屏 →</a>
+      </div>
     </header>
 
-    <div class="glass-panel">
-      <span class="section-eyebrow">DESIGN PHILOSOPHY</span>
-      <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--brand-primary);margin:10px 0">石韵黛青 · 鎏金素笺 — 博物级东方石刻数字美学</h2>
-      <p style="font-size:14.5px;color:var(--ink-secondary);line-height:1.9;max-width:980px">
-        摒弃传统政企大屏常见的刺眼荧光蓝或浑浊草绿，本体系提取龙门石窟伊河石灰岩温润浅米（素笺）、唐代青瓷与古铜氧化质感（黛松青）、盛唐造像金箔余韵（鎏金古铜）以及龙门石窟研究院官方印章朱砂（龙门印朱），构建端庄克制、国际博物馆级的高级色彩秩序；并彻底统一全站五大版块及 32 个子页面的页眉结构、中英文字体规范与交互组件语言。
-      </p>
-    </div>
-
-    <section class="spec-section">
+    <!-- UNIFIED 6 VISUAL PROPOSALS GRID -->
+    <section class="spec-section" style="margin-top:0">
       <div class="section-title-bar">
         <span class="accent-bar"></span>
-        <h3>一、核心色彩体系</h3>
-        <span class="en-tag">UNIFIED LUXURY COLOR TOKENS</span>
+        <h3>六套视觉色系提案全景对照</h3>
+        <span class="en-tag">SIX CURATED VISUAL DIRECTIONS</span>
       </div>
-      <div class="swatch-grid">
-        <div class="swatch-card">
-          <div class="swatch-color" style="background:#1E3A36"><span class="swatch-hex">#1E3A36</span></div>
-          <div class="swatch-meta"><strong>黛松青 · 主品牌色</strong><span>导航激活态、主按钮、核心大标题与书法标识主色，沉稳学术。</span></div>
-        </div>
-        <div class="swatch-card">
-          <div class="swatch-color" style="background:#A87F49"><span class="swatch-hex">#A87F49</span></div>
-          <div class="swatch-meta"><strong>鎏金古铜 · 尊贵点缀</strong><span>选中下划线、英文副标、比例标尺与滑块描边，提升画面精致度。</span></div>
-        </div>
-        <div class="swatch-card">
-          <div class="swatch-color" style="background:#9E4438"><span class="swatch-hex">#9E4438</span></div>
-          <div class="swatch-meta"><strong>龙门印朱 · 文化印记</strong><span>承袭研究院原标志印章色，克制用于印章、序列徽标与必填强调。</span></div>
-        </div>
-        <div class="swatch-card">
-          <div class="swatch-color" style="background:#F5F2EC;border-bottom:1px solid #E5DFD3"><span class="swatch-hex">#F5F2EC</span></div>
-          <div class="swatch-meta"><strong>宣石素笺 · 温润底色</strong><span>4K 大屏长时间观看不刺眼，完美衬托石窟造像与文物原真色彩。</span></div>
-        </div>
-        <div class="swatch-card">
-          <div class="swatch-color" style="background:#141B1A"><span class="swatch-hex">#141B1A</span></div>
-          <div class="swatch-meta"><strong>玄石暗幕 · 展陈视窗</strong><span>用于三维模型、菩提树光效动画与纹饰数据库，营造博物馆聚光感。</span></div>
-        </div>
-      </div>
-    </section>
+      <div class="schemes-grid">
+        <!-- Scheme 1: Neutral -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#F6F5F2 0%,#E8E6E0 100%);border-bottom:1px solid rgba(26,27,29,0.10)">
+            <img src="./assets/logo-neutral.png" alt="素灰玄石 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#242527"><i>#242527</i></span>
+              <span style="background:#78736A"><i>#78736A</i></span>
+              <span style="background:#C8C4BC"><i>#C8C4BC</i></span>
+              <span style="background:#F1F0ED"><i>#F1F0ED</i></span>
+            </div>
+          </div>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">ARCHITECTURAL NEUTRAL</div>
+              <h3>素灰玄石（中性色 · 建筑静奢）</h3>
+              <p>汲取苏州博物馆白墙黛瓦与龙门原石石灰岩肌理，以云石素灰、玄石炭墨与暖岩灰褐配合哑光极简线条构建当代国际美术馆级画册质感，让石刻造像成为视觉主角。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:#242527;border-color:#242527" href="./方案四-中性素灰版.html">打开素灰玄石版 →</a>
+            </div>
+          </div>
+        </article>
 
-    <section class="spec-section">
-      <div class="section-title-bar">
-        <span class="accent-bar"></span>
-        <h3>二、龙门石窟研究院 Logo 配色适配方案</h3>
-        <span class="en-tag">OFFICIAL LOGO RECOLORING SYSTEM</span>
-      </div>
-      <div class="logo-grid">
-        <div class="logo-board" style="background:#F5F2EC">
-          <img src="./assets/logo-primary.png" alt="标准双色版" />
-          <div>
-            <strong style="font-family:var(--font-serif);color:var(--brand-primary);display:block">浅底标准版 · 黛青书法 + 印朱篆章</strong>
-            <span style="font-size:12px;color:var(--ink-muted)">用于全站主顶栏（素笺背景），兼顾品牌庄重感与研究院印章辨识度</span>
+        <!-- Scheme 2: Morandi -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#F2EEE8 0%,#E2DCD4 100%);border-bottom:1px solid rgba(78,96,110,0.14)">
+            <img src="./assets/logo-morandi.png" alt="雾蓝陶灰 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#4E606E"><i>#4E606E</i></span>
+              <span style="background:#9B8579"><i>#9B8579</i></span>
+              <span style="background:#CFC0B6"><i>#CFC0B6</i></span>
+              <span style="background:#ECE8E2"><i>#ECE8E2</i></span>
+            </div>
           </div>
-        </div>
-        <div class="logo-board" style="background:#141B1A;border-color:rgba(203,176,130,0.3)">
-          <img src="./assets/logo-light.png" alt="暗底暖金版" />
-          <div>
-            <strong style="font-family:var(--font-serif);color:#FAF6EE;display:block">暗底尊享版 · 象牙白 + 鎏金印章</strong>
-            <span style="font-size:12px;color:rgba(244,240,232,0.68)">用于纹饰图案智能数据库、沉浸展陈与深色弹窗页眉</span>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">MORANDI MIST</div>
+              <h3>雾蓝陶灰（莫兰迪 · 低饱和美学）</h3>
+              <p>以莫兰迪静蓝灰、干枯陶灰与燕麦雾灰低饱和哑光色阶织就温润丝绒般的展厅氛围，兼具国际艺术馆的静谧雅致与当代文物科研的从容品格。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:linear-gradient(135deg,#536675,#3E4F5C);border-color:#4E606E" href="./方案五-莫兰迪雾蓝版.html">打开雾蓝陶灰版 →</a>
+            </div>
           </div>
-        </div>
-        <div class="logo-board" style="background:#FAF8F4">
-          <img src="./assets/logo-gold.png" alt="单色鎏金版" />
-          <div>
-            <strong style="font-family:var(--font-serif);color:var(--brand-gold);display:block">单色鎏金版 · 专版水印 / 证书徽记</strong>
-            <span style="font-size:12px;color:var(--ink-muted)">用于数字资源归档凭证、展陈暗纹与衍生文创规范</span>
-          </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <section class="spec-section">
-      <div class="section-title-bar">
-        <span class="accent-bar"></span>
-        <h3>三、统一字体体系</h3>
-        <span class="en-tag">TYPOGRAPHY HIERARCHY</span>
-      </div>
-      <div class="typo-table">
-        <div class="typo-row">
-          <div><strong>展示主标题</strong><div style="font-size:12px;color:var(--ink-muted)">Display Serif</div></div>
-          <div style="font-family:var(--font-serif);font-size:32px;font-weight:600;letter-spacing:0.12em;color:var(--brand-primary)">龙门石窟数字保护实验室</div>
-          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Serif SC · 32–40px · SemiBold · +0.10em</div>
-        </div>
-        <div class="typo-row">
-          <div><strong>版块与专题标题</strong><div style="font-size:12px;color:var(--ink-muted)">Section Serif</div></div>
-          <div style="font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:0.06em;color:var(--ink-primary)">流散文物复位研究 · 残损文物复原研究</div>
-          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Serif SC · 18–22px · SemiBold · +0.06em</div>
-        </div>
-        <div class="typo-row">
-          <div><strong>正文与交互控件</strong><div style="font-size:12px;color:var(--ink-muted)">UI Humanist Sans</div></div>
-          <div style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-secondary)">构建“采集—处理—存储—研究—应用”全流程数字化保护体系，实现千年石刻艺术永续传承。</div>
-          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Noto Sans SC / PingFang · 13.5–14.5px · LH 1.85</div>
-        </div>
-        <div class="typo-row">
-          <div><strong>英文副标与资产编号</strong><div style="font-size:12px;color:var(--ink-muted)">Editorial & Technical</div></div>
-          <div>
-            <div style="font-family:var(--font-en-serif);font-size:15px;letter-spacing:0.22em;color:var(--brand-gold)">LONGMEN GROTTOES DIGITAL CONSERVATION LABORATORY</div>
-            <div style="font-family:var(--font-tech);font-size:13px;color:var(--brand-primary);margin-top:4px;font-variant-numeric:tabular-nums">LMGK-IMG-0001 · LY-DEM-001 · DSA-202501180026</div>
+        <!-- Scheme 3: Song Traditional Indigo & Ouhe -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#F5F7FA 0%,#E2E8F0 100%);border-bottom:1px solid rgba(43,68,94,0.14)">
+            <img src="./assets/logo-song.png" alt="宋韵靛青 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#2B445E"><i>#2B445E</i></span>
+              <span style="background:#6E8AA3"><i>#6E8AA3</i></span>
+              <span style="background:#7C6E7C"><i>#7C6E7C</i></span>
+              <span style="background:#EEF1F5"><i>#EEF1F5</i></span>
+            </div>
           </div>
-          <div style="font-family:var(--font-tech);font-size:12px;color:var(--ink-muted)">Cormorant Garamond + Inter (tabular-nums)</div>
-        </div>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">SONG DYNASTY INDIGO</div>
+              <h3>宋韵靛青（传统色 · 靛青月白藕荷）</h3>
+              <p>精选中国传统色中的花青靛蓝、汝窑月白与古玉藕荷紫灰，呈现雨过天青般的宋式文人书卷气与学术殿堂感，印章亦特别定制为雅致藕荷黛紫色。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:linear-gradient(135deg,#2E4A66,#1F344A);border-color:#2B445E" href="./方案六-宋韵靛青版.html">打开宋韵靛青版 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme 4: Stone Celadon -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#F8F5EE 0%,#ECE5D8 100%);border-bottom:1px solid rgba(30,58,54,0.12)">
+            <img src="./assets/logo-primary.png" alt="石韵黛青 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#1E3A36"><i>#1E3A36</i></span>
+              <span style="background:#A87F49"><i>#A87F49</i></span>
+              <span style="background:#9E4438"><i>#9E4438</i></span>
+              <span style="background:#F5F2EC"><i>#F5F2EC</i></span>
+            </div>
+          </div>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">MUSEUM CELADON</div>
+              <h3>石韵黛青（博物雅境 · 黛青鎏金）</h3>
+              <p>宣石素笺配唐瓷黛松青、古铜鎏金与印朱微点缀，清雅沉稳、学术气韵浓厚，忠实衬托石刻造像肌理与色彩。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:linear-gradient(135deg,#1E3A36,#284E48);border-color:#1E3A36" href="./方案一-石韵黛青版.html">打开石韵黛青版 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme 5: Imperial Classical -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#F6EEE2 0%,#E6D7C2 100%);border-bottom:1px solid rgba(176,130,62,0.32)">
+            <img src="./assets/logo-classical.png" alt="丹陛古韵 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#7B2B24"><i>#7B2B24</i></span>
+              <span style="background:#B0823E"><i>#B0823E</i></span>
+              <span style="background:#271C19"><i>#271C19</i></span>
+              <span style="background:#F2EAE0"><i>#F2EAE0</i></span>
+            </div>
+          </div>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">IMPERIAL CLASSICAL</div>
+              <h3>丹陛古韵（盛唐古典 · 丹朱泥金）</h3>
+              <p>沉香古绢配宫墙丹朱与泥金双线边框，端庄华贵，凸显盛唐神都与国家博物特展礼仪感。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:linear-gradient(135deg,#7C2B24,#5B1E19);border-color:#7B2B24" href="./方案二-丹陛古韵版.html">打开丹陛古韵版 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Scheme 6: Dark Tech -->
+        <article class="scheme-card">
+          <div class="scheme-preview-banner" style="background:linear-gradient(135deg,#0B1626 0%,#060C16 100%);border-bottom:1px solid rgba(86,194,232,0.28)">
+            <img src="./assets/logo-tech.png" alt="玄穹科技 Logo" />
+            <div class="scheme-swatches">
+              <span style="background:#070D16"><i>#070D16</i></span>
+              <span style="background:#165578"><i>#165578</i></span>
+              <span style="background:#38BDF8"><i>#38BDF8</i></span>
+              <span style="background:#D8B376"><i>#D8B376</i></span>
+            </div>
+          </div>
+          <div class="scheme-body">
+            <div>
+              <div class="tag">PRECISION DARK-TECH</div>
+              <h3>玄穹科技（暗境智算 · 蓝金星石）</h3>
+              <p>深邃玄石暗境毛玻璃配精密激光蓝与星金点缀，适配暗场 4K/LED 沉浸展厅与科研算力展示。</p>
+            </div>
+            <div class="scheme-actions">
+              <a class="btn-primary" style="text-decoration:none;padding:9px 18px;font-size:13px;flex:1;background:linear-gradient(135deg,#165578,#0D324D);border-color:#165578" href="./方案三-玄穹科技版.html">打开玄穹科技版 →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   </div>
+
+  <script>
+    const LOGOS = {
+      neutral: './assets/logo-neutral.png',
+      morandi: './assets/logo-morandi.png',
+      song: './assets/logo-song.png',
+      stone: './assets/logo-primary.png',
+      classical: './assets/logo-classical.png',
+      tech: './assets/logo-tech.png'
+    };
+    const init = new URLSearchParams(location.search).get('theme') || 'neutral';
+    const t = LOGOS[init] ? init : 'neutral';
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('specLogo').src = LOGOS[t];
+    document.getElementById('enterBtn').href = './index.html?theme=' + t;
+  </script>
 </body>
 </html>
