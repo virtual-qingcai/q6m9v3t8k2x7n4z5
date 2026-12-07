@@ -333,7 +333,10 @@
               <div class="featured-body">
                 <div class="featured-body-left">
                   <span class="featured-bar" aria-hidden="true"></span>
-                  <div class="featured-title">${f.title}</div>
+                  <div class="featured-copy">
+                    <div class="featured-title">${f.title}</div>
+                    <div class="featured-description">${f.description}</div>
+                  </div>
                 </div>
                 <span class="circle-arrow">${ICONS.arrowRight}</span>
               </div>

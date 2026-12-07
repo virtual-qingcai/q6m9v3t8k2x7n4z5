@@ -55,21 +55,25 @@ window.LONGMEN_DATA = {
   homeFeatured: [
     {
       title: '石窟联测',
+      description: '石窟空间基准联测与数字化采集',
       img: './assets/home-featured-grotto-survey.png',
       target: { view: 'outcomes', topic: 'dispersed', sub: 'overview' }
     },
     {
       title: '3D打印巡展',
+      description: '龙门石窟残损及流散文物数据聚合',
       img: './assets/home-featured-3d-exhibition.jpg',
       target: { view: 'projects' }
     },
     {
-      title: '探元计划',
+      title: '腾讯探元计划',
+      description: '微痕浅浮雕高精度建模与纹饰建库检索',
       img: './assets/home-featured-exploration.jpg',
       target: { view: 'outcomes', topic: 'damaged', sub: 'highlights' }
     },
     {
-      title: '荣誉展示',
+      title: '成果汇鉴',
+      description: '龙门石窟荣誉与奖项汇总展示',
       img: './assets/home-featured-honors.jpg',
       target: { view: 'outcomes', topic: 'microtrace', sub: 'overview' }
     }
