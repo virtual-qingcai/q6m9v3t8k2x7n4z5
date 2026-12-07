@@ -27,7 +27,6 @@
     arrowRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
     chevronRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
     chevronLeft: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
-    chevronDown: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
     search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
     compare: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="3" y1="12" x2="21" y2="12"/></svg>',
     check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
@@ -40,35 +39,22 @@
     checkCircle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
     archive: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>',
     gitBranch: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>',
-    palette: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
   };
 
-  /* ---------- Theme Metadata & Resolution (6 Curated Schemes) ---------- */
-  const THEMES = {
-    neutral:   { id: 'neutral',   group: 'new',     label: '素灰玄石', sub: '中性色 · 建筑静奢', dot: '#242527', chips: ['#242527', '#78736A', '#F1F0ED'], logo: './assets/logo-neutral.png' },
-    morandi:   { id: 'morandi',   group: 'new',     label: '雾蓝陶灰', sub: '莫兰迪 · 低饱和雅境', dot: '#4E606E', chips: ['#4E606E', '#9B8579', '#ECE8E2'], logo: './assets/logo-morandi.png' },
-    song:      { id: 'song',      group: 'new',     label: '宋韵靛青', sub: '传统色 · 靛青月白藕荷', dot: '#2B445E', chips: ['#2B445E', '#7C6E7C', '#EEF1F5'], logo: './assets/logo-song.png' },
-    stone:     { id: 'stone',     group: 'classic', label: '石韵黛青', sub: '博物雅境 · 黛青鎏金', dot: '#1E3A36', chips: ['#1E3A36', '#A87F49', '#F5F2EC'], logo: './assets/logo-primary.png' },
-    classical: { id: 'classical', group: 'classic', label: '丹陛古韵', sub: '盛唐古典 · 丹朱泥金', dot: '#7B2B24', chips: ['#7B2B24', '#B0823E', '#F2EAE0'], logo: './assets/logo-classical.png' },
-    tech:      { id: 'tech',      group: 'classic', label: '玄穹科技', sub: '暗境智算 · 蓝金星石', dot: '#38BDF8', chips: ['#070D16', '#165578', '#38BDF8'], logo: './assets/logo-tech.png' }
+  const themeLogos = {
+    portal: './assets/logo-neutral.png',
+    neutral: './assets/logo-neutral.png',
+    morandi: './assets/logo-morandi.png',
+    song: './assets/logo-song.png',
+    stone: './assets/logo-primary.png',
+    classical: './assets/logo-classical.png',
+    tech: './assets/logo-tech.png'
   };
-
-  function resolveInitialTheme() {
-    const params = new URLSearchParams(window.location.search);
-    const fromUrl = params.get('theme');
-    if (fromUrl && THEMES[fromUrl]) return fromUrl;
-    if (window.INITIAL_THEME && THEMES[window.INITIAL_THEME]) return window.INITIAL_THEME;
-    try {
-      const saved = localStorage.getItem('longmen_ui_theme');
-      if (saved && THEMES[saved]) return saved;
-    } catch (_) {}
-    return 'neutral';
-  }
+  const theme = Object.hasOwn(themeLogos, window.INITIAL_THEME) ? window.INITIAL_THEME : 'portal';
+  document.documentElement.dataset.theme = theme;
 
   /* ---------- Application State ---------- */
   const state = {
-    theme: resolveInitialTheme(),
-    themeMenuOpen: false,
     view: 'home',                // home | lab-overview | workflow | repository | projects | outcomes | security
     homeActiveMod: 0,
     activeLab: '2d',
@@ -200,63 +186,35 @@
 
   /* ---------- Render Header & Module Nav ---------- */
   function renderHeader() {
-    const showModuleNav = state.view !== 'home' && state.view !== 'workflow';
-    const curTheme = THEMES[state.theme] || THEMES.neutral;
-    const allThemes = Object.values(THEMES);
-    const renderItem = (t) => `
-      <button class="theme-menu-item ${state.theme === t.id ? 'active' : ''}" data-set-theme="${t.id}">
-        <span class="theme-menu-left">
-          <span class="theme-swatch-dot" style="background:${t.dot}"></span>
-          <span>
-            <span class="theme-menu-name">${t.label}</span>
-            <span class="theme-menu-desc">${t.sub}</span>
-          </span>
-        </span>
-        <span class="theme-mini-chips">${t.chips.map((c) => `<span style="background:${c}"></span>`).join('')}</span>
-      </button>
-    `;
-
+    const isHome = state.view === 'home';
+    const showModuleNav = !isHome && state.view !== 'workflow';
     return `
-      <header class="top-header">
+      <header class="top-header${isHome ? ' top-header--home' : ''}">
         <div class="brand-lockup" data-action="go-home" title="返回平台首页">
-          <img class="brand-logo" src="${curTheme.logo}" alt="龙门石窟研究院 Longmen Grottoes Academy" />
+          <img class="brand-logo" src="${themeLogos[theme]}" alt="龙门石窟研究院 Longmen Grottoes Academy" />
           <div class="brand-divider"></div>
           <div class="brand-titles">
-            <div class="brand-title-main">
-              <span>龙门石窟数字保护实验室</span>
-              <span class="sep">/</span>
-              <span>数据底座综合展示平台</span>
-            </div>
-            <div class="brand-title-sub">LONGMEN GROTTOES DIGITAL CONSERVATION LABORATORY · DATA HUB</div>
+            <small>龙门石窟数字化保护实验室</small>
+            <strong>龙门石窟数据底座综合展示平台</strong>
           </div>
         </div>
         <div class="header-actions">
-          <div class="theme-dropdown-wrap">
-            <button class="theme-dropdown-trigger" data-action="toggle-theme-menu" title="切换视觉色系方案">
-              <span class="theme-swatch-dot" style="background:${curTheme.dot}"></span>
-              <span>风格：${curTheme.label}</span>
-              ${ICONS.chevronDown}
+          ${isHome ? `
+            <nav class="home-header-nav" aria-label="首页导航">
+              <button type="button" aria-current="page" data-action="go-home">首页</button>
+              <button type="button" data-go-wf="collect" disabled>科研工具</button>
+              <button type="button" disabled>数据服务</button>
+              <button type="button" disabled>项目协同</button>
+              <button type="button" data-open-modal="home-help" disabled>帮助中心</button>
+            </nav>
+            <div class="header-action-sep"></div>
+          ` : `
+            <button type="button" class="icon-btn" data-action="go-home" title="平台首页" aria-label="平台首页">
+              ${ICONS.home}
             </button>
-            ${
-              state.themeMenuOpen
-                ? `
-              <div class="theme-dropdown-menu" onclick="event.stopPropagation()">
-                ${allThemes.map(renderItem).join('')}
-              </div>
-            `
-                : ''
-            }
-          </div>
-          <a class="spec-link-btn" href="./design-system.html?theme=${state.theme}" target="_blank" title="查看全部 6 套视觉设计规范对照">
-            ${ICONS.palette}
-            <span>六套规范</span>
-          </a>
-          <div class="header-action-sep"></div>
-          <button class="icon-btn ${state.view === 'home' ? 'active' : ''}" data-action="go-home" title="平台首页">
-            ${ICONS.home}
-          </button>
+          `}
           <button class="ai-pill-btn" data-action="toggle-ai">
-            <span class="ai-pulse-dot"></span>
+            ${isHome ? '' : '<span class="ai-pulse-dot"></span>'}
             ${ICONS.spark}
             <span>AI 助手</span>
           </button>
@@ -283,8 +241,20 @@
   }
 
   /* ---------- VIEW 0: HOME PORTAL ---------- */
+  function homeHeroCopy(module) {
+    if (module.id === 'lab-overview') {
+      return {
+        title: '龙门石窟数字化保护实验室',
+        subtitle: '数据底座综合平台',
+        description: '面向文物保护、研究与应用的数字化工作平台'
+      };
+    }
+    return { title: module.title, subtitle: module.en, description: module.desc };
+  }
+
   function renderHome() {
     const activeMod = DATA.homeModules[state.homeActiveMod] || DATA.homeModules[0];
+    const copy = homeHeroCopy(activeMod);
     return `
       <section class="view-stage home-stage">
         <div class="home-grid-top">
@@ -294,17 +264,10 @@
             `).join('')}
             <div class="home-hero-scrim"></div>
             <div class="home-hero-content">
-              <div class="hero-badge-row">
-                <span class="hero-badge">${activeMod.badge}</span>
-              </div>
               <div class="hero-main-copy">
-                <h2>${activeMod.title}</h2>
-                <div class="hero-en-subtitle">${activeMod.en}</div>
-                <div class="hero-gold-rule"></div>
-                <p class="hero-desc">${activeMod.desc}</p>
-                <div class="hero-cta-row">
-                  <span class="btn-gold-glass">进入专题展示 ${ICONS.arrowRight}</span>
-                </div>
+                <h2>${copy.title}</h2>
+                <div class="hero-en-subtitle">${copy.subtitle}</div>
+                <p class="hero-desc">${copy.description}</p>
               </div>
             </div>
           </div>
@@ -313,14 +276,14 @@
             ${DATA.homeModules
               .map(
                 (m, idx) => `
-              <div class="home-module-card ${idx === state.homeActiveMod ? 'active' : ''}" data-home-mod="${idx}" data-nav-click="${m.id}">
-                <div class="home-mod-icon">${ICONS[m.icon]}</div>
-                <div class="home-mod-text">
-                  <div class="home-mod-title">${m.title}</div>
-                  <div class="home-mod-en">${m.en}</div>
-                </div>
-                <div class="home-mod-arrow">${ICONS.chevronRight}</div>
-              </div>
+              <button type="button" class="home-module-card ${idx === state.homeActiveMod ? 'active' : ''}" data-home-mod="${idx}" data-nav-click="${m.id}">
+                <span class="home-mod-icon">${ICONS[m.icon]}</span>
+                <span class="home-mod-text">
+                  <span class="home-mod-title">${m.title}</span>
+                  <span class="home-mod-en">${m.en}</span>
+                </span>
+                <span class="home-mod-arrow">${ICONS.chevronRight}</span>
+              </button>
             `
               )
               .join('')}
@@ -369,11 +332,7 @@
               </div>
               <div class="featured-body">
                 <div class="featured-body-left">
-                  <span class="featured-bar"></span>
-                  <div style="min-width:0">
-                    <div class="featured-title">${f.title}</div>
-                    <div class="featured-en">${f.en}</div>
-                  </div>
+                  <div class="featured-title">${f.title}</div>
                 </div>
                 <span class="circle-arrow">${ICONS.arrowRight}</span>
               </div>
@@ -409,7 +368,6 @@
           <div class="lab-kpi-strip">
             <div class="lab-kpi"><strong>1,067 m²</strong><span>实验室建设面积</span></div>
             <div class="lab-kpi"><strong>6 大空间</strong><span>全流程科研单元</span></div>
-            <div class="lab-kpi"><strong>200 TB+</strong><span>可扩展存储底座</span></div>
           </div>
         </div>
 
@@ -663,8 +621,8 @@
         <div class="bodhi-stage-grid">
           <div class="bodhi-video-stage ${state.bodhiGrown ? 'is-grown' : ''} ${state.bodhiVideoPlaying ? 'has-video-playing' : ''}" id="bodhiStage">
             <!-- Resting dark moonlit stone Bodhi frame -->
-            <img class="bodhi-layer" src="./assets/bodhi-cg-dormant.jpg" alt="龙门石窟数字化菩提树（待唤醒）" />
-            <img class="bodhi-layer bodhi-layer--lit" src="./assets/bodhi-cg-bloomed.jpg" alt="" />
+            <img class="bodhi-layer" src="./assets/bodhi-cg-dormant-natural-trunk.jpg" alt="龙门石窟数字化菩提树（待唤醒）" />
+            <img class="bodhi-layer bodhi-layer--lit" src="./assets/bodhi-cg-bloomed-natural-trunk.jpg" alt="" />
             <canvas id="bodhiFxCanvas" class="bodhi-fx-canvas" aria-hidden="true"></canvas>
             <!-- Optional Native MP4 Video Layer (auto-plays if user imports local MP4) -->
             <video id="bodhiNativeVideo" class="bodhi-native-video" src="${videoSrc}" playsinline preload="metadata"></video>
@@ -830,7 +788,7 @@
               .map(
                 (c) => `
               <article class="repo-pillar ${c.heightClass}" data-repo-cat="${c.id}">
-                <img class="repo-pillar-bg" src="${c.img}" alt="${c.title}" />
+                ${c.img ? `<img class="repo-pillar-bg" src="${c.img}" alt="${c.title}" />` : ''}
                 <h2 class="repo-vertical-title">${c.title}</h2>
                 <div class="repo-pillar-hover-pill">
                   <span>进入${c.title}</span>
@@ -1836,6 +1794,14 @@
             <button type="button" class="modal-close" aria-label="关闭弹窗" data-action="close-modal">${ICONS.close}</button>
           </div>
           <div class="modal-body">
+            ${m.help ? `
+              <dl class="home-help-list">
+                <dt>科研工具</dt><dd>打开科研流程，查看采集、建库、研究和应用。</dd>
+                <dt>数据服务</dt><dd>前往工作台资源库，搜索文物资料与项目成果。</dd>
+                <dt>项目协同</dt><dd>前往工作台项目管理，查看项目进度和任务。</dd>
+                <dt>AI 助手</dt><dd>从页眉打开助手，咨询平台功能和科研流程。</dd>
+              </dl>
+            ` : `
             ${
               m.compare
                 ? `<div style="height:400px;margin-bottom:18px">${sliderHTML('modal-cmp', m.left, m.right, '常规原貌', '微痕增强', m.sub, 50)}</div>`
@@ -1847,6 +1813,7 @@
             </div>
             <p style="font-size:14px;line-height:1.85;color:var(--ink-secondary)">${m.desc}</p>
             ${m.sourceId ? `<p><a href="https://www.lmsk.org.cn/home/whsb_detail.html?id=${m.sourceId}" target="_blank" rel="noopener noreferrer">查看龙门石窟研究院原始对比</a></p>` : ''}
+            `}
           </div>
         </div>
       </div>
@@ -1903,10 +1870,14 @@
     { delay: 0.03, duration: 0.97, points: [[965, 652], [904, 650], [875, 631], [830, 621], [796, 608], [773, 584], [755, 551]] },
     { delay: 0.23, duration: 0.92, points: [[397, 677], [442, 659], [486, 638], [523, 615], [555, 611], [591, 586], [612, 561]] },
     { delay: 0.20, duration: 0.94, points: [[903, 733], [879, 718], [849, 711], [833, 686], [809, 668], [795, 646], [777, 631], [754, 608]] },
+    { delay: 0.28, duration: 1.04, points: [[535, 693], [543, 659], [554, 640], [578, 623], [605, 614], [627, 589], [643, 552]] },
+    { delay: 0.38, duration: 0.96, points: [[856, 707], [835, 694], [823, 672], [812, 650], [785, 632], [760, 617], [743, 592], [729, 559]] },
 
     { delay: 0.65, duration: 1.13, points: [[626, 580], [630, 542], [642, 500], [651, 466], [650, 439], [625, 400], [610, 369]] },
     { delay: 0.76, duration: 1.04, points: [[759, 580], [752, 545], [750, 513], [735, 485], [724, 459], [725, 435], [740, 399], [764, 370]] },
     { delay: 1.08, duration: 0.83, points: [[683, 464], [685, 444], [679, 420], [671, 401], [661, 379], [654, 355], [652, 336]] },
+    { delay: 0.86, duration: 1.20, points: [[595, 657], [623, 639], [643, 613], [656, 581], [672, 550], [680, 526], [679, 496], [667, 465], [653, 433]] },
+    { delay: 1.03, duration: 1.09, points: [[746, 644], [726, 627], [713, 603], [704, 576], [702, 550], [700, 527], [693, 502], [692, 474], [701, 450]] },
 
     { delay: 1.42, duration: 1.12, crown: true, points: [[634, 419], [610, 382], [578, 361], [541, 351], [506, 334], [466, 314], [420, 298], [374, 284], [332, 293]] },
     { delay: 1.51, duration: 1.11, crown: true, points: [[614, 378], [594, 341], [580, 304], [570, 269], [576, 234], [592, 203], [615, 171]] },
@@ -2173,9 +2144,6 @@
   }
 
   function render() {
-    if (document.documentElement.dataset.theme !== state.theme) {
-      document.documentElement.dataset.theme = state.theme;
-    }
     const app = document.getElementById('app');
     const oldCanvas = app.querySelector('#bodhiFxCanvas');
     const oldVideoSource = app.querySelector('#bodhiNativeVideo')?.getAttribute('src');
@@ -2190,8 +2158,8 @@
 
     const template = document.createElement('template');
     template.innerHTML = `
-      <div class="ambient-hills"></div>
-      <div class="app-shell"${state.modalData ? ' inert' : ''}>
+      ${state.view === 'home' ? '' : '<div class="ambient-hills"></div>'}
+      <div class="app-shell${state.view === 'home' ? ' app-shell--home' : ''}"${state.modalData ? ' inert' : ''}>
         ${renderHeader()}
         ${viewHTML}
       </div>
@@ -2221,36 +2189,6 @@
     const listen = (element, type, handler, options) => {
       element.addEventListener(type, handler, { ...options, signal });
     };
-    // 6-Scheme Theme Dropdown Switcher
-    const themeToggleBtn = root.querySelector('[data-action="toggle-theme-menu"]');
-    if (themeToggleBtn) {
-      listen(themeToggleBtn, 'click', (e) => {
-        e.stopPropagation();
-        state.themeMenuOpen = !state.themeMenuOpen;
-        render();
-      });
-    }
-    if (state.themeMenuOpen) {
-      listen(root, 'click', () => {
-        if (state.themeMenuOpen) {
-          state.themeMenuOpen = false;
-          render();
-        }
-      }, { once: true });
-    }
-    root.querySelectorAll('[data-set-theme]').forEach((el) =>
-      listen(el, 'click', (e) => {
-        e.stopPropagation();
-        const nextTheme = el.dataset.setTheme;
-        if (THEMES[nextTheme]) {
-          state.theme = nextTheme;
-          state.themeMenuOpen = false;
-          try { localStorage.setItem('longmen_ui_theme', nextTheme); } catch (_) {}
-          render();
-        }
-      })
-    );
-
     // Go home
     root.querySelectorAll('[data-action="go-home"]').forEach((el) =>
       listen(el, 'click', () => {
@@ -2272,7 +2210,7 @@
     const homeImages = homeHero?.querySelectorAll('.home-hero-bg');
     const homeCards = root.querySelectorAll('[data-home-mod]');
     homeCards.forEach((el, index) => {
-      listen(el, 'mouseenter', () => {
+      const previewModule = () => {
         const previous = state.homeActiveMod;
         if (previous === index) return;
 
@@ -2283,11 +2221,13 @@
         homeCards[previous].classList.remove('active');
         el.classList.add('active');
         homeHero.dataset.nav = module.id;
-        homeHero.querySelector('.hero-badge').textContent = module.badge;
-        homeHero.querySelector('.hero-main-copy h2').textContent = module.title;
-        homeHero.querySelector('.hero-en-subtitle').textContent = module.en;
-        homeHero.querySelector('.hero-desc').textContent = module.desc;
-      });
+        const copy = homeHeroCopy(module);
+        homeHero.querySelector('.hero-main-copy h2').textContent = copy.title;
+        homeHero.querySelector('.hero-en-subtitle').textContent = copy.subtitle;
+        homeHero.querySelector('.hero-desc').textContent = copy.description;
+      };
+      listen(el, 'mouseenter', previewModule);
+      listen(el, 'focus', previewModule);
       listen(el, 'click', () => navigate({ view: el.dataset.navClick }));
     });
 
@@ -2603,7 +2543,9 @@
       listen(el, 'click', () => {
         const kind = el.dataset.openModal;
         const id = el.dataset.itemId;
-        if (kind === 'collect') {
+        if (kind === 'home-help') {
+          state.modalData = { title: '帮助中心', help: true };
+        } else if (kind === 'collect') {
           const item = DATA.workflow.collect.types[Number(id)];
           if (item) state.modalData = { title: item.title, img: item.img, meta: item.sub, label: '采集方式', desc: item.desc };
         } else if (kind === 'disp-arc') {

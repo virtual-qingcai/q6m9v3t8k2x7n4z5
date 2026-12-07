@@ -11,7 +11,7 @@ window.LONGMEN_DATA = {
       en: 'Laboratory Overview',
       badge: 'CORE PLATFORM · 01',
       desc: '以数字科技赋能石窟保护与研究，构建集二维、三维、人工智能、光谱、存储算力及数字交互于一体的综合实验平台。',
-      heroImg: './assets/home-lab-overview.jpg',
+      heroImg: './assets/home-lab-overview-new.png',
       icon: 'layers'
     },
     {
@@ -54,27 +54,23 @@ window.LONGMEN_DATA = {
 
   homeFeatured: [
     {
-      title: '流散文物数据聚合',
-      en: 'Data Aggregation of Dispersed Cultural Relics',
-      img: './assets/home-card-1.jpg',
+      title: '石窟联测',
+      img: './assets/home-featured-grotto-survey.png',
       target: { view: 'outcomes', topic: 'dispersed', sub: 'overview' }
     },
     {
-      title: '古阳洞数字化保护工程',
-      en: 'Guyang Cave Digital Conservation Project',
-      img: './assets/home-card-2.jpg',
+      title: '3D打印巡展',
+      img: './assets/home-featured-3d-exhibition.jpg',
       target: { view: 'projects' }
     },
     {
-      title: '虚拟复原与3D打印',
-      en: 'Virtual Restoration and 3D Printing',
-      img: './assets/home-card-3.jpg',
+      title: '探源计划',
+      img: './assets/home-featured-exploration.jpg',
       target: { view: 'outcomes', topic: 'damaged', sub: 'highlights' }
     },
     {
-      title: '微痕迹识别与研究',
-      en: 'Micro-trace Identification and Research',
-      img: './assets/home-card-4.jpg',
+      title: '荣誉展示',
+      img: './assets/home-featured-honors.jpg',
       target: { view: 'outcomes', topic: 'microtrace', sub: 'overview' }
     }
   ],
@@ -209,9 +205,9 @@ window.LONGMEN_DATA = {
           img: './assets/wf-db-cloud-longmen.jpg'
         },
         {
-          title: '万佛洞数字资源',
-          sub: '盛唐洞窟高精度数字化成果',
-          img: './assets/wf-db-3.jpg'
+          title: '拓片资源库',
+          sub: '拓片数字档案',
+          img: './assets/wf-db-rubbings.jpg'
         },
         {
           title: '浅浮雕纹饰图案数据库',
@@ -360,7 +356,7 @@ window.LONGMEN_DATA = {
         en: 'Academy Collection',
         count: '1,420 件套',
         heightClass: 'pillar-collection',
-        img: './assets/repo-collection.jpg',
+        img: './assets/repo-collection-standing-buddha.jpg',
         desc: '龙门石窟研究院库房珍藏造像残件、飞天石刻与出土石质文物'
       },
       {
