@@ -4551,13 +4551,13 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
     &::after { display:none }
     & img {
       inset:auto 0 0;
-      height:76%;
+      height:68%;
       object-fit:cover;
       object-position:center;
-      mask-image:linear-gradient(184deg,
-        transparent 6%, rgb(0 0 0 / 6%) 10%, rgb(0 0 0 / 55%) 15%,
-        rgb(0 0 0 / 95%) 20%, black 24%, black 79%,
-        rgb(0 0 0 / 85%) 84%, rgb(0 0 0 / 32%) 92%, transparent 97%);
+      mask-image:linear-gradient(181deg,
+        transparent 0%, rgb(0 0 0 / 18%) 4%, rgb(0 0 0 / 72%) 9%,
+        black 14%, black 87%,
+        rgb(0 0 0 / 88%) 92%, rgb(0 0 0 / 40%) 97%, transparent 100%);
     }
   }
   &.pillar-dispersed {
