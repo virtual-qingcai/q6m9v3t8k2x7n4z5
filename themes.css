@@ -1031,21 +1031,27 @@
 
 /* Shared homepage and inner-page palette */
 [data-theme="portal"] {
+  --portal-ink: #2d4242;
+  --portal-accent: #457470;
+  --portal-accent-dark: #365e5c;
+  --portal-stage: #3b5655;
+  --portal-gradient-end: var(--portal-accent-dark);
+  --portal-overlay: rgb(54 94 92 / 90%);
   --bg-canvas: var(--portal-canvas);
   --bg-canvas-deep: #eaeeee;
   --bg-surface: var(--portal-surface);
   --bg-surface-soft: #f5f8f7;
   --bg-glass: rgb(250 251 251 / 92%);
   --bg-recessed: var(--portal-accent-soft);
-  --bg-stage-dark: var(--portal-ink);
+  --bg-stage-dark: var(--portal-stage);
   --bg-stage-mid: var(--portal-accent-dark);
 
   --brand-primary: var(--portal-accent);
   --brand-primary-hover: var(--portal-accent-dark);
-  --brand-primary-deep: var(--portal-ink);
-  --brand-primary-tint: rgb(38 86 90 / 8%);
+  --brand-primary-deep: var(--portal-accent-dark);
+  --brand-primary-tint: rgb(69 116 112 / 8%);
   --brand-primary-tint-strong: var(--portal-accent-soft);
-  --brand-gold: #32686b;
+  --brand-gold: var(--portal-accent);
   --brand-gold-bright: #b1d4d2;
   --brand-gold-tint: var(--portal-accent-soft);
 
@@ -1056,7 +1062,7 @@
   --ink-on-dark-muted: rgb(250 251 251 / 78%);
   --border-hairline: var(--portal-border);
   --border-medium: #cbd8d7;
-  --border-gold: rgb(38 86 90 / 34%);
+  --border-gold: rgb(69 116 112 / 34%);
   --shadow-xs: var(--portal-shadow);
 }
 

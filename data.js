@@ -1,5 +1,5 @@
 /* ==========================================================================
-   龙门石窟数字保护实验室 · 数据底座综合展示平台
+   龙门石窟数字保护实验室 · 数据底座综合平台
    Structured Official Content Dataset (Verified against all DOCX / PPTX / PNGs)
    ========================================================================== */
 
@@ -11,7 +11,7 @@ window.LONGMEN_DATA = {
       en: 'Laboratory Overview',
       badge: 'CORE PLATFORM · 01',
       desc: '以数字科技赋能石窟保护与研究，构建集二维、三维、人工智能、光谱、存储算力及数字交互于一体的综合实验平台。',
-      heroImg: './assets/home-lab-overview-new.png',
+      heroImg: './assets/collection-dec/lab.webp',
       icon: 'layers'
     },
     {
@@ -20,7 +20,7 @@ window.LONGMEN_DATA = {
       en: 'Digital Heritage Repository',
       badge: 'HERITAGE ARCHIVE · 02',
       desc: '汇聚石窟本体、流散文物、院藏文物与考古文献等多源文物数字档案，实现标准化编目、分级授权与快速检索。',
-      heroImg: './assets/home-resource-library.jpg',
+      heroImg: './assets/display/collection-library-main.f13ae8a3a83d.webp',
       icon: 'database'
     },
     {
@@ -29,7 +29,7 @@ window.LONGMEN_DATA = {
       en: 'Digital Project Management',
       badge: 'CONSERVATION PROJECTS · 03',
       desc: '统筹石窟全域测绘、重点洞窟数字化保护工程与跨机构联合科研项目，全过程可视化跟踪里程碑与成果交付。',
-      heroImg: './assets/wf-collect-hero.jpg',
+      heroImg: './assets/collection-dec/projects.webp',
       icon: 'folder'
     },
     {
@@ -38,7 +38,7 @@ window.LONGMEN_DATA = {
       en: 'Digital Research Outcomes',
       badge: 'SCIENTIFIC ACHIEVEMENTS · 04',
       desc: '以数字技术赋能石窟保护与研究，系统呈现流散文物复位、残损文物虚拟复原与微痕浅浮雕智能识别核心成果。',
-      heroImg: './assets/hero-outcomes.jpg',
+      heroImg: './assets/collection-dec/research.webp',
       icon: 'flask'
     },
     {
@@ -47,35 +47,413 @@ window.LONGMEN_DATA = {
       en: 'Asset Management & Security',
       badge: 'TRUSTED GOVERNANCE · 05',
       desc: '建立数据使用七步合规闭环、全生命周期版本溯源与“主存储+本地+异地”三级容灾备份体系，守护千年数字资产。',
-      heroImg: './assets/home-asset-security.jpg',
+      heroImg: './assets/display/resource-governance-main.9c054e4c074b.webp',
       icon: 'shield'
     }
   ],
+
+  showcaseCards: [
+    {
+      title: '石窟联测',
+      description: '石窟空间基准联测与数字化采集',
+      img: './assets/showcase-hd/survey-overview.png',
+      target: { view: 'showcase', showcaseTopic: 'survey' }
+    },
+    {
+      title: '数字成果展',
+      description: '龙门石窟残损及流散文物数据聚合',
+      img: './assets/showcase-hd/tour-hall.jpg',
+      target: { view: 'showcase', showcaseTopic: 'tour', tourView: 'map', tourActiveIdx: 1 }
+    },
+    {
+      title: '腾讯探元计划',
+      description: '微痕浅浮雕高精度建模与纹饰建库检索',
+      img: './assets/sc-home-card-3.jpg',
+      target: { view: 'showcase', showcaseTopic: 'tanyuan' }
+    },
+    {
+      title: '成果汇鉴',
+      description: '龙门石窟荣誉与奖项汇总展示',
+      img: './assets/showcase-hd/tour-yihuang.jpg',
+      target: { view: 'showcase', showcaseTopic: 'honors', honorPage: 0 }
+    }
+  ],
+
+  showcase: {
+    nav: [
+      { id: 'survey', title: '石窟联测', en: 'JOINT SURVEY' },
+      { id: 'tour', title: '数字成果展', en: 'DIGITAL ACHIEVEMENTS EXHIBITION' },
+      { id: 'tanyuan', title: '腾讯探元计划', en: 'TANYUAN PROGRAM' },
+      { id: 'honors', title: '成果汇鉴', en: 'HONORS & RECOGNITION' }
+    ],
+
+    /* 01 · 石窟联测 */
+    survey: {
+      eyebrow: 'TOPIC 01 · JOINT SURVEY',
+      title: '石窟联测',
+      heroImg: './assets/showcase-hd/survey-detail-1.png',
+      desc: '石窟联测是以统一空间基准为核心，对石窟寺及其周边环境开展的系统性测绘与数字化采集工程。通过三维激光扫描、近景摄影测量、无人机航测等多手段协同，构建毫米级精度的石窟空间坐标基准，为文物保护、虚拟修复与数字展示提供可量测、可追溯、可复用的数据底座。',
+      motto: '统一基准 · 毫米精度 · 多源协同 · 成果复用',
+      workflow: [
+        {
+          id: 'sv-1',
+          step: 'STEP 01',
+          title: '现场踏勘',
+          sub: '摸清分布与现状',
+          img: './assets/showcase-hd/survey-overview.png',
+          desc: '实地踏勘龙门东西山石窟崖体走向、洞窟空间分布、通视条件与周边伊河地形环境，系统梳理重点测区与困难遮挡区域，编制科学可行的联测布点与作业实施方案。'
+        },
+        {
+          id: 'sv-2',
+          step: 'STEP 02',
+          title: '控制测量',
+          sub: '建立统一基准',
+          img: './assets/showcase-hd/survey-river.png',
+          desc: '布设高精度 GNSS 与全站仪首级及加密控制网，打通东山、西山与伊河两岸三维坐标基准，确保全窟区跨洞窟、跨尺度测绘数据在同一坐标系下无缝衔接。'
+        },
+        {
+          id: 'sv-3',
+          step: 'STEP 03',
+          title: '数据采集',
+          sub: '多源协同采集',
+          img: './assets/showcase-hd/survey-detail-2.png',
+          desc: '协同开展无人机倾斜摄影航测、地面三维激光扫描与近景摄影测量，兼顾崖壁大场景地形地貌与窟内造像微细结构，获取毫米级高精度点云与真彩色纹理影像。'
+        },
+        {
+          id: 'sv-4',
+          step: 'STEP 04',
+          title: '数据处理',
+          sub: '配准与精度检验',
+          img: './assets/showcase-hd/survey-detail-1.png',
+          desc: '完成海量点云去噪、多站点精确配准、空三加密与三维网格重建及纹理映射，通过检查点逐项核验平面与高程误差，确保各项成果满足毫米级文物测绘规范。'
+        },
+        {
+          id: 'sv-5',
+          step: 'STEP 05',
+          title: '成果验交',
+          sub: '归档共享应用',
+          img: './assets/showcase-hd/survey-overview.png',
+          desc: '按照石窟寺数字化建档标准完成成果质检、元数据编目与数据底座归档验交，输出实景三维模型、正射影像图与矢量测绘图，支撑保护监测、考古研究与数字展陈复用。'
+        }
+      ],
+      areas: [
+        {
+          id: 'area-1',
+          title: '西山石窟',
+          en: 'WEST HILL GROTTOES',
+          img: './assets/showcase-hd/survey-overview.png',
+          desc: '西山崖面上窟龛密布，是龙门石窟开凿最早、规模最大的一处窟区，联测在此建立起统一的坐标基准。',
+          detail: '西山石窟北起潜溪寺、南至极南洞，集中了北魏至盛唐最具代表性的大型皇家洞窟（如宾阳三洞、古阳洞、万佛洞、莲花洞与奉先寺）。联测工程通过天地一体多源采集，在西山构建起贯通全崖面的统一三维空间基准网。'
+        },
+        {
+          id: 'area-2',
+          title: '奉先寺',
+          en: 'FENGXIAN TEMPLE',
+          img: './assets/showcase-hd/survey-detail-1.png',
+          desc: '奉先寺是龙门唐代著名的露天大像龛，依崖而凿，联测对其崖面与窟龛做了高精度三维重建。',
+          detail: '作为龙门石窟规模最宏伟的唐代皇家露天大像龛，奉先寺大卢舍那像龛依崖开凿、体量巍峨。联测采用无人机航测与地面长/短距三维激光扫描融合方案，实现巨型崖壁、九尊大像及题记碑刻的毫米级一体化三维重建。'
+        },
+        {
+          id: 'area-3',
+          title: '东山石窟',
+          en: 'EAST HILL GROTTOES',
+          img: './assets/showcase-hd/survey-detail-2.png',
+          desc: '东山崖面窟龛层叠，多为唐代开凿的中小洞窟，联测完成了窟区崖壁的毫米级采集与建档。',
+          detail: '东山石窟与西山隔伊河相望，崖面窟龛层叠错落，汇聚擂鼓台三洞、看经寺、千手千眼观音龛等盛唐精品。联测工程与西山共用同一空间基准，完成了东山崖壁本体及洞窟群的高精度空间建档。'
+        },
+        {
+          id: 'area-4',
+          title: '万佛沟',
+          en: 'WANFOGOU AREA',
+          img: './assets/showcase-hd/survey-river.png',
+          desc: '东山一侧的万佛沟崖壁上密布小型佛龛，联测逐龛采集，留下了可量测、可追溯的数字底本。',
+          detail: '万佛沟位于东山南侧幽谷崖壁，分布着大量体量精致、风化敏感的小型佛龛与造像遗迹。联测工作采取精细化逐龛扫描与近景摄影策略，为每一处小型龛像留存可量测、可比对、可追溯的永久数字底本。'
+        }
+      ]
+    },
+
+    /* 02 · 3D打印巡展（按真实时间线与城市坐标编排 · 共 7 场巡展） */
+    tour: {
+      eyebrow: 'TOPIC 02 · DIGITAL ACHIEVEMENTS EXHIBITION',
+      title: '数字成果展',
+      heroImg: './assets/showcase-hd/tour-hero.jpg',
+      desc: '龙门石窟残损及流散文物数据聚合3D打印巡展，集中展示研究院在虚拟修复及复位合璧文物方面的3D打印成果。通过整合残损、流散文物的数据资源、历史影像与考古研究成果，构建“分部数据采集—三维建模与虚拟修复—活化展示应用”的全链条技术体系，形成“数据聚合”特色模式，实现数字层面的“身首合一、复位合璧”，有效降低实体文物运输的安全风险。',
+      motto: '数据聚合 · 虚拟修复 · 复位合璧 · 活化展示',
+      stats: [
+        { val: '7 场', label: '全国专题巡展' },
+        { val: '6 座', label: '中原·江南联动城' },
+        { val: '1:1', label: 'SLA 3D打印复位' }
+      ],
+      exhibitions: [
+        {
+          id: 'ex-1',
+          num: '01',
+          year: '2021',
+          dateTag: '2021.09',
+          period: '2021年9月18日 — 2022年1月8日',
+          city: '上海',
+          shortCity: '上海',
+          venue: '上海大学博物馆',
+          title: '「铭心妙相」',
+          sub: '龙门石窟艺术对话特展',
+          honor: '古阳洞北壁三龛首赴申城',
+          img: './assets/disp-after.jpg',
+          coord: { x: 765, y: 384 },
+          labelDx: 16,
+          labelDy: 5,
+          labelAnchor: 'start',
+          desc: '龙门石窟国宝级文物与高精度 3D 打印复原成果首次在上海集中亮相。展览第三单元将西山古阳洞北壁杨大眼、魏灵藏、始平公三座北魏造像龛以 1:1 3D 打印并置为壮观“石窟墙”，让沪上观众得以近距离品鉴石刻细节。'
+        },
+        {
+          id: 'ex-2',
+          num: '02',
+          year: '2023',
+          dateTag: '2023.01',
+          period: '2023年1月14日 — 2023年5月10日',
+          city: '洛阳',
+          shortCity: '洛阳·洛博',
+          venue: '洛阳博物馆',
+          title: '「复位合璧 华光再现」',
+          sub: '龙门石窟流散文物数据聚合成果专题展',
+          honor: '2023年度省主题优秀展览',
+          img: './assets/showcase-hd/tour-ex-1.png',
+          coord: { x: 242, y: 204 },
+          labelDx: -14,
+          labelDy: -10,
+          labelAnchor: 'end',
+          desc: '由龙门石窟研究院主办，洛阳博物馆、西安交通大学、浙江大学协办。首次系统呈现“数据聚合”模式下以宾阳中洞《文昭皇后礼佛图》、古阳洞高树龛等为代表的流散文物“身首合一、数字复位”及 1:1 3D 打印成果，荣获 2023 年度河南省“弘扬中华优秀传统文化”主题优秀展览。'
+        },
+        {
+          id: 'ex-3',
+          num: '03',
+          year: '2023',
+          dateTag: '2023.09',
+          period: '2023年秋 — 2024年春',
+          city: '郑州',
+          shortCity: '郑州',
+          venue: '河南博物院',
+          title: '「融合之路」',
+          sub: '拓跋鲜卑与华夏文明的交融',
+          honor: '中原文明交融主题大展',
+          img: './assets/showcase-hd/tour-ex-2.png',
+          coord: { x: 325, y: 198 },
+          labelDx: 15,
+          labelDy: -8,
+          labelAnchor: 'start',
+          desc: '依托河南博物院专题展陈，以 1:1 SLA 3D 打印复制龛像及数字化复原展件亮相郑州，生动诠释北魏孝文帝迁都洛阳、开凿龙门石窟所见证的民族大融合与华夏文明演进史诗。'
+        },
+        {
+          id: 'ex-4',
+          num: '04',
+          year: '2024',
+          dateTag: '2024.04',
+          period: '2024年4月26日开展',
+          city: '信阳',
+          shortCity: '信阳',
+          venue: '信阳博物馆',
+          title: '「一叶一菩提」',
+          sub: '龙门石窟流散文物复位成果专题展',
+          honor: '2024年度河南省优秀陈列展览',
+          img: './assets/showcase-hd/tour-yihuang.jpg',
+          coord: { x: 345, y: 337 },
+          labelDx: 15,
+          labelDy: 5,
+          labelAnchor: 'start',
+          desc: '由龙门石窟研究院与信阳博物馆联合举办，携多件流散文物数字复位与高精度 3D 打印展件走进豫南，将不可移动石窟艺术转化为可巡展、可近距离观赏的沉浸体验，荣获“2024 年度河南省优秀陈列展览”。'
+        },
+        {
+          id: 'ex-5',
+          num: '05',
+          year: '2024',
+          dateTag: '2024.09',
+          period: '2024年专题陈列',
+          city: '洛阳',
+          shortCity: '洛阳·东山',
+          venue: '洛阳龙门石窟东山石窟',
+          title: '「龙门佛光」',
+          sub: '河南佛教艺术展',
+          honor: '石窟本体与数字展陈联动',
+          img: './assets/showcase-hd/tour-ex-3.png',
+          coord: { x: 256, y: 242 },
+          labelDx: -14,
+          labelDy: 14,
+          labelAnchor: 'end',
+          desc: '立足龙门石窟东山石窟展示空间，将残损及流散造像高精度 3D 打印复原展品与洞窟历史原境相呼应，系统展现中原佛教石刻艺术跨越北魏至盛唐的演进脉络。'
+        },
+        {
+          id: 'ex-6',
+          num: '06',
+          year: '2025',
+          dateTag: '2025.01',
+          period: '2025年1月15日 — 2025年4月15日',
+          city: '安阳',
+          shortCity: '安阳',
+          venue: '安阳博物馆',
+          title: '「山水有清音」',
+          sub: '龙门石窟流散文物复位成果专题展',
+          honor: '61套复位成果豫北巡展',
+          img: './assets/showcase-hd/tour-hall.jpg',
+          coord: { x: 361, y: 130 },
+          labelDx: 15,
+          labelDy: 4,
+          labelAnchor: 'start',
+          desc: '由安阳市文物局与龙门石窟研究院联合主办、安阳博物馆承办。精选 61 套珍贵展品及流散文物 3D 打印复位成果，以“以物记事、以事叙史”的叙事方式再现百年国宝数字荣归历程。'
+        },
+        {
+          id: 'ex-7',
+          num: '07',
+          year: '2025',
+          dateTag: '2025.07',
+          period: '2025年7月3日启幕',
+          city: '无锡',
+          shortCity: '无锡',
+          venue: '无锡灵山胜境（灵山博物馆）',
+          title: '「梵境双辉」',
+          sub: '龙门石窟与灵山胜境的艺术对话',
+          honor: '2024–2025江苏文旅人气新项目',
+          img: './assets/showcase-hd/tour-hero.jpg',
+          coord: { x: 695, y: 365 },
+          labelDx: -14,
+          labelDy: -10,
+          labelAnchor: 'end',
+          desc: '龙门石窟研究院携手无锡灵山博物馆打造江南数字石刻艺术特展，展出 76 件（套）数字复位珍品、重生版《皇后礼佛图》及长三角首次完整亮相的《龙门二十品》拓本，入选“2024–2025 江苏文旅消费热力观察 人气新项目优秀案例”。'
+        }
+      ]
+    },
+
+    /* 03 · 腾讯探元计划 */
+    tanyuan: {
+      eyebrow: 'TOPIC 03 · TANYUAN',
+      title: '腾讯探元计划',
+      heroImg: './assets/showcase-hd/ty-hero.jpg',
+      desc: '“龙门石窟微痕浅浮雕三维建模及纹饰图案的自动理解与建库检索”入选探元计划2024，由腾讯SSV数字文化实验室、龙门石窟研究院、武汉大学共创。针对刻痕深度小于0.05毫米的微痕浅浮雕，以精细光度立体技术实现亚毫米级建模，结合视觉大模型自动提取30余类纹饰，建成首个龙门石窟纹饰图案数据库。',
+      motto: '精细光度立体 · 智能理解 · 建库检索',
+      highlights: [
+        {
+          id: 'ty-1',
+          title: '精细光度立体方法',
+          sub: '亚毫米级三维建模',
+          img: './assets/showcase-hd/ty-hl-1.jpg',
+          fullImg: './assets/showcase-hd/ty-hl-1.jpg',
+          contain: true,
+          desc: '融合多方向光源影像序列与深度神经网络，攻克复杂自然石刻表面法线估计与微细几何恢复难题，对刻痕深度小于 0.05 毫米的浅浮雕实现亚毫米级高保真三维建模。'
+        },
+        {
+          id: 'ty-2',
+          title: '超高精度采集',
+          sub: '兼顾整体与局部细节',
+          img: './assets/showcase-hd/ty-hl-2.jpg',
+          contain: true,
+          fullImg: './assets/sc-ty-hl-2-full.jpg',
+          desc: '构建“整体洞窟三维框架 + 局部微痕光度立体阵列”协同采集范式，在不接触文物本体的前提下，精准捕获大尺度造像结构与毫米以下浅刻线痕。'
+        },
+        {
+          id: 'ty-3',
+          title: '纹饰自动提取',
+          sub: '人机协同智能理解',
+          img: './assets/showcase-hd/ty-hl-3.jpg',
+          contain: true,
+          fullImg: './assets/showcase-hd/ty-hl-3-full.jpg',
+          desc: '依托法线图增强与多模态视觉大模型，实现微痕浅浮雕轮廓分割、线图自动生成与人机协同语义标注，大幅提升传统考古线图绘制与纹饰解析效率。'
+        },
+        {
+          id: 'ty-4',
+          title: '飞天纹饰数据集',
+          sub: '30余类纹饰图案检索',
+          img: './assets/showcase-hd/ty-hl-4.jpg',
+          fullImg: './assets/showcase-hd/ty-hl-4.jpg',
+          contain: true,
+          desc: '系统归类飞天、莲花、忍冬、宝相花、火焰背光等 30 余类龙门石窟特色纹饰图案，建成首个支持以图搜纹、相似度比对与断代演进分析的智能纹饰图案数据库。',
+          jumpToDb: true
+        },
+        {
+          id: 'ty-5',
+          title: '世界互联网大会案例',
+          sub: '优秀案例 · 2025',
+          img: './assets/showcase-hd/ty-hl-5.jpg',
+          fullImg: './assets/showcase-hd/ty-hl-5.jpg',
+          contain: true,
+          desc: '由龙门石窟研究院、武汉大学与腾讯探元计划联合共创的《龙门石窟微痕浅浮雕三维建模及纹饰图案的自动理解与建库检索》成功入选《世界互联网大会文化遗产数字化案例集（2025）》文化遗产保护方向优秀案例。'
+        }
+      ]
+    },
+
+    /* 04 · 成果汇鉴 */
+    honors: {
+      title: '成果汇鉴',
+      enLine1: 'HONORS',
+      enLine2: '& RECOGNITION',
+      desc: '汇集实验室在文物保护、科技创新与数字应用领域获得的各级荣誉成果，涵盖国家级、省部级、行业级与国际级奖项，见证数字技术为文化遗产带来的认可与价值。',
+      items: [
+        {
+          id: 'hn-1',
+          num: '01',
+          level: '国际级案例',
+          title: '龙门石窟残损及流散文物数据聚合3D打印巡展',
+          org: '世界互联网大会文化遗产数字化案例 · 展示利用方向优秀案例（2026年7月）',
+          img: './assets/showcase-hd/honor-1.png',
+          desc: '龙门石窟研究院依托数据聚合与 3D 打印技术打造的残损及流散文物巡展项目，获评世界互联网大会文化遗产数字化展示利用方向优秀案例，向世界展示了中国石窟寺数字化活化利用的创新实践。'
+        },
+        {
+          id: 'hn-2',
+          num: '02',
+          level: '省部级荣誉',
+          title: '「复位合璧 华光再现」系列',
+          org: '2023年度“弘扬中华优秀传统文化”主题优秀展览 · 河南省文物局等（2023年3月）',
+          img: './assets/showcase-hd/honor-2.png',
+          desc: '“复位合璧 华光再现——龙门石窟流散文物数据聚合成果专题展”荣获河南省文物局、河南省文明办、河南省委网信办联合颁发的 2023 年度“弘扬中华优秀传统文化、培育社会主义核心价值观”主题优秀展览。'
+        },
+        {
+          id: 'hn-3',
+          num: '03',
+          level: '省部级荣誉',
+          title: '「一叶一菩提——龙门石窟流散文物复位成果专题展」',
+          org: '2024年度河南省优秀陈列展览 · 河南省文物局（2025年5月）',
+          img: './assets/showcase-hd/honor-3.png',
+          desc: '由龙门石窟研究院与信阳博物馆联合呈现的“一叶一菩提——龙门石窟流散文物复位成果专题展”，以数字化复位成果与精雅策展叙事荣获“2024 年度河南省优秀陈列展览”。'
+        },
+        {
+          id: 'hn-4',
+          num: '04',
+          level: '文旅示范案例',
+          title: '「梵境双辉——龙门石窟与灵山胜境的艺术对话」',
+          org: '2024–2025江苏文旅消费热力观察 人气新项目优秀案例 · 江苏省文化和旅游厅等（2025年12月）',
+          img: './assets/showcase-hd/honor-4.png',
+          desc: '龙门石窟携手无锡灵山胜境打造的跨地域数字石刻艺术对话特展，入选江苏省文化和旅游厅与新华报业传媒集团联合评选的“2024–2025 江苏文旅消费热力观察 人气新项目优秀案例”。'
+        },
+        {
+          id: 'hn-5',
+          num: '05',
+          level: '国际级案例',
+          title: '龙门石窟微痕浅浮雕三维建模及纹饰图案的自动理解与建库检索',
+          org: '《世界互联网大会文化遗产数字化案例集（2025）》文化遗产保护方向优秀案例（2025年）',
+          img: './assets/showcase-hd/ty-hl-5.jpg',
+          desc: '龙门石窟研究院联合武汉大学、腾讯探元计划开展的微痕浅浮雕亚毫米级建模与纹饰智能建库项目，成功入选《世界互联网大会文化遗产数字化案例集（2025）》文化遗产保护方向优秀案例。'
+        }
+      ]
+    }
+  },
 
   homeFeatured: [
     {
       title: '石窟联测',
       description: '石窟空间基准联测与数字化采集',
-      img: './assets/home-featured-grotto-survey.png',
-      target: { view: 'outcomes', topic: 'dispersed', sub: 'overview' }
+      img: './assets/collection-dec/survey.webp'
     },
     {
-      title: '3D打印巡展',
+      title: '数字成果展',
       description: '龙门石窟残损及流散文物数据聚合',
-      img: './assets/home-featured-3d-exhibition.jpg',
-      target: { view: 'projects' }
+      img: './assets/collection-dec/exhibit.webp'
     },
     {
       title: '腾讯探元计划',
       description: '微痕浅浮雕高精度建模与纹饰建库检索',
-      img: './assets/home-featured-exploration.jpg',
-      target: { view: 'outcomes', topic: 'damaged', sub: 'highlights' }
+      img: './assets/collection-dec/exploration.webp'
     },
     {
       title: '成果汇鉴',
-      description: '龙门石窟荣誉与奖项汇总展示',
-      img: './assets/home-featured-honors.jpg',
-      target: { view: 'outcomes', topic: 'microtrace', sub: 'overview' }
+      description: '龙门石窟数字保护荣誉集',
+      img: './assets/collection-dec/honors.webp'
     }
   ],
 
@@ -91,8 +469,8 @@ window.LONGMEN_DATA = {
       en: '2D Laboratory',
       shortEn: '2D Lab',
       icon: 'image',
-      img: './assets/lab-2d.jpg',
-      desc: '聚焦高分辨率纹理采集与色彩还原，用标准色卡与分光测色计校色拼接，为三维贴图、拓片文献数字化提供图像支撑。',
+      img: './assets/collection-dec/lab-2d.webp',
+      desc: '聚焦高分辨率纹理采集与色彩还原，用标准色卡与分光测色计校色拼接，为三维贴图、拓片及文献数字化提供图像支撑。',
       equipment: ['大幅面书画拓片扫描仪', '1亿像素中画幅相机', '标准色卡与分光测色计', '艺卓 4K 广色域屏']
     },
     {
@@ -102,7 +480,7 @@ window.LONGMEN_DATA = {
       en: '3D Laboratory',
       shortEn: '3D Lab',
       icon: 'cube',
-      img: './assets/lab-3d.jpg',
+      img: './assets/collection-dec/lab-3d.webp',
       desc: '承担石窟造像遗址高精度三维采集、重建与优化，借激光扫描与摄影测量构建数字档案，为保护研究与活化利用提供空间数据。',
       equipment: ['地面三维激光扫描仪', '7轴关节臂扫描仪', '摄影测量与航测系统', '高性能图形工作站']
     },
@@ -113,8 +491,8 @@ window.LONGMEN_DATA = {
       en: 'Artificial Intelligence Laboratory',
       shortEn: 'AI Lab',
       icon: 'cpu',
-      img: './assets/lab-ai.jpg',
-      desc: '搭建AI研发平台，开展微痕识别、风格比对、虚拟修复复位与知识图谱构建，推动文物数据从存储转向智能应用。',
+      img: './assets/collection-dec/lab-ai.webp',
+      desc: '搭建AI研发平台，开展微痕识别、风格比对、残损文物虚拟修复、流散文物虚拟复位与知识图谱构建，推动文物数据从存储转向智能应用。',
       equipment: ['高算力 AI 图形工作站', '自动巡拍智能机器狗', '专业线图数位屏', '视觉大模型与知识图谱']
     },
     {
@@ -124,7 +502,7 @@ window.LONGMEN_DATA = {
       en: 'Spectroscopy Laboratory',
       shortEn: 'Spectroscopy',
       icon: 'activity',
-      img: './assets/lab-spec.jpg',
+      img: './assets/collection-dec/lab-spec.webp',
       desc: '以高光谱成像与多模态检测获取多波段隐藏信息，揭示褪色颜料、修改痕迹与内部结构，为保护修复与价值阐释提供依据。',
       equipment: ['400–1000nm 高光谱系统', '严格光学暗室平台', '定制卤素多波段光源', 'Delta E < 1 专业屏']
     },
@@ -135,7 +513,7 @@ window.LONGMEN_DATA = {
       en: 'Storage and Computing Center',
       shortEn: 'Storage & HPC',
       icon: 'server',
-      img: './assets/lab-compute.jpg',
+      img: './assets/collection-dec/lab-compute.webp',
       desc: '承担数据存储、计算与资产管理，提供200TB级可扩展存储与容灾保障，以分布式集群支撑三维重建、AI训练与渲染。',
       equipment: ['200TB+ 可扩展存储阵列', '分布式计算渲染集群', '万兆核心骨干网络', 'RAID 与异地容灾备份']
     },
@@ -146,7 +524,7 @@ window.LONGMEN_DATA = {
       en: 'Digital Interaction Laboratory',
       shortEn: 'Interaction',
       icon: 'glasses',
-      img: './assets/lab-interactive.jpg',
+      img: './assets/collection-dec/lab-interactive.webp',
       desc: '依托文物数字资源，综合运用三维模型、VR/AR、CAVE等技术探索可视化呈现，支撑科研成果转化与学术应用。',
       equipment: ['四面联动 CAVE 沉浸空间', '75″ 全息数字人舱', '65″ 4K 交互一体机', 'OLED 透明数字展柜']
     }
@@ -216,7 +594,7 @@ window.LONGMEN_DATA = {
         {
           title: '浅浮雕纹饰图案数据库',
           sub: '微痕纹饰智能识别与检索',
-          img: './assets/wf-db-4.jpg'
+          img: './assets/collection-dec/relief.jpg'
         }
       ]
     },
@@ -229,25 +607,25 @@ window.LONGMEN_DATA = {
         {
           title: '点云配准与比对',
           sub: '辅助流散文物原位确认',
-          img: './assets/wf-res-1.jpg',
+          img: './assets/collection-dec/cloud.webp',
           desc: '通过点云配准、断面几何特征比对等方法，精确分析流散造像构件与窟龛残迹的契合关系，辅助实现无接触原位确认。'
         },
         {
           title: '光谱分析',
           sub: '辅助颜料识别与色彩研究',
-          img: './assets/wf-res-2.jpg',
+          img: './assets/collection-dec/spectrum.webp',
           desc: '利用高光谱采集与波段解译分析，获取壁画、彩绘造像的光谱指纹特征，辅助识别矿物质颜料类型并开展色彩复原研究。'
         },
         {
           title: '图像增强与微痕提取',
           sub: '辅助识读浅浮雕与刻痕',
-          img: './assets/wf-res-3.jpg',
+          img: './assets/collection-dec/enhance.webp',
           desc: '基于光度立体成像、法线增强与纹理分析方法，突出严重磨损或风化表面的细微刻痕，辅助识读浅浮雕图像与模糊题记。'
         },
         {
           title: '三维测量与形态分析',
           sub: '辅助造像测绘与比较研究',
-          img: './assets/wf-res-4.jpg',
+          img: './assets/collection-dec/measure.webp',
           desc: '基于高精度三维模型开展任意截面尺寸测量、比例统计与曲率形态分析，为石窟考古测绘与时代分期比较研究提供量化依据。'
         }
       ]
@@ -360,7 +738,7 @@ window.LONGMEN_DATA = {
         en: 'Academy Collection',
         count: '1,420 件套',
         heightClass: 'pillar-collection',
-        img: './assets/repo-collection-standing-buddha.jpg',
+        img: './assets/repository-covers/academy-collection-cutout.png',
         desc: '龙门石窟研究院库房珍藏造像残件、飞天石刻与出土石质文物'
       },
       {
@@ -370,7 +748,7 @@ window.LONGMEN_DATA = {
         en: 'Archives & Literature',
         count: '8,640 卷册',
         heightClass: 'pillar-literature',
-        img: './assets/repo-literature.jpg',
+        img: './assets/repository-covers/literature.webp',
         desc: '龙门造像题记拓片、百年历史老照片、保护工程档案与学术专著'
       }
     ],
@@ -394,13 +772,13 @@ window.LONGMEN_DATA = {
       title: '流散文物复位研究',
       en: 'REASSEMBLY RESEARCH OF DISPERSED CULTURAL RELICS',
       overviewDesc:
-        '利用高精度三维建模、断面几何特征比对、历史老照片空间定位与数字拼合等方法，系统开展龙门石窟流散海外及馆藏构件的识别、比对与虚拟复位研究，探索流失国宝“身首合一”数字化回归与石窟完整性重建路径。',
+        '古阳洞高树龛释迦牟尼佛首于20世纪初流失海外，2004年征集回归。研究人员利用高精度三维扫描与数字拼合技术，将回归佛首与洞窟残存造像虚拟复位，并以1:1比例3D打印复制龛用于巡展。',
       slider: {
-        beforeImg: './assets/disp-before.jpg',
-        afterImg: './assets/disp-after.jpg',
-        beforeLabel: '文物现状 · 东壁残迹',
-        afterLabel: '数字复原 · 浮雕重聚',
-        caption: '宾阳中洞《皇后礼佛图》虚拟复原对比'
+        beforeImg: './assets/collection-dec/niche.webp',
+        afterImg: './assets/collection-dec/assembled.webp',
+        beforeLabel: '古阳洞高树龛 · 现状',
+        afterLabel: '数字拼合 · 佛首复位',
+        caption: '古阳洞高树龛释迦牟尼佛数字复位对比'
       },
       process: [
         { zh: '流散调查', en: 'Dispersion Investigation', img: './assets/disp-step-1.jpg' },
@@ -409,14 +787,14 @@ window.LONGMEN_DATA = {
         { zh: '比对配准', en: 'Registration & Matching', img: './assets/disp-step-4.jpg' },
         { zh: '数字复位', en: 'Digital Reassembly', img: './assets/disp-step-5.jpg' }
       ],
-      /* All 7 official cases from PPTX slide 5 / slide 15! */
+      /* 流散文物复位研究 · 七个案例 */
       cases: [
         {
           num: '01',
           name: '高树龛释迦牟尼佛首',
           loc: '古阳洞高树龛',
           type: '实物回归',
-          img: './assets/dmg-extra-gaoshu.jpg',
+          img: './assets/collection-dec/head.webp',
           desc: '佛首20世纪初流失海外，2004年征集回归。创新运用高精度三维扫描与数字拼合技术，实现回归佛首与劫余窟龛“身首合一”虚拟复位，并以1:1 SLA 3D打印复制龛赴省博巡展，2024年获文旅部数字化创新示范优秀案例。'
         },
         {
@@ -424,7 +802,7 @@ window.LONGMEN_DATA = {
           name: '北魏菩萨头像',
           loc: '古阳洞D49龛',
           type: '实物回归',
-          img: './assets/disp-arc-5.jpg',
+          img: './assets/collection-dec/wei.webp',
           desc: '原藏美国哲敬堂，2005年征集回归。创新采用“考古学排查＋3D打印实体模型现场比对”技术路径，模型与壁面残迹契合无间，确认原位为古阳洞D49龛交脚弥勒头部。'
         },
         {
@@ -432,7 +810,7 @@ window.LONGMEN_DATA = {
           name: '唐代天王头像',
           loc: '火顶洞北壁',
           type: '实物回归',
-          img: './assets/dmg-extra-tianwang.jpg',
+          img: './assets/collection-dec/tang.webp',
           desc: '原藏美国纽约，2005年征集回归。经风格判定与尺寸排查锁定火顶洞，依据背面凹凸断面特征比对，3D打印模型与残迹精准契合，实现无接触原位确认。'
         },
         {
@@ -440,7 +818,7 @@ window.LONGMEN_DATA = {
           name: '故宫藏14101号佛头像',
           loc: '奉先寺N3龛',
           type: '数字化回归',
-          img: './assets/disp-case-4.jpg',
+          img: './assets/collection-dec/n3.webp',
           desc: '2023年故宫博物院“数字化回归”文物。创新运用佛头背面L型槽型缺口与佛身断面特征数字比对技术，3D打印模型现场验证接口完全吻合，确认原位为奉先寺N3龛最西侧开元等身立佛。'
         },
         {
@@ -469,11 +847,16 @@ window.LONGMEN_DATA = {
         }
       ],
       archives: [
+        { id: 'DS-011', title: '高树龛释迦牟尼佛首', tag: '实物照片', img: './assets/collection-dec/head.webp', era: '北魏', desc: '高树龛释迦牟尼回归佛首照片。' },
+        { id: 'DS-012', title: '古阳洞高树龛', tag: '洞窟照片', img: './assets/collection-dec/niche.webp', era: '北魏', desc: '用于佛首数字复位研究的古阳洞高树龛影像。' },
+        { id: 'DS-013', title: '唐代天王头像', tag: '实物照片', img: './assets/collection-dec/tang.webp', era: '唐代', desc: '火顶洞北壁唐代天王头像照片。' },
+        { id: 'DS-014', title: '唐代天王像打印件', tag: '打印件照片', img: './assets/research-updates/printed-heavenly-king.webp', era: '唐代造像', desc: '唐代天王像的打印展示件。' },
+        { id: 'DS-015', title: '故宫藏品 · 奉先寺N3龛', tag: '展陈照片', img: './assets/collection-dec/n3.webp', era: '唐代', desc: '与奉先寺N3龛数字化回归研究相关的故宫藏品展陈影像。' },
         { id: 'DS-001', title: '皇帝礼佛图浮雕', tag: '3D 浮雕数据', img: './assets/disp-arc-1.jpg', era: '北魏', desc: '宾阳中洞东壁南侧大型浮雕数字采集档案，用于统一坐标体系拼合复原。' },
         { id: 'DS-002', title: '北魏彩绘残迹佛头', tag: '三维模型', img: './assets/disp-arc-2.jpg', era: '北魏', desc: '高精度三维网格及表面残余颜料纹理数字化记录。' },
         { id: 'DS-003', title: '皇后礼佛图浮雕', tag: '3D 浮雕数据', img: './assets/disp-arc-3.jpg', era: '北魏', desc: '宾阳中洞东壁北侧《文昭皇后礼佛图》高清数字拓模与浮雕几何档案。' },
         { id: 'DS-004', title: '尼法文法隆等造弥勒菩萨交脚像', tag: '历史档案影像', img: './assets/disp-arc-4.jpg', era: '北魏', desc: '珍贵历史影像对照档案，为流散构件原位考证提供直接视觉证据。', tall: true },
-        { id: 'DS-005', title: '北魏菩萨头像（一）', tag: '实物回归 3D', img: './assets/disp-arc-5.jpg', era: '北魏', desc: '古阳洞D49龛交脚弥勒原位确认回归造像高精度三维数据。' },
+        { id: 'DS-005', title: '北魏菩萨头像（一）', tag: '实物照片', img: './assets/collection-dec/wei.webp', era: '北魏', desc: '古阳洞D49龛交脚弥勒原位确认回归造像照片。' },
         { id: 'DS-006', title: '北魏菩萨头像（二）', tag: '实物回归 3D', img: './assets/disp-arc-6.jpg', era: '北魏', desc: '高冠精美雕刻细节三维采集数据与多视角高清影像。' },
         { id: 'DS-007', title: '唐代护法石狮（彩绘残迹）', tag: '三维模型', img: './assets/disp-arc-7.jpg', era: '唐代', desc: '流散护法狮子造像高精度激光扫描几何模型与纹理档案。' },
         { id: 'DS-008', title: '北魏蹲狮历史影像', tag: '历史档案', img: './assets/disp-arc-8.jpg', era: '北魏', desc: '用于古阳洞S140龛蹲狮残件比对定位的早期存档照片。' },
@@ -511,7 +894,7 @@ window.LONGMEN_DATA = {
         {
           title: '万佛洞观世音菩萨像虚拟复原',
           en: 'Virtual Restoration of the Avalokitesvara Statue in Wanfo Cave',
-          beforeImg: './assets/dmg-hl-guanyin-before.jpg',
+          beforeImg: './assets/collection-dec/wanfo-stages.png',
           afterImg: './assets/dmg-hl-guanyin-after.jpg',
           fitMode: 'contain',
           bg: '#EDE9DD',
@@ -521,24 +904,18 @@ window.LONGMEN_DATA = {
         }
       ],
       archives: [
-        { id: 'RS-001', title: '宾阳中洞藻井现状影像', type: '高清影像', img: './assets/dmg-zaojing-orig.jpg', wide: true, desc: '宾阳中洞窟顶莲花飞天藻井高分辨率正射影像记录。' },
-        { id: 'RS-002', title: '万佛洞观音造像现状影像', type: '高清影像', img: './assets/dmg-guanyin-orig.jpg', tall: true, desc: '修复前万佛洞观世音菩萨像表面风化与残损现状高清档案。' },
-        { id: 'RS-003', title: '观音色彩复原图', type: '色彩复原', img: './assets/dmg-guanyin-color.jpg', desc: '基于唐代石窟矿物颜料谱系推演的观音造像彩绘复原图。' },
-        { id: 'RS-004', title: '观音历史照片', type: '历史档案', img: './assets/dmg-guanyin-hist.jpg', desc: '早期历史文献照片，记录造像面部及手部原始形态特征。' },
-        { id: 'RS-005', title: '藻井三维模型', type: '3D 模型', img: './assets/dmg-zaojing-3d.jpg', desc: '高密度三角网格重建的莲花藻井石刻浮雕三维几何模型。' },
-        { id: 'RS-006', title: '宾阳中洞藻井飞天复原动画', type: '视频演示', img: './assets/dmg-extra-anim.jpg', desc: '藻井飞天乐舞动态复原演示影片，展现北魏石刻艺术神韵。' },
-        { id: 'RS-007', title: '观音虚拟修复视频记录', type: '视频演示', img: './assets/dmg-guanyin-vid.jpg', desc: '完整记录从点云配准、缺损形体塑型到彩绘重现的科研全过程。' },
-        { id: 'RS-008', title: '观音形体修复三维模型', type: '3D 模型', img: './assets/dmg-guanyin-3d.jpg', desc: '完成面部与宝瓶局部虚拟补全后的高精度三维展示模型。' },
-        { id: 'RS-009', title: '藻井色彩复原长卷图', type: '色彩复原', img: './assets/dmg-zaojing-color.jpg', wide: true, desc: '莲花藻井与绕飞伎乐天人完整色彩复原展开图。' },
-        { id: 'RS-010', title: '研究员 3D 打印实体比对视频', type: '视频演示', img: './assets/dmg-extra-3dprint.jpg', desc: '科研人员携带 1:1 3D 打印模型在洞窟现场进行无接触断面吻合验证实录。' }
+        { id: 'RS-001', title: '宾阳中洞莲花藻井', type: '数字资料', img: './assets/collection-dec/lotus.webp', desc: '宾阳中洞窟顶莲花飞天藻井数字资料。' },
+        { id: 'RS-002', title: '万佛洞观音造像现状影像', type: '高清影像', img: './assets/collection-dec/guanyin.webp', desc: '修复前万佛洞观世音菩萨像表面风化与残损现状高清档案。' },
+        { id: 'RS-003', title: '万佛洞观世音菩萨虚拟复原', type: '复原对照', img: './assets/collection-dec/restoration.webp', desc: '万佛洞观世音菩萨造像虚拟复原各阶段对照。' },
+        { id: 'RS-006', title: '宾阳中洞藻井飞天复原动画', type: '视频演示', img: './assets/collection-dec/caisson-poster.webp', video: './assets/collection-dec/caisson.mp4', desc: '藻井飞天乐舞动态复原演示影片，展现北魏石刻艺术神韵。' },
       ]
     },
 
     microtrace: {
-      title: '微痕浅浮雕三维建模与纹饰智能建库',
-      en: '龙门石窟 · 腾讯探元计划  |  MICRO-RELIEF & PATTERN INTELLIGENCE',
+      title: '微痕识别',
+      en: 'MICRO-TRACE IDENTIFICATION',
       overviewDesc:
-        '针对龙门石窟大量浅浮雕与碑刻题记刻痕细微、受千年风化侵蚀后肉眼难以识读等问题，项目融合光度立体成像与人工智能视觉大模型，开展亚毫米级微痕三维建模、纹饰自动分割识别与智能分类检索，为石窟精细化保护与艺术史研究提供前沿工具。',
+        '通过全光影采录技术、全细节立体成像技术和三维扫描技术的叠加，对石窟表面模糊部位进行微痕识别提取，使其模糊的图案、文字清晰化，让其所蕴含的丰富文物信息还原再现。',
       slider: {
         beforeImg: './assets/microtrace-comparisons/01-original.webp',
         afterImg: './assets/microtrace-comparisons/01-enhanced.webp',
@@ -553,15 +930,14 @@ window.LONGMEN_DATA = {
         { zh: '分类与检索', en: 'Taxonomy & Retrieval', img: './assets/micro-step-4.jpg' }
       ],
       specimens: [
-        { title: '皇甫公窟礼佛图浮雕', loc: '西山 · 北魏孝昌三年', left: './assets/microtrace-comparisons/01-original.webp', right: './assets/microtrace-comparisons/01-enhanced.webp', sourceId: 1 },
-        { title: '石道记碑', loc: '题记微痕识读', left: './assets/microtrace-comparisons/02-original.webp', right: './assets/microtrace-comparisons/02-enhanced.webp', sourceId: 7 },
-        { title: '皇甫公窟造像碑局部', loc: '风化刻痕增强', left: './assets/microtrace-comparisons/03-original.webp', right: './assets/microtrace-comparisons/03-enhanced.webp', sourceId: 3 },
-        { title: '破窑北壁46号龛', loc: '龛楣浅浮雕重建', left: './assets/microtrace-comparisons/04-original.webp', right: './assets/microtrace-comparisons/04-enhanced.webp', sourceId: 5 },
-        { title: '魏字洞', loc: '北魏造像群微痕', left: './assets/microtrace-comparisons/05-original.webp', right: './assets/microtrace-comparisons/05-enhanced.webp', sourceId: 8 },
-        { title: '皇甫公窟礼佛图浮雕局部', loc: '人物衣纹细部', left: './assets/microtrace-comparisons/06-original.webp', right: './assets/microtrace-comparisons/06-enhanced.webp', sourceId: 2 },
-        { title: '魏字洞局部', loc: '火焰背光纹饰', left: './assets/microtrace-comparisons/07-original.webp', right: './assets/microtrace-comparisons/07-enhanced.webp', sourceId: 9 },
-        { title: '破窑北壁23号龛', loc: '小龛造像群增强', left: './assets/microtrace-comparisons/08-original.webp', right: './assets/microtrace-comparisons/08-enhanced.webp', sourceId: 4 },
-        { title: '普泰洞下方题记', loc: '题记微痕识读', left: './assets/microtrace-comparisons/09-original.webp', right: './assets/microtrace-comparisons/09-enhanced.webp', sourceId: 6 }
+        { title: '皇甫公窟礼佛图浮雕', loc: '西山 · 北魏孝昌三年', tile: 'wide', left: './assets/microtrace-plates/1-1.webp', right: './assets/microtrace-plates/1-2.webp', sourceId: 1 },
+        { title: '石道记碑', loc: '题记微痕识读', tile: 'stele', left: './assets/microtrace-plates/2-1.webp', right: './assets/microtrace-plates/2-2.webp', sourceId: 7 },
+        { title: '皇甫公窟造像碑局部', loc: '风化刻痕增强', tile: 'inscription', left: './assets/microtrace-plates/3-1.webp', right: './assets/microtrace-plates/3-2.webp', sourceId: 3 },
+        { title: '破窑北壁46号龛', loc: '龛楣浅浮雕重建', tile: 'niche', left: './assets/microtrace-plates/4-1.webp', right: './assets/microtrace-plates/4-2.webp', sourceId: 5 },
+        { title: '皇甫公窟礼佛图浮雕局部', loc: '人物衣纹细部', tile: 'detail', left: './assets/microtrace-plates/5-1.webp', right: './assets/microtrace-plates/5-2.webp', sourceId: 2 },
+        { title: '魏字洞局部', loc: '火焰背光纹饰', tile: 'pattern', left: './assets/microtrace-plates/6-1.webp', right: './assets/microtrace-plates/6-2.webp', sourceId: 9 },
+        { title: '破窑北壁23号龛', loc: '小龛造像群增强', tile: 'figures', left: './assets/microtrace-plates/7-1.webp', right: './assets/microtrace-plates/7-2.webp', sourceId: 4 },
+        { title: '普泰洞下方题记', loc: '题记微痕识读', tile: 'text', left: './assets/microtrace-plates/8-1.webp', right: './assets/microtrace-plates/8-2.webp', sourceId: 6 }
       ],
       patternMotifs: [
         { name: '忍冬卷草莲花纹', cave: '古阳洞 · 北魏', similarity: '98.4%', img: './assets/wf-db-4.jpg' },
@@ -648,64 +1024,6 @@ window.LONGMEN_DATA = {
       }
     ]
   },
-
-  /* ---------------- 配套完善：数字项目管理（对应导航第三项） ---------------- */
-  projects: [
-    {
-      code: 'LM-PRJ-2025-01',
-      name: '古阳洞数字化保护与测绘工程',
-      status: '进行中',
-      progress: 86,
-      lead: '三维实验室 · 二维实验室',
-      img: './assets/home-card-2.jpg',
-      desc: '完成古阳洞主尊造像、北魏造像龛群及龙门二十品题记亚毫米级三维建档与病害监测基线构建。'
-    },
-    {
-      code: 'LM-PRJ-2025-02',
-      name: '流散文物三维数字复位专项研究',
-      status: '已结项 · 示范案例',
-      progress: 100,
-      lead: '人工智能实验室 · 三维实验室',
-      img: './assets/home-card-1.jpg',
-      desc: '覆盖高树龛佛首、火顶洞天王头像、故宫藏佛首及《帝后礼佛图》等7项代表性复位成果。'
-    },
-    {
-      code: 'LM-PRJ-2025-03',
-      name: '“龙门智境”石窟营造程序数字推演',
-      status: '进行中',
-      progress: 74,
-      lead: '数字交互实验室 · 三维实验室',
-      img: './assets/wf-db-2.jpg',
-      desc: '依托东山、西山与伊河全域航测及扫描数据，构建“整体空间—营造程序—遗迹证据—研究认识”交互体系。'
-    },
-    {
-      code: 'LM-PRJ-2025-04',
-      name: '“万佛成境”CAVE 沉浸式数字体验',
-      status: '内容制作中',
-      progress: 82,
-      lead: '数字交互实验室 · 算力中心',
-      img: './assets/wf-db-3.jpg',
-      desc: '面向 5.2m×4.2m×4.2m 四面联动 CAVE 空间，打造万佛壁面、莲花藻井与盛唐造像沉浸式影片。'
-    },
-    {
-      code: 'LM-PRJ-2025-05',
-      name: '火顶洞回归唐代天王头像 OLED 专题展柜',
-      status: '试运行',
-      progress: 92,
-      lead: '数字交互实验室 · 科研部',
-      img: './assets/dmg-extra-tianwang.jpg',
-      desc: '以回归唐代天王头像复制品为核心，通过 OLED 透明屏虚实叠加可视化讲述国宝流散与回归历程。'
-    },
-    {
-      code: 'LM-PRJ-2025-06',
-      name: '龙门石窟 · 腾讯探元计划微痕建库',
-      status: '持续扩库',
-      progress: 94,
-      lead: '人工智能实验室 · 光谱实验室',
-      img: './assets/home-card-4.jpg',
-      desc: '融合光度立体成像与视觉大模型，突破浅浮雕与风化题记微痕自动识别及纹饰图案智能检索难题。'
-    }
-  ],
 
   /* ---------------- AI 科研助理预设问答（对应皇后礼佛图侍女数字人） ---------------- */
   aiAssistant: {

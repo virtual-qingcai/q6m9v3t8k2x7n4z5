@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>龙门石窟大屏 · 16:9 预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; height: 100dvh;
+      display: grid; grid-template-rows: auto minmax(0, 1fr);
+      background: #11181a; color: #edf5f3;
+      font: 14px system-ui, sans-serif;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      padding: 10px 16px; background: #1b272a;
+    }
+    h1 { margin: 0; font-size: 15px; }
+    .resolutions { display: flex; gap: 6px; }
+    button {
+      border: 1px solid #627878; border-radius: 6px; padding: 5px 10px;
+      background: transparent; color: inherit; font: inherit; cursor: pointer;
+    }
+    button[aria-pressed="true"] { background: #d6e8e4; color: #152727; }
+    output { color: #b8cdca; }
+    #stage { display: grid; place-items: center; min-width: 0; overflow: hidden; }
+    #viewport { position: relative; overflow: hidden; background: #f4f5f5; }
+    iframe {
+      position: absolute; inset: 0 auto auto 0; display: block; border: 0;
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>大屏预览 · 16:9</h1>
+    <div class="resolutions" role="group" aria-label="预览分辨率">
+      <button type="button" data-width="1920" aria-pressed="true">1080p · 1920×1080</button>
+      <button type="button" data-width="3840" aria-pressed="false">4K · 3840×2160</button>
+    </div>
+    <output id="scale" aria-live="off"></output>
+  </header>
+  <main id="stage" aria-label="16:9 预览区域">
+    <div id="viewport">
+      <iframe id="screen" title="龙门石窟大屏预览" width="1920" height="1080"></iframe>
+    </div>
+  </main>
+  <script>
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    const screenFrame = document.getElementById('screen');
+    const scaleLabel = document.getElementById('scale');
+    const buttons = document.querySelectorAll('[data-width]');
+
+    // Both output resolutions use the same layout in CSS pixels.
+    const layoutWidth = Number(screenFrame.getAttribute('width'));
+    const layoutHeight = Number(screenFrame.getAttribute('height'));
+    let outputWidth = layoutWidth;
+
+    function fitPreview() {
+      const scale = Math.min(stage.clientWidth / layoutWidth, stage.clientHeight / layoutHeight);
+      const previewWidth = layoutWidth * scale;
+
+      viewport.style.width = `${previewWidth}px`;
+      viewport.style.height = `${layoutHeight * scale}px`;
+      screenFrame.style.transform = `scale(${scale})`;
+      scaleLabel.textContent = `相对目标分辨率 ${Math.round(previewWidth / outputWidth * 100)}%`;
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        outputWidth = Number(button.dataset.width);
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        fitPreview();
+      });
+    }
+
+    new ResizeObserver(fitPreview).observe(stage);
+    fitPreview();
+    screenFrame.src = './index.html' + location.search;
+  </script>
+</body>
+</html>

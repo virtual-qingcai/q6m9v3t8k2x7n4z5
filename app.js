@@ -1,5 +1,5 @@
 /* ==========================================================================
-   龙门石窟数字保护实验室 · 数据底座综合展示平台
+   龙门石窟数字保护实验室 · 数据底座综合平台
    Interactive SPA Engine — Covers All 5 Modules, Research Workflow & 32+ Views
    ========================================================================== */
 
@@ -8,6 +8,9 @@
 
   /* ---------- Crisp Architectural SVG Icon Set (1.5px stroke) ---------- */
   const ICONS = {
+    mapPin: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    map: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
     home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>',
     spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8L12 3z"/></svg>',
     layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>',
@@ -55,7 +58,7 @@
 
   /* ---------- Application State ---------- */
   const state = {
-    view: 'home',                // home | lab-overview | workflow | repository | projects | outcomes | security
+    view: 'home',                // home | lab-overview | workflow | repository | outcomes | security
     homeActiveMod: 0,
     activeLab: '2d',
     wfStage: 'collect',          // collect | database | research | application
@@ -127,7 +130,19 @@
     return new URL(path, screen).href;
   }
 
+  function resourceWorkbenchUrl(category, resourceCode) {
+    const query = new URLSearchParams({ category });
+    if (resourceCode) query.set('resourceCode', resourceCode);
+    return workbenchUrl(`/resources?${query}`);
+  }
+
   function navigate(next) {
+    const view = typeof next === 'string' ? next : next.view;
+    if (view === 'projects') {
+      // Leave the preview iframe so that the workbench opens at full size.
+      window.top.location.href = workbenchUrl('/projects');
+      return;
+    }
     if (typeof next === 'string') {
       state.view = next;
     } else {
@@ -168,7 +183,7 @@
       let dragging = false;
       const update = (clientX) => {
         const rect = el.getBoundingClientRect();
-        const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+        const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
         el.style.setProperty('--split', pct.toFixed(1) + '%');
       };
       el.addEventListener('pointerdown', (e) => {
@@ -187,25 +202,26 @@
   /* ---------- Render Header & Module Nav ---------- */
   function renderHeader() {
     const isHome = state.view === 'home';
-    const showModuleNav = !isHome && state.view !== 'workflow';
+    const gallery = state.view === 'gallery' || state.view === 'showcase';
+    const showModuleNav = !gallery && !isHome && state.view !== 'workflow';
     return `
       <header class="top-header${isHome ? ' top-header--home' : ''}">
         <div class="brand-lockup" data-action="go-home" title="返回平台首页">
           <img class="brand-logo" src="${themeLogos[theme]}" alt="龙门石窟研究院 Longmen Grottoes Academy" />
           <div class="brand-divider"></div>
           <div class="brand-titles">
-            <small>龙门石窟数字化保护实验室</small>
-            <strong>龙门石窟数据底座综合平台</strong>
+            ${gallery ? '<small>龙门石窟数字化保护实验室</small><strong>龙门石窟数据底座综合展示平台</strong>' : isHome ? `
+              <strong>龙门石窟数字保护实验室</strong>
+            ` : `
+              <small>龙门石窟数字保护实验室</small>
+              <strong>龙门石窟数据底座综合平台</strong>
+            `}
           </div>
         </div>
         <div class="header-actions">
           ${isHome ? `
             <nav class="home-header-nav" aria-label="首页导航">
               <button type="button" aria-current="page" data-action="go-home">首页</button>
-              <button type="button" data-go-wf="collect" disabled>科研工具</button>
-              <button type="button" disabled>数据服务</button>
-              <button type="button" disabled>项目协同</button>
-              <button type="button" data-open-modal="home-help" disabled>帮助中心</button>
             </nav>
             <div class="header-action-sep"></div>
           ` : `
@@ -225,11 +241,27 @@
           ? `
         <nav class="module-nav-bar" aria-label="主版块导航">
           ${DATA.homeModules
+            .filter((module) => module.id !== 'projects')
             .map(
               (m, idx) => `
               ${idx > 0 ? '<span class="module-nav-sep"></span>' : ''}
               <button class="module-nav-item ${state.view === m.id ? 'active' : ''}" data-nav="${m.id}">
                 <span>${m.title}</span>
+              </button>
+            `
+            )
+            .join('')}
+        </nav>`
+          : ''
+      }
+      ${state.view === 'showcase' ? `
+        <nav class="module-nav-bar showcase-top-nav" aria-label="特色专栏导航">
+          ${DATA.showcase.nav
+            .map(
+              (item, idx) => `
+              ${idx > 0 ? '<span class="module-nav-sep"></span>' : ''}
+              <button class="module-nav-item ${state.showcaseTopic === item.id ? 'active' : ''}" data-showcase-topic="${item.id}">
+                <span>${item.title}</span>
               </button>
             `
             )
@@ -260,7 +292,7 @@
         <div class="home-grid-top">
           <div class="home-hero-card" data-nav="${activeMod.id}">
             ${DATA.homeModules.map((module, index) => `
-              <img class="home-hero-bg${index === state.homeActiveMod ? ' active' : ''}" src="${module.heroImg}" alt="" />
+              <img class="home-hero-bg${index === state.homeActiveMod ? ' active' : ''}" ${index === state.homeActiveMod ? `src="${module.heroImg}" fetchpriority="high"` : `data-src="${module.heroImg}"`} alt="" />
             `).join('')}
             <div class="home-hero-scrim"></div>
             <div class="home-hero-content">
@@ -323,12 +355,12 @@
 
         <!-- Bottom 4 Featured Showcase Cards -->
         <div class="home-featured-grid">
-          ${DATA.homeFeatured
+          ${DATA.showcaseCards
             .map(
-              (f, idx) => `
-            <article class="featured-card" data-home-feat="${idx}">
+              (f, i) => `
+            <button type="button" class="featured-card" data-showcase-card="${i}">
               <div class="featured-thumb">
-                <img src="${f.img}" alt="${f.title}" />
+                <img src="${f.img}" alt="${f.title}" loading="lazy" decoding="async" />
               </div>
               <div class="featured-body">
                 <div class="featured-body-left">
@@ -338,15 +370,508 @@
                     <div class="featured-description">${f.description}</div>
                   </div>
                 </div>
-                <span class="circle-arrow">${ICONS.arrowRight}</span>
+                <span class="circle-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
               </div>
-            </article>
+            </button>
           `
             )
             .join('')}
         </div>
       </section>
     `;
+  }
+
+  // The cover comes from the homepage. Remaining photographs are preview selections.
+  const exhibitions = [
+    ['伊河两岸', '沿伊河俯瞰龙门，东西两山与河道勾勒出石窟群的空间轮廓。从空中到洞窟近处，镜头逐步转向石壁上的细节。',
+      ['石窟联测 · 局部一', 'collection-dec/survey-west.webp'], ['石窟联测 · 局部二', 'collection-dec/survey-east.webp'], ['近景摄影', 'wf-collect-1'], ['高光谱采集', 'wf-collect-4']],
+    ['走进数字展厅', '从展厅走向造像细部，观察残损石刻如何在数字空间中重聚。造像的轮廓、色彩与藻井纹样在这里依次展开。',
+      ['数字成果展 · 展厅一', 'collection-dec/exhibit-east.webp'], ['数字成果展 · 展厅二', 'collection-dec/exhibit-hall.webp'], ['观音造像色彩复原', 'dmg-guanyin-color'], ['藻井色彩复原', 'dmg-zaojing-color']],
+    ['石壁上的微痕', '当光线从不同方向掠过石壁，细微的起伏便显露出来。这组影像记录了从现场采集到纹饰识别、分类与检索的过程。',
+      ['微痕采集', 'micro-step-1'], ['光度立体建模', 'micro-step-2'], ['纹饰识别', 'micro-step-3'], ['分类与检索', 'micro-step-4']],
+    ['数字保护荣誉', '从荣誉纪念到研究成果，回看龙门石窟数字保护工作的不同侧面。后续影像展示造像建模、实体比对与数字复原。',
+      ['荣誉留影', 'home-featured-honors'], ['造像三维建模', 'dmg-guanyin-3d'], ['实体比对', 'dmg-extra-3dprint'], ['藻井数字复原', 'dmg-extra-anim']]
+  ];
+
+  const galleryPreview = new URLSearchParams(location.search).get('gallery');
+  if (['minimal', 'classic'].includes(galleryPreview)) {
+    Object.assign(state, { view: 'gallery', exhibit: 0, photo: 0, minimal: galleryPreview === 'minimal' });
+  }
+
+  const plateNotes = [
+    ['伊河从两岸石窟之间穿过。俯瞰河谷，可以看清山体、河道和沿岸道路的相对位置。', '沿伊河观察崖壁、洞窟与岸线的空间关系。', '从联测局部影像观察洞窟在崖壁上的分布。', '镜头靠近石壁，记录石材的颜色、纹理和刻痕。', '在不同波段下观察石材表面，寻找肉眼难以分辨的变化。'],
+    ['从展厅出发，沿着造像与藻井的细节，了解残损与流散文物的数字复原。', '展厅中的图文与影像记录了数字复原的过程。', '沿展线观察石窟造像与浮雕的展示细节。', '借助数字设色，观察色彩如何区分造像的衣饰与轮廓。', '沿藻井中心向外看，色彩与纹样逐层展开。'],
+    ['光线掠过石壁，细微的凹凸投下阴影，让浅浮雕的线条逐渐显现。', '固定拍摄位置，改变光照方向，记录同一处刻痕的明暗变化。', '对照不同光照下的影像，推算石刻表面的朝向与起伏。', '从复杂的石面纹理中辨认纹饰的边缘与重复单元。', '将识别出的纹样分类整理，便于查找和比对相似纹饰。'],
+    ['从荣誉纪念到研究现场，回看龙门石窟数字保护工作的几个片段。', '这张影像记录了龙门石窟数字保护工作中的荣誉纪念。', '在三维模型上观察造像的体量、衣褶与细部转折。', '借助打印模型，从多个角度比较造像的形态与比例。', '数字复原让观众可以近距离观察高处的藻井纹样。']
+  ];
+
+  /* ---------- VIEW 7: 底部四大专栏二级页面（石窟联测 / 3D打印巡展 / 腾讯探元计划 / 成果汇鉴） ---------- */
+  function renderShowcase() {
+    const sc = DATA.showcase;
+    const topic = state.showcaseTopic || 'survey';
+
+    /* 01 · 石窟联测（单页呈现：概况 + 联测工作流程） */
+    if (topic === 'survey') {
+      const d = sc.survey;
+      return `
+        <section class="view-stage showcase-stage">
+          <div class="wf-hero-split showcase-hero-split">
+            <div class="wf-hero-media">
+              <img src="${d.heroImg}" alt="${d.title}" />
+            </div>
+            <div class="wf-hero-copy">
+              <span class="section-eyebrow">${d.eyebrow}</span>
+              <h2>${d.title}</h2>
+              <p>${d.desc}</p>
+              <div class="wf-quote-footer">${d.motto}</div>
+            </div>
+          </div>
+
+          <div class="section-title-bar showcase-bar-between">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="accent-bar"></span>
+              <h3>联测工作流程</h3>
+              <span class="en-tag">SURVEY WORKFLOW</span>
+            </div>
+            <span class="showcase-hint">点击卡片查看详情</span>
+          </div>
+
+          <div class="collect-grid showcase-5-grid">
+            ${d.workflow
+              .map(
+                (w) => `
+              <article class="collect-card hover-parent showcase-click-card" data-open-modal="sc-survey-step" data-item-id="${w.id}">
+                <div class="collect-thumb">
+                  <img src="${w.img}" alt="${w.title}" />
+                  <div class="collect-overlay-info">${w.desc}</div>
+                </div>
+                <div class="collect-foot">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                    <span class="featured-bar"></span>
+                    <div style="min-width:0">
+                      <h4>${w.title}</h4>
+                      <span>${w.sub}</span>
+                    </div>
+                  </div>
+                  <span class="circle-arrow">${ICONS.arrowRight}</span>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* 02 · 3D打印巡展（左右结构：左侧精简专题介绍 + 右侧交互式巡展地图 / 时间轴双视图） */
+    if (topic === 'tour') {
+      const d = sc.tour;
+      const exList = d.exhibitions;
+      const activeIdx = Math.max(0, Math.min(state.tourActiveIdx ?? 1, exList.length - 1));
+      const activeEx = exList[activeIdx] || exList[0];
+      const mode = state.tourView === 'timeline' ? 'timeline' : 'map';
+
+      // Origin anchor: 洛阳·龙门石窟
+      const origin = { x: 249, y: 222 };
+      const buildArc = (ex) => {
+        const dx = ex.coord.x - origin.x;
+        const dy = ex.coord.y - origin.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 28) return '';
+        const mx = (origin.x + ex.coord.x) / 2;
+        const my = (origin.y + ex.coord.y) / 2;
+        // Arch gently southward for long eastern routes so routes stay completely clear of top-right spotlight card
+        const curve = dist > 200 ? 48 : -22;
+        return `M ${origin.x},${origin.y} Q ${mx.toFixed(1)},${(my + curve).toFixed(1)} ${ex.coord.x},${ex.coord.y}`;
+      };
+
+      const mapHTML = `
+        <div class="tour-map-canvas">
+          <svg class="tour-map-svg" viewBox="0 0 920 500" preserveAspectRatio="xMidYMid slice" aria-label="龙门石窟3D打印巡展中原与长三角路线图">
+            <defs>
+              <linearGradient id="tourSeaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" class="map-sea-stop-1" />
+                <stop offset="100%" class="map-sea-stop-2" />
+              </linearGradient>
+              <linearGradient id="tourLandGrad" x1="0%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" class="map-land-stop-1" />
+                <stop offset="100%" class="map-land-stop-2" />
+              </linearGradient>
+              <radialGradient id="originHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--brand-gold)" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="var(--brand-gold)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Ocean canvas -->
+            <rect width="920" height="500" fill="url(#tourSeaGrad)" />
+
+            <!-- Architectural Lat/Lon Graticule -->
+            <g class="map-graticule">
+              <line x1="0" y1="100" x2="920" y2="100" />
+              <line x1="0" y1="200" x2="920" y2="200" />
+              <line x1="0" y1="300" x2="920" y2="300" />
+              <line x1="0" y1="400" x2="920" y2="400" />
+              <line x1="150" y1="0" x2="150" y2="500" />
+              <line x1="300" y1="0" x2="300" y2="500" />
+              <line x1="450" y1="0" x2="450" y2="500" />
+              <line x1="600" y1="0" x2="600" y2="500" />
+              <line x1="750" y1="0" x2="750" y2="500" />
+            </g>
+
+            <!-- Central & Eastern China Landmass -->
+            <path class="map-land" fill="url(#tourLandGrad)"
+              d="M -12,-26 L 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 778.0,512 L -12,512 Z" />
+
+            <!-- Highlighted Touring Regions: 中原核心(河南) & 长三角(苏沪) -->
+            <path class="map-region-focus"
+              d="M 136.3,208.3 L 181.7,195.3 L 232.8,177.1 L 295.3,156.2 L 335.1,119.8 L 391.9,127.6 L 448.6,140.6 L 420.2,177.1 L 477.0,213.5 L 482.7,244.8 L 420.2,270.8 L 443.0,312.5 L 443.0,354.2 L 386.2,375.0 L 329.4,354.2 L 295.3,322.9 L 244.2,322.9 L 181.7,302.1 L 159.0,250.0 Z" />
+            <path class="map-region-focus"
+              d="M 477.0,213.5 L 545.2,192.7 L 630.4,182.3 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 789.4,401.0 L 738.3,403.6 L 664.4,390.6 L 619.0,375.0 L 596.3,338.5 L 619.0,296.9 L 579.3,270.8 L 556.5,239.6 Z" />
+
+            <!-- Coastline accent -->
+            <path class="map-coastline"
+              d="M 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 778.0,512" />
+
+            <!-- Yellow River (黄河) & Yangtze River (长江) & Taihu Lake -->
+            <path class="map-river"
+              d="M 136.3,0 L 142.0,57.3 L 136.3,125.0 L 130.6,182.3 L 130.6,208.3 L 181.7,197.9 L 249.9,192.7 L 318.0,190.1 L 374.8,192.7 L 420.2,156.2 L 471.4,125.0 L 516.8,93.8 L 573.6,62.5 L 630.4,44.3" />
+            <path class="map-river"
+              d="M 0,406.2 L 113.6,401.0 L 187.4,416.7 L 249.9,442.7 L 312.3,453.1 L 357.8,416.7 L 408.9,432.3 L 454.3,460.9 L 511.1,421.9 L 584.9,377.6 L 613.3,338.5 L 653.1,330.7 L 709.9,343.8 L 766.7,369.8 L 800.7,380.2" />
+            <ellipse cx="690" cy="382" rx="11" ry="8" class="map-lake" />
+
+            <!-- Subtle Geographic Labels -->
+            <text x="278" y="294" class="map-region-label">中 原 · 河 南</text>
+            <text x="646" y="292" class="map-region-label">江 淮 · 长 三 角</text>
+            <text x="448" y="128" class="map-water-label">黄 河</text>
+            <text x="478" y="458" class="map-water-label">长 江</text>
+            <text x="836" y="302" class="map-water-label">黄 海</text>
+
+            <!-- Origin Halo at Luoyang / Longmen -->
+            <circle cx="${origin.x}" cy="${origin.y}" r="42" fill="url(#originHalo)" />
+
+            <!-- Touring Routes from Luoyang Origin -->
+            ${exList
+              .map((ex, i) => {
+                const pathD = buildArc(ex);
+                if (!pathD) return '';
+                const isAct = i === activeIdx;
+                return `
+                  <path d="${pathD}" class="map-route-base ${isAct ? 'active' : ''}" />
+                  ${isAct ? `<path d="${pathD}" class="map-route-flow" />` : ''}
+                `;
+              })
+              .join('')}
+
+            <!-- Interactive City Pins (01–07) -->
+            ${exList
+              .map((ex, i) => {
+                const isAct = i === activeIdx;
+                return `
+                  <g class="map-pin-group ${isAct ? 'active' : ''}" data-tour-select="${i}" transform="translate(${ex.coord.x}, ${ex.coord.y})">
+                    ${isAct ? '<circle r="19" class="map-pin-pulse" />' : ''}
+                    <circle r="${isAct ? 12 : 9}" class="map-pin-circle" />
+                    <text y="3.8" text-anchor="middle" class="map-pin-num">${ex.num}</text>
+                    <text x="${ex.labelDx}" y="${ex.labelDy}" text-anchor="${ex.labelAnchor}" class="map-pin-label">${ex.shortCity}</text>
+                  </g>
+                `;
+              })
+              .join('')}
+
+            <!-- Subtle Compass & Scale Bar (Bottom-Left) -->
+            <g transform="translate(26, 424)" class="map-legend-meta">
+              <line x1="0" y1="20" x2="72" y2="20" stroke="currentColor" stroke-width="1.2" />
+              <line x1="0" y1="16" x2="0" y2="24" stroke="currentColor" stroke-width="1.2" />
+              <line x1="72" y1="16" x2="72" y2="24" stroke="currentColor" stroke-width="1.2" />
+              <text x="36" y="11" text-anchor="middle" font-size="9.5" letter-spacing="0.1em">≈ 150 km</text>
+              <text x="0" y="36" font-size="9.5" letter-spacing="0.14em" opacity="0.78">龙门原点 · 中原至长三角巡展版图</text>
+            </g>
+          </svg>
+
+          <!-- Floating Glass Spotlight Card (Anchored top-right over open Yellow Sea, zero pin overlap!) -->
+          <article class="tour-spotlight-card" data-open-modal="sc-tour-ex" data-item-id="${activeEx.id}">
+            <div class="tour-spot-thumb">
+              <img src="${activeEx.img}" alt="${activeEx.title}" />
+              <span class="tour-spot-badge">第 ${activeEx.num} 站 · ${activeEx.dateTag}</span>
+              ${activeEx.honor ? `<span class="tour-spot-honor">${activeEx.honor}</span>` : ''}
+            </div>
+            <div class="tour-spot-body">
+              <div class="tour-spot-head">
+                <span class="featured-bar"></span>
+                <h4>${activeEx.title}</h4>
+              </div>
+              <div class="tour-spot-sub">${activeEx.sub}</div>
+              <div class="tour-spot-meta">
+                <span>${ICONS.mapPin} ${activeEx.city} · ${activeEx.venue}</span>
+                <span>${ICONS.clock} ${activeEx.period}</span>
+              </div>
+              <div class="tour-spot-foot">
+                <span class="tour-spot-link">点击查看展讯详情</span>
+                <span class="circle-arrow">${ICONS.arrowRight}</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Synchronized Chronological Milestone Strip (01–07) -->
+        <div class="tour-mini-timeline" role="tablist" aria-label="巡展时间刻度">
+          <div class="tour-mini-track"></div>
+          ${exList
+            .map(
+              (ex, i) => `
+            <button class="tour-mini-stop ${i === activeIdx ? 'active' : ''}" data-tour-select="${i}" title="${ex.dateTag} ${ex.city} · ${ex.title}">
+              <span class="tour-mini-date">${ex.dateTag}</span>
+              <span class="tour-mini-dot"></span>
+              <span class="tour-mini-city">${ex.shortCity}</span>
+              <span class="tour-mini-name">${ex.title.replace(/[「」]/g, '')}</span>
+            </button>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+
+      const timelineHTML = `
+        <div class="tour-timeline-view">
+          <div class="tour-tl-list">
+            ${exList
+              .map(
+                (ex, i) => `
+              <article class="tour-tl-card ${i === activeIdx ? 'active' : ''}" data-tour-select="${i}" data-open-modal="sc-tour-ex" data-item-id="${ex.id}">
+                <div class="tour-tl-axis">
+                  <span class="tour-tl-year">${ex.dateTag}</span>
+                  <span class="tour-tl-node">${ex.num}</span>
+                  ${i < exList.length - 1 ? '<span class="tour-tl-line"></span>' : ''}
+                </div>
+                <div class="tour-tl-thumb">
+                  <img src="${ex.img}" alt="${ex.title}" />
+                </div>
+                <div class="tour-tl-content">
+                  <div class="tour-tl-top">
+                    <h4>${ex.title}</h4>
+                    <span class="tour-tl-sub-inline">${ex.sub}</span>
+                    ${ex.honor ? `<span class="meta-pill-tag">${ex.honor}</span>` : ''}
+                  </div>
+                  <p>${ex.desc}</p>
+                  <div class="tour-tl-meta">
+                    <span>${ICONS.mapPin} ${ex.city} · ${ex.venue}</span>
+                    <span>${ICONS.clock} ${ex.period}</span>
+                  </div>
+                </div>
+                <span class="circle-arrow">${ICONS.arrowRight}</span>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <section class="view-stage showcase-stage">
+          <div class="tour-split-layout">
+            <!-- Left Column: Compact Hero + Editorial Overview + KPIs -->
+            <aside class="tour-left-panel">
+              <div class="tour-hero-compact">
+                <img src="${d.heroImg}" alt="${d.title}" />
+                <div class="tour-hero-compact-scrim"></div>
+                <span class="tour-hero-compact-tag">${d.eyebrow}</span>
+              </div>
+              <div class="tour-left-copy">
+                <h2>${d.title}</h2>
+                <p>${d.desc}</p>
+                <div class="tour-left-stats">
+                  ${d.stats.map((s) => `<div class="tour-stat-item"><strong>${s.val}</strong><span>${s.label}</span></div>`).join('')}
+                </div>
+                <div class="wf-quote-footer" style="margin-top:auto">${d.motto}</div>
+              </div>
+            </aside>
+
+            <!-- Right Column: Interactive Map / Chronological Timeline Dual Stage -->
+            <div class="tour-right-stage">
+              <div class="tour-stage-header">
+                <div class="section-title-bar" style="margin-bottom:0">
+                  <span class="accent-bar"></span>
+                  <h3>巡展足迹</h3>
+                  <span class="en-tag">EXHIBITION FOOTPRINT · 2021–2025</span>
+                </div>
+                <div class="tour-view-switch" role="tablist">
+                  <button class="tour-switch-btn ${mode === 'map' ? 'active' : ''}" data-tour-view="map">
+                    ${ICONS.map}
+                    <span>巡展地图</span>
+                  </button>
+                  <button class="tour-switch-btn ${mode === 'timeline' ? 'active' : ''}" data-tour-view="timeline">
+                    ${ICONS.clock}
+                    <span>巡展时间轴</span>
+                  </button>
+                </div>
+              </div>
+
+              ${mode === 'map' ? mapHTML : timelineHTML}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* 03 · 腾讯探元计划 */
+    if (topic === 'tanyuan') {
+      const d = sc.tanyuan;
+      return `
+        <section class="view-stage showcase-stage">
+          <div class="wf-hero-split showcase-hero-split">
+            <div class="wf-hero-media tanyuan-hero-media" data-action="goto-pattern-db" title="点击进入交互式纹饰图案数据库">
+              <img src="${d.heroImg}" alt="${d.title}" />
+              <div class="tanyuan-hero-cta">
+                <span>进入交互式纹饰图案数据库</span>
+                ${ICONS.arrowRight}
+              </div>
+            </div>
+            <div class="wf-hero-copy">
+              <span class="section-eyebrow">${d.eyebrow}</span>
+              <h2>${d.title}</h2>
+              <p>${d.desc}</p>
+              <div class="wf-quote-footer">${d.motto}</div>
+            </div>
+          </div>
+
+          <div class="section-title-bar showcase-bar-between">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="accent-bar"></span>
+              <h3>技术亮点</h3>
+              <span class="en-tag">HIGHLIGHTS</span>
+            </div>
+            <span class="showcase-hint">点击卡片查看详情</span>
+          </div>
+
+          <div class="collect-grid showcase-5-grid">
+            ${d.highlights
+              .map(
+                (h) => `
+              <article class="collect-card hover-parent showcase-click-card tanyuan-hl-card" data-open-modal="sc-ty-hl" data-item-id="${h.id}">
+                <div class="collect-thumb tanyuan-hl-thumb ${h.contain ? 'is-contain' : ''}">
+                  <img src="${h.img}" alt="${h.title}" />
+                  <div class="collect-overlay-info">${h.desc}</div>
+                </div>
+                <div class="collect-foot">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0">
+                    <span class="featured-bar"></span>
+                    <div style="min-width:0">
+                      <h4>${h.title}</h4>
+                      <span>${h.sub}</span>
+                    </div>
+                  </div>
+                  <span class="circle-arrow">${ICONS.arrowRight}</span>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    /* 04 · 成果汇鉴 */
+    const d = sc.honors;
+    const total = d.items.length;
+    const maxOffset = Math.max(0, total - 4);
+    const start = Math.max(0, Math.min(state.honorPage || 0, maxOffset));
+    const visible = d.items.slice(start, start + 4);
+
+    return `
+      <section class="view-stage showcase-stage honors-stage">
+        <div class="honors-masthead">
+          <div class="honors-masthead-left">
+            <h1>${d.title}</h1>
+            <p>${d.desc}</p>
+          </div>
+          <div class="honors-masthead-right">
+            <span class="honors-en-rule"></span>
+            <div class="honors-en-stack">
+              <span>${d.enLine1}</span>
+              <span>${d.enLine2}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="honors-divider"></div>
+
+        <div class="section-title-bar showcase-bar-between" style="margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="accent-bar"></span>
+            <h3>荣誉集锦</h3>
+            <span class="en-tag">HONOR GALLERY</span>
+          </div>
+          <span class="showcase-hint">共 ${total} 项荣誉 · 左右滑动查看 · 点击证书放大</span>
+        </div>
+
+        <div class="carousel-shell honors-carousel-shell">
+          <button class="icon-btn" data-action="honor-prev" ${start <= 0 ? 'disabled style="opacity:0.38;cursor:not-allowed"' : ''} title="上一项">${ICONS.chevronLeft}</button>
+          <div class="honors-grid-4">
+            ${visible
+              .map(
+                (item) => `
+              <article class="honor-card" data-open-modal="sc-honor" data-item-id="${item.id}">
+                <div class="honor-thumb">
+                  <img src="${item.img}" alt="${item.title}" />
+                  <span class="honor-level-pill">${item.level}</span>
+                </div>
+                <div class="honor-body">
+                  <h4>${item.title}</h4>
+                  <p>${item.org}</p>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+          <button class="icon-btn" data-action="honor-next" ${start >= maxOffset ? 'disabled style="opacity:0.38;cursor:not-allowed"' : ''} title="下一项">${ICONS.chevronRight}</button>
+        </div>
+
+        <div class="carousel-pagination showcase-dots-row" style="margin-top:18px">
+          <div class="dot-list">
+            ${Array.from({ length: maxOffset + 1 }, (_, i) => `<button class="page-dot ${start === i ? 'active' : ''}" data-honor-page="${i}"></button>`).join('')}
+          </div>
+          <span style="font-family:var(--font-tech);font-size:12.5px;color:var(--ink-muted)">当前展示 0${start + 1}–0${start + visible.length} / 0${total} 项荣誉</span>
+        </div>
+      </section>
+    `;
+  }
+
+
+  function renderGallery() {
+    const { exhibit, photo } = state;
+    const feature = DATA.homeFeatured[exhibit];
+    const [cover, intro, ...rest] = exhibitions[exhibit];
+    const images = [[cover, feature.img], ...rest.map(([title, file]) => [title, './assets/' + (file.endsWith('.webp') ? file : file + '.jpg')])];
+    const [title, src] = images[photo];
+    return `
+      <section class="view-stage exhibition${state.minimal ? ' ex-minimal' : ''}">
+        ${galleryPreview ? `<button class="ex-switch">切换至${state.minimal ? '装裱' : '极简'}版</button>` : ''}
+        <nav aria-label="图片展专题">${DATA.homeFeatured.map((item, i) =>
+          `<button data-exhibit="${i}" aria-pressed="${i === exhibit}">${item.title}</button>`).join('')}</nav>
+        <div class="ex-wall">
+          <button class="ex-photo" aria-label="放大查看图片">
+            <span class="ex-mount"><img src="${src}" alt="${title}"></span>
+            <span class="ex-caption" aria-live="polite"><small>图　0${photo+1}</small>${title}</span>
+          </button>
+          <aside>
+            <div class="ex-kicker">影像展览　 /　 PHOTO EXHIBITION　0${exhibit + 1}</div>
+            <h1 aria-live="polite">${state.minimal ? title : feature.title}</h1>
+            <p>${state.minimal ? plateNotes[exhibit][photo] : intro}</p>
+            <div class="ex-controls" aria-live="polite">
+              <b>0${photo+1}</b> / 0${images.length}
+              <button data-step="-1" aria-label="上一张">${ICONS.arrowRight}</button>
+              <button data-step="1" aria-label="下一张">${ICONS.arrowRight}</button>
+            </div>
+            <div class="ex-strip">${images.map(([name, url], i) =>
+              `<button data-photo="${i}" aria-pressed="${photo === i}"><img src="${url}" alt="${name}"></button>`).join('')}</div>
+          </aside>
+        </div>
+        <dialog aria-label="图片大图"><button aria-label="关闭大图"><img src="${src}" alt="${title}"><span>×</span></button></dialog>
+      </section>`;
   }
 
   /* ---------- VIEW 1: 实验室总览 ---------- */
@@ -489,7 +1014,11 @@
       `;
     } else if (state.wfStage === 'database') {
       const d = DATA.workflow.database;
-      const resourcesHref = escapeHtml(workbenchUrl('/resources'));
+      const platformCategories = {
+        '文物数字资源库': 'grotto',
+        '云上龙门': 'cloud',
+                '浅浮雕纹饰图案数据库': 'pattern'
+      };
       bodyHTML = `
         <div class="wf-hero-split">
           <div class="wf-hero-media">
@@ -511,8 +1040,10 @@
           ${d.platforms
             .map(
               (p) => `
-            <a class="featured-card workbench-card-link" href="${resourcesHref}" target="_blank" rel="noopener">
-              <div class="featured-thumb"><img src="${p.img}" alt="" /></div>
+            <a class="featured-card workbench-card-link" href="${escapeHtml(p.title === '拓片资源库'
+              ? workbenchUrl('/resources?scope=all&type=rubbing')
+              : resourceWorkbenchUrl(platformCategories[p.title] || 'grotto'))}" target="_blank" rel="noopener">
+              <div class="featured-thumb"><img src="${p.img}" alt="${p.title}" /></div>
               <div class="featured-body">
                 <div class="featured-body-left">
                   <span class="featured-bar"></span>
@@ -546,12 +1077,12 @@
         <div class="section-title-bar">
           <span class="accent-bar"></span>
           <h3>数字技术与研究应用</h3>
-          <span class="en-tag">HOVER CARD TO VIEW DETAILS</span>
+          <span class="en-tag">点击卡片查看详情</span>
         </div>
         <div class="research-methods-grid">
           ${d.methods
             .map(
-              (m) => `
+              (m, index) => `
               <article class="collect-card hover-parent">
                 <div class="collect-thumb" style="aspect-ratio:16/10">
                   <img src="${m.img}" alt="${m.title}" />
@@ -561,12 +1092,14 @@
                   <div style="display:flex;align-items:center;gap:9px;min-width:0">
                     <span class="featured-bar"></span>
                     <div style="min-width:0">
-                      <h4>${m.title}</h4>
+                      <h4 id="research-title-${index}">${m.title}</h4>
                       <span>${m.sub}</span>
                     </div>
                   </div>
                   <span class="circle-arrow">${ICONS.arrowRight}</span>
                 </div>
+                <button type="button" class="collect-card-opener" data-open-modal="research" data-item-id="${index}"
+                  aria-haspopup="dialog" aria-labelledby="research-title-${index}"></button>
               </article>
             `
             )
@@ -619,7 +1152,7 @@
         'l-a4': { left: '83%', top: '55%' }
       };
 
-      const videoSrc = state.bodhiVideoUrl || './assets/bodhi-tree-growth.mp4';
+      const videoSrc = state.bodhiVideoUrl || (window.LONGMEN_MEDIA?.bodhi ? './assets/bodhi-tree-growth.mp4' : '');
 
       bodyHTML = `
         <div class="bodhi-stage-grid">
@@ -629,7 +1162,7 @@
             <img class="bodhi-layer bodhi-layer--lit" src="./assets/bodhi-cg-bloomed-natural-trunk.jpg" alt="" />
             <canvas id="bodhiFxCanvas" class="bodhi-fx-canvas" aria-hidden="true"></canvas>
             <!-- Optional Native MP4 Video Layer (auto-plays if user imports local MP4) -->
-            <video id="bodhiNativeVideo" class="bodhi-native-video" src="${videoSrc}" playsinline preload="metadata"></video>
+            <video id="bodhiNativeVideo" class="bodhi-native-video" ${videoSrc ? `src="${videoSrc}"` : ''} playsinline preload="none"></video>
             <div class="bodhi-vignette"></div>
 
             <!-- Top Overlay Bar: Live Stage Status & Optional Local MP4 Loader -->
@@ -754,7 +1287,6 @@
   function renderRepository() {
     const q = state.repoQuery.trim().toLowerCase();
     const showList = state.repoCategory !== null || q.length > 0;
-    const resourcesHref = escapeHtml(workbenchUrl('/resources'));
     const filtered = DATA.repository.sampleItems.filter((item) => {
       const catOk = !state.repoCategory || item.cat === state.repoCategory;
       const qOk = !q || item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.era.toLowerCase().includes(q);
@@ -829,7 +1361,7 @@
                 ? filtered
                     .map(
                       (item) => `
-                <a class="featured-card workbench-card-link" data-item-id="${item.id}" href="${resourcesHref}"
+                <a class="featured-card workbench-card-link" data-item-id="${item.id}" href="${escapeHtml(resourceWorkbenchUrl(item.cat, item.id))}"
                   target="_blank" rel="noopener" title="在新标签页打开工作台资源库">
                   <div class="featured-thumb">
                     <img src="${item.img}" alt="" />
@@ -865,7 +1397,7 @@
     const topics = [
       { id: 'dispersed', zh: '流散文物复位研究', en: 'REASSEMBLY RESEARCH OF DISPERSED CULTURAL RELICS' },
       { id: 'damaged', zh: '残损文物复原研究', en: 'RESTORATION RESEARCH OF DAMAGED CULTURAL RELICS' },
-      { id: 'microtrace', zh: '微痕浅浮雕三维建模与纹饰智能建库', en: '龙门石窟 · 腾讯探元计划' }
+      { id: 'microtrace', zh: '微痕识别', en: 'MICRO-TRACE IDENTIFICATION' }
     ];
 
     const subTabs =
@@ -932,7 +1464,15 @@
                 .map((c) => `
                   <article class="case-card">
                     <div class="case-img-box">
-                      <img src="${c.img}" alt="${c.name}" />
+                      ${c.num === '05' ? `
+                        <svg class="case-pair" viewBox="0 0 540 714" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${c.name}复位前后对比">
+                          <svg width="270" height="714" viewBox="132 0 270 714" overflow="hidden">
+                            <image href="${c.img}" width="792" height="714"/>
+                          </svg>
+                          <svg x="270" width="270" height="714" viewBox="587 33 140 370" preserveAspectRatio="xMidYMid slice" overflow="hidden">
+                            <image href="${c.img}" width="792" height="714"/>
+                          </svg>
+                        </svg>` : `<img src="${c.img}" alt="${c.name}" />` }
                       <span class="case-badge-num">${c.num} / 07</span>
                       <span class="case-badge-type">${c.type}</span>
                       <div class="case-hover-drawer">${c.desc}</div>
@@ -964,7 +1504,7 @@
                 (a) => `
               <article class="archive-card ${a.wide ? 'span-2' : ''} ${a.tall ? 'row-2' : ''}" data-open-modal="disp-arc" data-item-id="${a.id}">
                 <div class="archive-thumb">
-                  <img src="${a.img}" alt="${a.title}" />
+                  <img src="${a.thumb || a.img}" alt="${a.title}" loading="lazy" decoding="async" />
                   <span class="media-pill">${a.tag}</span>
                 </div>
                 <div class="archive-label">
@@ -1047,18 +1587,17 @@
         `;
       } else {
         contentHTML = `
-          <div class="archive-grid">
+          <div class="archive-grid restoration-archives">
             ${d.archives
               .map(
                 (a) => `
-              <article class="archive-card ${a.wide ? 'span-2' : ''} ${a.tall ? 'row-2' : ''}" data-open-modal="dmg-arc" data-item-id="${a.id}">
+              <article class="archive-card" data-open-modal="dmg-arc" data-item-id="${a.id}">
                 <div class="archive-thumb">
-                  <img src="${a.img}" alt="${a.title}" />
-                  <span class="media-pill">${a.type === '视频演示' ? ICONS.play : ''} ${a.type}</span>
+                  <img src="${a.img}" alt="${a.title}" decoding="async" />
                 </div>
                 <div class="archive-label">
                   <span>${a.title}</span>
-                  <span style="color:var(--brand-gold);font-size:12px">查看详情 →</span>
+                  <span class="media-pill">${a.video ? ICONS.play : ''} ${a.type}</span>
                 </div>
               </article>
             `
@@ -1069,7 +1608,7 @@
       }
     }
 
-    /* ----- 专题 3：微痕浅浮雕（探元计划） ----- */
+    /* ----- 专题 3：微痕识别 ----- */
     else {
       const d = DATA.outcomes.microtrace;
       if (subKey === 'overview') {
@@ -1077,10 +1616,10 @@
           <div class="wf-hero-split">
             ${sliderHTML('micro-main', d.slider.beforeImg, d.slider.afterImg, d.slider.beforeLabel, d.slider.afterLabel, d.slider.caption, 48)}
             <div class="wf-hero-copy">
-              <span class="section-eyebrow">TOPIC 03 · TANYUAN PROGRAM</span>
-              <h2>微痕浅浮雕与纹饰智能研究</h2>
+              <span class="section-eyebrow">TOPIC 03 · MICRO-TRACE IDENTIFICATION</span>
+              <h2>微痕识别</h2>
               <p>${d.overviewDesc}</p>
-              <div class="wf-quote-footer">光度立体成像 · 视觉大模型识读</div>
+              <div class="wf-quote-footer">全光影采录 · 全细节立体成像 · 三维扫描</div>
             </div>
           </div>
           <div class="process-strip">
@@ -1113,15 +1652,12 @@
             ${d.specimens
               .map(
                 (sp, idx) => `
-              <article class="micro-card hover-parent">
-                ${sliderHTML('mt-card-' + idx, sp.left, sp.right, '原貌', '增强', '', 50)}
-                <div class="micro-card-foot" data-open-modal="micro-sp" data-item-id="${idx}">
-                  <div>
-                    <strong>${sp.title}</strong>
-                    <div style="font-size:11.5px;color:var(--ink-muted)">${sp.loc}</div>
-                  </div>
+              <article class="micro-card" style="grid-area:${sp.tile}">
+                ${sliderHTML('mt-card-' + idx, sp.left, sp.right, '', '', '', 50)}
+                <button type="button" class="micro-card-foot" data-open-modal="micro-sp" data-item-id="${idx}" aria-label="放大对比：${sp.title}">
+                  <strong>${sp.title}</strong>
                   <span class="circle-arrow">${ICONS.arrowRight}</span>
-                </div>
+                </button>
               </article>
             `
               )
@@ -1144,7 +1680,7 @@
                   .map((nav) => `<button class="${state.patternNav === nav ? 'active' : ''}" data-pattern-nav="${nav}">${nav}</button>`)
                   .join('')}
               </div>
-              <div style="font-size:12px;color:var(--brand-gold-bright);letter-spacing:0.06em">龙门石窟研究院 × 武汉大学 × 腾讯探元</div>
+              <div style="font-size:12px;color:var(--brand-gold-bright);letter-spacing:0.06em">龙门石窟研究院</div>
             </div>
             <div class="pattern-db-hero">
               <span class="hero-badge" style="margin-bottom:14px">INTELLIGENT PATTERN DATABASE</span>
@@ -1183,7 +1719,7 @@
               (t) => `
             <button class="topic-tab-btn ${topicKey === t.id ? 'active' : ''}" data-outcome-topic="${t.id}">
               <span class="zh">${t.zh}</span>
-              <span class="en">${t.en}</span>
+              ${t.en ? `<span class="en">${t.en}</span>` : ''}
             </button>
           `
             )
@@ -1730,60 +2266,18 @@
     `;
   }
 
-  /* ---------- VIEW 6: 数字项目管理 ---------- */
-  function renderProjects() {
-    const projectsHref = escapeHtml(workbenchUrl('/projects'));
-    return `
-      <section class="view-stage">
-        <div class="museum-page-header">
-          <h1>数字项目管理</h1>
-          <div class="en-sub">DIGITAL CONSERVATION PROJECTS & DELIVERABLE TRACKING</div>
-          <div class="ornament-rule"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
-        </div>
-
-        <div class="proj-kpi-grid">
-          <div class="proj-kpi-card"><div><strong>6 项</strong><span>重点在研与示范工程</span></div><span class="meta-pill-tag">2025–2026</span></div>
-          <div class="proj-kpi-card"><div><strong>88%</strong><span>年度总体里程碑完成率</span></div><span class="status-badge-ok">按期推进</span></div>
-          <div class="proj-kpi-card"><div><strong>5 大硬件</strong><span>CAVE / 全息舱 / OLED / 触控屏</span></div><span class="meta-pill-tag">软硬联动</span></div>
-          <div class="proj-kpi-card"><div><strong>12,591+</strong><span>入库高精度文物数字资产</span></div><span class="meta-pill-tag">统一底座</span></div>
-        </div>
-
-        <div class="proj-cards-grid">
-          ${DATA.projects
-            .map(
-              (p) => `
-            <a class="proj-card workbench-card-link" href="${projectsHref}" data-project-code="${p.code}"
-              target="_blank" rel="noopener" title="在新标签页打开工作台项目台账">
-              <div class="proj-card-head">
-                <img src="${p.img}" alt="" />
-                <span class="media-pill">${p.status}</span>
-              </div>
-              <div class="proj-card-body">
-                <div style="font-family:var(--font-tech);font-size:11px;color:var(--brand-gold);letter-spacing:0.1em">${p.code}</div>
-                <h3 style="font-family:var(--font-serif);font-size:17px;color:var(--ink-primary);margin:4px 0 6px">${p.name}</h3>
-                <p style="font-size:12.8px;color:var(--ink-secondary);line-height:1.7">${p.desc}</p>
-                <div class="proj-progress-track"><div class="proj-progress-fill" style="width:${p.progress}%"></div></div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted)">
-                  <span>承研单元：${p.lead}</span>
-                  <strong style="color:var(--brand-primary);font-family:var(--font-tech)">${p.progress}%</strong>
-                </div>
-              </div>
-            </a>
-          `
-            )
-            .join('')}
-        </div>
-      </section>
-    `;
-  }
-
   /* ---------- Modals & AI Drawer ---------- */
   let modalOpener = null;
 
   function closeDetailModal() {
+    const opener = modalOpener;
+    const kind = opener?.dataset.openModal;
+    const id = opener?.dataset.itemId;
     state.modalData = null;
     render();
-    modalOpener?.focus({ preventScroll: true });
+    const target = opener?.isConnected ? opener : kind && id !== undefined
+      ? document.querySelector(`[data-open-modal="${CSS.escape(kind)}"][data-item-id="${CSS.escape(id)}"]`) : null;
+    target?.focus({ preventScroll: true });
     modalOpener = null;
   }
 
@@ -1792,14 +2286,24 @@
     const m = state.modalData;
     return `
       <div class="modal-backdrop" data-action="close-modal">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+        <div class="modal-card${m.workflow ? ' modal-card--workflow' : ''}" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" aria-describedby="detail-modal-description">
           <div class="modal-head">
             <h3 id="detail-modal-title">${m.title}</h3>
             <button type="button" class="modal-close" aria-label="关闭弹窗" data-action="close-modal">${ICONS.close}</button>
           </div>
+          ${m.workflow ? `
+          <div class="modal-body workflow-detail">
+            <div class="workflow-detail-media"><img src="${escapeHtml(m.img)}" alt="${escapeHtml(m.title)}" /></div>
+            <div class="workflow-detail-copy">
+              <span class="section-eyebrow">${m.workflow === 'collect' ? '采集资料卡 · COLLECTION' : '研究资料卡 · RESEARCH'}</span>
+              <h4>${escapeHtml(m.meta)}</h4>
+              <p id="detail-modal-description">${escapeHtml(m.desc)}</p>
+            </div>
+          </div>
+          ` : `
           <div class="modal-body">
             ${m.help ? `
-              <dl class="home-help-list">
+              <dl class="home-help-list" id="detail-modal-description">
                 <dt>科研工具</dt><dd>打开科研流程，查看采集、建库、研究和应用。</dd>
                 <dt>数据服务</dt><dd>前往工作台资源库，搜索文物资料与项目成果。</dd>
                 <dt>项目协同</dt><dd>前往工作台项目管理，查看项目进度和任务。</dd>
@@ -1807,18 +2311,22 @@
               </dl>
             ` : `
             ${
-              m.compare
+              m.video
+                ? `<video controls playsinline preload="metadata" poster="${m.img}" src="${m.video}" style="width:100%;max-height:54vh;background:#111;margin-bottom:16px"></video>`
+                : m.compare
                 ? `<div style="height:400px;margin-bottom:18px">${sliderHTML('modal-cmp', m.left, m.right, '常规原貌', '微痕增强', m.sub, 50)}</div>`
-                : `<img src="${m.img}" alt="${m.title}" style="width:100%;max-height:420px;object-fit:contain;background:var(--bg-stage-dark);border-radius:var(--radius-md);margin-bottom:18px" />`
+                : `<img src="${m.img}" alt="${m.title}" style="width:100%;max-height:${m.lightBg ? '54vh' : '420px'};object-fit:contain;background:${m.lightBg ? 'white' : 'var(--bg-stage-dark)'};border-radius:var(--radius-md);margin-bottom:18px" />`
             }
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
               <span class="meta-pill-tag">${m.meta || '龙门石窟文物数据底座 · 归档数字资源'}</span>
               <span style="font-family:var(--font-tech);font-size:12px;color:var(--brand-gold)">${m.label || 'VERIFIED ARCHIVE RECORD'}</span>
             </div>
-            <p style="font-size:14px;line-height:1.85;color:var(--ink-secondary)">${m.desc}</p>
+            <p id="detail-modal-description" style="font-size:14px;line-height:1.85;color:var(--ink-secondary)">${m.desc}</p>
+            ${m.jumpToDb ? `<button class="btn-primary" data-action="goto-pattern-db">进入交互式纹饰图案数据库 ${ICONS.arrowRight}</button>` : ''}
             ${m.sourceId ? `<p><a href="https://www.lmsk.org.cn/home/whsb_detail.html?id=${m.sourceId}" target="_blank" rel="noopener noreferrer">查看龙门石窟研究院原始对比</a></p>` : ''}
             `}
           </div>
+          `}
         </div>
       </div>
     `;
@@ -2153,12 +2661,13 @@
     const oldVideoSource = app.querySelector('#bodhiNativeVideo')?.getAttribute('src');
     let viewHTML = '';
     if (state.view === 'home') viewHTML = renderHome();
+    else if (state.view === 'showcase') viewHTML = renderShowcase();
+    else if (state.view === 'gallery') viewHTML = renderGallery();
     else if (state.view === 'lab-overview') viewHTML = renderLabOverview();
     else if (state.view === 'workflow') viewHTML = renderWorkflow();
     else if (state.view === 'repository') viewHTML = renderRepository();
     else if (state.view === 'outcomes') viewHTML = renderOutcomes();
     else if (state.view === 'security') viewHTML = renderSecurity();
-    else if (state.view === 'projects') viewHTML = renderProjects();
 
     const template = document.createElement('template');
     template.innerHTML = `
@@ -2189,10 +2698,90 @@
     }
   }
 
+  // Retry transient failures once per image URL, including failures during first paint.
+  const retriedImages = new WeakMap();
+  document.addEventListener('error', (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement)) return;
+    const source = image.getAttribute('src');
+    if (!source || retriedImages.get(image) === source) return;
+    retriedImages.set(image, source);
+    setTimeout(() => {
+      if (image.isConnected && image.getAttribute('src') === source && !image.naturalWidth) {
+        image.src = source;
+      }
+    }, 400);
+  }, true);
+
+  async function warmHomeImages(images, signal) {
+    if (navigator.connection?.saveData || document.hidden) return;
+    // Let the active image and visible cards finish before starting low-priority previews.
+    const visible = document.querySelectorAll('.home-hero-bg.active, .home-stage .featured-thumb img');
+    await Promise.allSettled(Array.from(visible)
+      .filter(image => image.getBoundingClientRect().top < window.innerHeight)
+      .map(image => image.decode()));
+    for (const image of images) {
+      if (signal.aborted || document.hidden) return;
+      if (image.hasAttribute('src')) continue;
+      await new Promise(resolve => {
+        if (window.requestIdleCallback) window.requestIdleCallback(resolve);
+        else setTimeout(resolve, 150);
+      });
+      if (signal.aborted || document.hidden) return;
+      if (image.hasAttribute('src')) continue;
+      image.fetchPriority = 'low';
+      image.src = image.dataset.src;
+      try {
+        await image.decode();
+      } catch {
+        // The shared error listener handles failed downloads.
+      }
+    }
+  }
+
   function bindEvents(root, signal) {
     const listen = (element, type, handler, options) => {
       element.addEventListener(type, handler, { ...options, signal });
     };
+    root.querySelectorAll('[data-showcase-card]').forEach(el =>
+      listen(el, 'click', () => navigate(DATA.showcaseCards[Number(el.dataset.showcaseCard)].target)));
+    if (state.view === 'showcase') {
+      const bindChoice = (key, update) => root.querySelectorAll('[' + key + ']').forEach(el =>
+        listen(el, 'click', () => update(el.getAttribute(key), el)));
+      bindChoice('data-showcase-topic', showcaseTopic => navigate({ showcaseTopic }));
+      bindChoice('data-tour-view', tourView => navigate({ tourView }));
+      bindChoice('data-tour-select', (value, el) => {
+        state.tourActiveIdx = Number(value);
+        if (!el.dataset.openModal) render();
+      });
+      bindChoice('data-honor-page', value => navigate({ honorPage: Number(value) }));
+      for (const [action, delta] of [['honor-prev', -1], ['honor-next', 1]]) {
+        const button = root.querySelector(`[data-action="${action}"]`);
+        if (button && !button.disabled) listen(button, 'click', () => navigate({ honorPage: (state.honorPage || 0) + delta }));
+      }
+      root.querySelectorAll('[data-action="goto-pattern-db"]').forEach(el =>
+        listen(el, 'click', () => navigate({ view: 'outcomes', outcomeTopic: 'microtrace', outcomeSub: 'database', modalData: null })));
+    }
+    root.querySelectorAll('[data-exhibit]').forEach(el =>
+      listen(el, 'click', () => navigate({ view: 'gallery', exhibit: Number(el.dataset.exhibit), photo: 0 })));
+    if (state.view === 'gallery') {
+      const changeStyle = root.querySelector('.ex-switch');
+      if (changeStyle) listen(changeStyle, 'click', () => navigate({ minimal: !state.minimal }));
+      const dialog = root.querySelector('.exhibition dialog');
+      const count = root.querySelectorAll('[data-photo]').length;
+      const step = delta => navigate({ photo: (state.photo + delta + count) % count });
+      root.querySelectorAll('[data-photo]').forEach(el =>
+        listen(el, 'click', () => navigate({ photo: Number(el.dataset.photo) })));
+      root.querySelectorAll('[data-step]').forEach(el =>
+        listen(el, 'click', () => step(Number(el.dataset.step))));
+      listen(root.querySelector('.ex-photo'), 'click', () => dialog.showModal());
+      listen(dialog, 'click', () => dialog.close());
+      listen(document, 'keydown', e => {
+        if (dialog.open || root.querySelector('.ai-drawer.open') || e.target.matches('input, textarea')) return;
+        if (e.key === 'ArrowLeft') step(-1);
+        if (e.key === 'ArrowRight') step(1);
+      });
+    }
     // Go home
     root.querySelectorAll('[data-action="go-home"]').forEach((el) =>
       listen(el, 'click', () => {
@@ -2213,11 +2802,31 @@
     const homeHero = root.querySelector('.home-hero-card');
     const homeImages = homeHero?.querySelectorAll('.home-hero-bg');
     const homeCards = root.querySelectorAll('[data-home-mod]');
+    if (homeImages) warmHomeImages(homeImages, signal);
+    let requestedPreview = state.homeActiveMod;
     homeCards.forEach((el, index) => {
-      const previewModule = () => {
-        const previous = state.homeActiveMod;
-        if (previous === index) return;
+      const previewModule = async () => {
+        requestedPreview = index;
+        if (state.homeActiveMod === index) return;
 
+        const image = homeImages[index];
+        image.fetchPriority = 'high';
+        if (!image.hasAttribute('src') || (image.complete && !image.naturalWidth)) {
+          image.src = DATA.homeModules[index].heroImg;
+        }
+        try {
+          await image.decode();
+        } catch {
+          if (!signal.aborted && !image.naturalWidth) {
+            listen(image, 'load', () => {
+              if (requestedPreview === index) previewModule();
+            }, { once: true });
+          }
+          return;
+        }
+        if (signal.aborted || requestedPreview !== index || state.homeActiveMod === index) return;
+
+        const previous = state.homeActiveMod;
         const module = DATA.homeModules[index];
         state.homeActiveMod = index;
         homeImages[previous].classList.remove('active');
@@ -2238,14 +2847,6 @@
     // Home workflow ribbon
     root.querySelectorAll('[data-go-wf]').forEach((el) =>
       listen(el, 'click', () => navigate({ view: 'workflow', wfStage: el.dataset.goWf }))
-    );
-
-    // Home bottom featured cards
-    root.querySelectorAll('[data-home-feat]').forEach((el) =>
-      listen(el, 'click', () => {
-        const target = DATA.homeFeatured[Number(el.dataset.homeFeat)].target;
-        navigate(target);
-      })
     );
 
     // Lab overview sidebar tabs
@@ -2356,7 +2957,7 @@
         };
 
         // An imported clip takes priority over the canvas animation.
-        if (video && state.bodhiVideoUrl) {
+        if (video?.hasAttribute('src')) {
           stopBodhiFx();
           video.currentTime = 0;
           video.play().then(() => {
@@ -2549,15 +3150,28 @@
         const id = el.dataset.itemId;
         if (kind === 'home-help') {
           state.modalData = { title: '帮助中心', help: true };
-        } else if (kind === 'collect') {
-          const item = DATA.workflow.collect.types[Number(id)];
-          if (item) state.modalData = { title: item.title, img: item.img, meta: item.sub, label: '采集方式', desc: item.desc };
+        } else if (kind === 'sc-survey-step') {
+          const item = DATA.showcase.survey.workflow.find((x) => x.id === id);
+          if (item) state.modalData = { title: `石窟联测 · ${item.title}`, img: item.img, meta: `${item.step} · ${item.sub}`, label: 'JOINT SURVEY WORKFLOW', desc: item.desc };
+        } else if (kind === 'sc-tour-ex') {
+          const item = DATA.showcase.tour.exhibitions.find((x) => x.id === id);
+          if (item) state.modalData = { title: `${item.title} · ${item.sub}`, img: item.img, meta: `${item.city} · ${item.venue} ｜ ${item.period}`, label: item.honor || `第 ${item.num} 站 · 3D打印巡展`, desc: item.desc };
+        } else if (kind === 'sc-ty-hl') {
+          const item = DATA.showcase.tanyuan.highlights.find((x) => x.id === id);
+          if (item) state.modalData = { title: `腾讯探元计划 · ${item.title}`, img: item.fullImg || item.img, lightBg: true, meta: `${item.sub} · 腾讯SSV × 龙门石窟研究院 × 武汉大学`, label: 'TANYUAN TECHNICAL HIGHLIGHT', desc: item.desc, jumpToDb: !!item.jumpToDb };
+        } else if (kind === 'sc-honor') {
+          const item = DATA.showcase.honors.items.find((x) => x.id === id);
+          if (item) state.modalData = { title: item.title, img: item.img, lightBg: true, meta: `${item.level} · ${item.org}`, label: 'HONORS & RECOGNITION', desc: item.desc };
+        } else if (kind === 'collect' || kind === 'research') {
+          const items = kind === 'collect' ? DATA.workflow.collect.types : DATA.workflow.research.methods;
+          const item = items[Number(id)];
+          if (item) state.modalData = { title: item.title, img: item.img, meta: item.sub, desc: item.desc, workflow: kind };
         } else if (kind === 'disp-arc') {
           const item = DATA.outcomes.dispersed.archives.find((x) => x.id === id);
           if (item) state.modalData = { title: item.title, img: item.img, meta: `${item.id} · ${item.era} · ${item.tag}`, desc: item.desc };
         } else if (kind === 'dmg-arc') {
           const item = DATA.outcomes.damaged.archives.find((x) => x.id === id);
-          if (item) state.modalData = { title: item.title, img: item.img, meta: `${item.id} · ${item.type}`, desc: item.desc };
+          if (item) state.modalData = { title: item.title, img: item.img, video: item.video, meta: `${item.id} · ${item.type}`, desc: item.desc };
         } else if (kind === 'micro-sp') {
           const sp = DATA.outcomes.microtrace.specimens[Number(id)];
           if (sp) state.modalData = { title: sp.title, compare: true, left: sp.left, right: sp.right, sub: sp.loc, sourceId: sp.sourceId, meta: `云上龙门 · 微痕识别 · ${sp.loc}`, desc: '拖动滑块，对照同一窟龛或题记的完整原图和识别图。' };
@@ -2583,6 +3197,16 @@
         if (event.key === 'Escape') {
           event.preventDefault();
           closeDetailModal();
+        } else if (event.key === 'Tab') {
+          const dialog = root.querySelector('.modal-card');
+          const controls = Array.from(dialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter((element) => element.getClientRects().length && !element.closest('[hidden], [inert]'));
+          const first = controls[0];
+          const last = controls.at(-1);
+          if (first && (!dialog.contains(document.activeElement) || (event.shiftKey ? document.activeElement === first : document.activeElement === last))) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          }
         }
       });
     }
@@ -2614,7 +3238,7 @@
           role: 'bot',
           text: matched
             ? matched.a
-            : '已为您检索龙门石窟私有文物知识库：您可以在上方导航栏直接切换查看六大实验室、文物数字资源库、流散/残损/探元三大科研成果专题，以及七步数字资产合规安全流程。'
+            : '已为您检索龙门石窟私有文物知识库：您可以在上方导航栏直接切换查看六大实验室、文物数字资源库、流散/残损/微痕识别三大科研成果专题，以及七步数字资产合规安全流程。'
         });
         render();
         const body = document.getElementById('aiChatBody');
