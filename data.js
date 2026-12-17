@@ -91,7 +91,7 @@ window.LONGMEN_DATA = {
     survey: {
       eyebrow: 'TOPIC 01 · JOINT SURVEY',
       title: '石窟联测',
-      heroImg: './assets/showcase-hd/survey-model.png',
+      heroImg: './assets/showcase-hd/survey-panorama.png',
       desc: '石窟联测是以统一空间基准为核心，对石窟寺及其周边环境开展的系统性测绘与数字化采集工程。通过三维激光扫描、近景摄影测量、无人机航测等多手段协同，构建毫米级精度的石窟空间坐标基准，为文物保护、虚拟修复与数字展示提供可量测、可追溯、可复用的数据底座。',
       motto: '统一基准 · 毫米精度 · 多源协同 · 成果复用',
       workflow: [

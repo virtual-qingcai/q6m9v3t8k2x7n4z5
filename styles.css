@@ -4666,18 +4666,24 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 }
 
 .showcase-hero-split.survey-hero {
-  grid-template-columns: 46% 1fr;
+  grid-template-columns: 63% 1fr;
 }
 
 .showcase-hero-split:has(.tanyuan-hero-media) {
   grid-template-columns: 58% 1fr;
 }
 
-.survey-hero .wf-hero-media,
 .showcase-hero-split .tanyuan-hero-media {
   height: auto;
   max-height: none;
   aspect-ratio: 1366 / 846;
+}
+
+.survey-hero .wf-hero-media {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3840 / 1408;
+  background: var(--bg-surface);
 }
 
 .survey-hero .wf-hero-media img,
