@@ -468,7 +468,7 @@
     if (topic === 'tour') {
       const d = sc.tour;
       const exList = d.exhibitions;
-      const activeIdx = Math.max(0, Math.min(state.tourActiveIdx ?? 3, exList.length - 1));
+      const activeIdx = Math.max(0, Math.min(state.tourActiveIdx ?? exList.findIndex(ex => ex.id === d.defaultExhibition), exList.length - 1));
       const activeEx = exList[activeIdx] || exList[0];
       const mode = state.tourView === 'timeline' ? 'timeline' : 'map';
 
@@ -478,11 +478,11 @@
         const dx = ex.coord.x - origin.x;
         const dy = ex.coord.y - origin.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 28) return '';
+        if (dist < 50) return '';
         const mx = (origin.x + ex.coord.x) / 2;
         const my = (origin.y + ex.coord.y) / 2;
         // Arch gently southward for long eastern routes so routes stay completely clear of top-right spotlight card
-        const curve = dy > 300 ? 175 : dist > 200 ? 48 : -22;
+        const curve = dy > 300 && dx < 100 ? 0 : dy > 300 ? 175 : dist > 200 ? 48 : -22;
         return `M ${origin.x},${origin.y} Q ${mx.toFixed(1)},${(my + curve).toFixed(1)} ${ex.coord.x},${ex.coord.y}`;
       };
 
@@ -627,13 +627,13 @@
           </article>
         </div>
 
-        <!-- Bottom Synchronized Chronological Milestone Strip (01–07) -->
-        <div class="tour-mini-timeline" role="tablist" aria-label="巡展时间刻度">
+        <!-- Bottom Synchronized Chronological Milestone Strip -->
+        <div class="tour-mini-timeline" style="--stop-count:${exList.length}" role="group" aria-label="巡展时间刻度">
           <div class="tour-mini-track"></div>
           ${exList
             .map(
               (ex, i) => `
-            <button class="tour-mini-stop ${i === activeIdx ? 'active' : ''}" data-tour-select="${i}" title="${ex.dateTag} ${ex.city} · ${ex.title}">
+            <button class="tour-mini-stop ${i === activeIdx ? 'active' : ''}" data-tour-select="${i}" aria-pressed="${i === activeIdx}" title="${ex.dateTag} ${ex.city} · ${ex.title}">
               <span class="tour-mini-date">${ex.dateTag}</span>
               <span class="tour-mini-dot"></span>
               <span class="tour-mini-city">${ex.shortCity}</span>
@@ -707,7 +707,7 @@
                 <div class="section-title-bar" style="margin-bottom:0">
                   <span class="accent-bar"></span>
                   <h3>巡展足迹</h3>
-                  <span class="en-tag">EXHIBITION FOOTPRINT · 2019–2025</span>
+                  <span class="en-tag">EXHIBITION FOOTPRINT · ${exList[0].year}–${exList[exList.length - 1].year}</span>
                 </div>
                 <div class="tour-view-switch" role="tablist">
                   <button class="tour-switch-btn ${mode === 'map' ? 'active' : ''}" data-tour-view="map">
@@ -3168,7 +3168,7 @@
           if (item) state.modalData = { title: `石窟联测 · ${item.title}`, img: item.img, meta: `${item.step} · ${item.sub}`, label: 'JOINT SURVEY WORKFLOW', desc: item.desc };
         } else if (kind === 'sc-tour-ex') {
           const item = DATA.showcase.tour.exhibitions.find((x) => x.id === id);
-          if (item) state.modalData = { title: `${item.title} · ${item.sub}`, img: item.img, meta: `${item.city} · ${item.venue} ｜ ${item.period}`, label: item.honor || `第 ${item.num} 站 · 3D打印巡展`, desc: item.desc };
+          if (item) state.modalData = { title: `${item.title} · ${item.sub}`, img: item.img, meta: `${item.city} · ${item.venue} ｜ ${item.period}`, label: item.honor || `第 ${item.num} 站 · 数字成果展`, desc: item.desc };
         } else if (kind === 'sc-ty-hl') {
           const item = DATA.showcase.tanyuan.highlights.find((x) => x.id === id);
           if (item) state.modalData = { title: `腾讯探元计划 · ${item.title}`, img: item.fullImg || item.img, lightBg: true, meta: `${item.sub} · 腾讯SSV × 龙门石窟研究院 × 武汉大学`, label: 'TANYUAN TECHNICAL HIGHLIGHT', desc: item.desc, jumpToDb: !!item.jumpToDb };

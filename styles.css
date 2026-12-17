@@ -5126,6 +5126,7 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 }
 
 .map-pin-group {
+  pointer-events: bounding-box;
   cursor: pointer;
 }
 
@@ -5301,11 +5302,11 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
   letter-spacing: 0.04em;
 }
 
-/* 底部同步时间刻度条（01–07） */
+/* 底部同步时间刻度条 */
 .tour-mini-timeline {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--stop-count), minmax(0, 1fr));
   gap: 6px;
   margin-top: 12px;
   padding: 10px 6px 4px;
@@ -5315,8 +5316,7 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 .tour-mini-track {
   position: absolute;
   top: 30px;
-  left: 5%;
-  right: 5%;
+  inset-inline: calc(50% / var(--stop-count));
   height: 1.5px;
   background: var(--border-medium);
   z-index: 0;

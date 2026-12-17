@@ -63,7 +63,7 @@ window.LONGMEN_DATA = {
       title: '数字成果展',
       description: '龙门石窟残损及流散文物数据聚合',
       img: './assets/showcase-hd/tour-ex-3.png',
-      target: { view: 'showcase', showcaseTopic: 'tour', tourView: 'map', tourActiveIdx: 3 }
+      target: { view: 'showcase', showcaseTopic: 'tour', tourView: 'map', tourActiveIdx: null }
     },
     {
       title: '腾讯探元计划',
@@ -172,22 +172,24 @@ window.LONGMEN_DATA = {
       ]
     },
 
-    /* 02 · 3D打印巡展（按真实时间线与城市坐标编排 · 共 7 场巡展） */
+    /* 02 · 数字成果展，按开展时间排列 */
     tour: {
       eyebrow: 'TOPIC 02 · DIGITAL ACHIEVEMENTS EXHIBITION',
       title: '数字成果展',
       heroImg: './assets/showcase-hd/tour-ex-3.png',
-      desc: '龙门石窟残损及流散文物数据聚合3D打印巡展，集中展示研究院在虚拟修复及复位合璧文物方面的3D打印成果。通过整合残损、流散文物的数据资源、历史影像与考古研究成果，构建“分部数据采集—三维建模与虚拟修复—活化展示应用”的全链条技术体系，形成“数据聚合”特色模式，实现数字层面的“身首合一、复位合璧”，有效降低实体文物运输的安全风险。',
+      desc: '从北魏造像到唐代石刻，从流散文物回归到洞窟数字复原，龙门石窟研究院通过馆藏文物、历史影像、三维模型与等比例打印展件，呈现龙门石窟的艺术与保护研究成果。沿地图或时间轴选择展览，可查看各站展品、展期及场馆信息。',
       motto: '数据聚合 · 虚拟修复 · 复位合璧 · 活化展示',
-      stats: [
-        { val: '7 场', label: '全国专题巡展' },
-        { val: '6 座', label: '巡展城市' },
-        { val: '1:1', label: 'SLA 3D打印复位' }
-      ],
+      defaultExhibition: 'ex-2',
+      get stats() {
+        return [
+          { val: this.exhibitions.length + ' 场', label: '全国专题巡展' },
+          { val: new Set(this.exhibitions.map(ex => ex.city)).size + ' 座', label: '巡展城市' },
+          { val: '1:1', label: 'SLA 3D打印复位' }
+        ];
+      },
       exhibitions: [
         {
           id: 'ex-3',
-          num: '01',
           year: '2019',
           dateTag: '2019.03',
           period: '2019年3月23日 — 2019年6月23日',
@@ -198,7 +200,7 @@ window.LONGMEN_DATA = {
           sub: '拓跋鲜卑与华夏文明的交融',
           honor: '中原文明交融主题大展',
           img: './assets/showcase-hd/tour-ex-2.png',
-          coord: { x: 256, y: 240 },
+          coord: { x: 249, y: 256 },
           labelDx: -14,
           labelDy: 10,
           labelAnchor: 'end',
@@ -206,7 +208,6 @@ window.LONGMEN_DATA = {
         },
         {
           id: 'ex-5',
-          num: '02',
           year: '2019',
           dateTag: '2019.08',
           period: '2019年8月18日 — 2019年11月24日',
@@ -224,8 +225,61 @@ window.LONGMEN_DATA = {
           desc: '此次展览汇集了河南博物院、洛阳龙门石窟研究院收藏的北魏至唐代时期的67件（组）佛教文物，涵盖各式佛像石刻、造像碑、金铜佛像、法器、佛塔等，同时结合著名佛教寺院、石窟、石刻图片，描绘出河南佛教艺术的基本面貌。'
         },
         {
+          id: 'ex-8',
+          year: '2020',
+          dateTag: '2020.04',
+          period: '2020年4月28日 — 2020年8月28日',
+          city: '广州',
+          shortCity: '广州',
+          venue: '广东省博物馆',
+          title: '「魏唐佛光」',
+          sub: '龙门石窟精品文物展',
+          honor: '建国以来国内首次大规模外展',
+          img: './assets/showcase-hd/tour-guangzhou.png',
+          coord: { x: 272, y: 586 },
+          labelDx: -17,
+          labelDy: 4,
+          labelAnchor: 'end',
+          desc: '展览分为“梵影归来——流失海外回归文物”、“至善至美——北魏造像及碑刻艺术”、“莲华庄严——唐代造像艺术”三个部分，汇集了龙门石窟研究院收藏的85件（套）相关藏品，其中包含8件流失海外后回归的国宝级文物。同时结合龙门石窟、石刻图片以及3D打印模型，较为全面地描绘出龙门石窟佛教造像艺术的基本面貌和风格特征。'
+        },
+        {
+          id: 'ex-9',
+          year: '2020',
+          dateTag: '2020.10',
+          period: '2020年10月18日开展',
+          city: '洛阳',
+          shortCity: '洛阳·2020',
+          venue: '洛阳博物馆',
+          title: '「丝路华光」',
+          sub: '敦煌、云冈、龙门石窟艺术联展',
+          honor: '2020年度河南省优秀陈列展览',
+          img: './assets/showcase-hd/tour-silk-road.png',
+          coord: { x: 204, y: 222 },
+          labelDx: -17,
+          labelDy: 4,
+          labelAnchor: 'end',
+          desc: '作为新中国成立以来三大石窟研究院首次联袂举办的大型联展，展览恰逢龙门申遗二十周年，汇聚河西、晋北、中原三大石窟体系展品，结合洞窟复原件、数字化模型，横向对比石窟艺术脉络，阐释丝绸之路上文明互鉴、民族交融的历程，是国内石窟领域里程碑式的学术交流大展。'
+        },
+        {
+          id: 'ex-10',
+          year: '2020',
+          dateTag: '2020.12',
+          period: '2020年12月30日 — 2021年5月23日',
+          city: '深圳',
+          shortCity: '深圳',
+          venue: '深圳博物馆',
+          title: '「星龛奕奕翠微边」',
+          sub: '洛阳龙门石窟魏唐造像艺术展',
+          honor: '深圳市宣传文化事业发展专项基金项目',
+          img: './assets/showcase-hd/tour-shenzhen.png',
+          coord: { x: 322, y: 615 },
+          labelDx: 17,
+          labelDy: 4,
+          labelAnchor: 'start',
+          desc: '展览共展出 76 件（套）龙门藏品，珍贵文物占比极高，重磅展品宝冠佛坐像为国内现存最早初唐密宗圆雕造像、首次公开展出。展陈复刻崖壁龛窟排布意境，按照北魏孝文革新、唐代皇室造像、流失文物回归的叙事线索，完整呈现龙门魏唐造像艺术面貌，配套出版同名图录，深化公众对龙门石刻艺术的认知。'
+        },
+        {
           id: 'ex-1',
-          num: '03',
           year: '2021',
           dateTag: '2021.09',
           period: '2021年9月18日 — 2022年1月8日',
@@ -244,7 +298,6 @@ window.LONGMEN_DATA = {
         },
         {
           id: 'ex-2',
-          num: '04',
           year: '2023',
           dateTag: '2023.01',
           period: '2023年1月14日 — 2023年5月10日',
@@ -255,7 +308,7 @@ window.LONGMEN_DATA = {
           sub: '龙门石窟流散文物数据聚合成果专题展',
           honor: '2023年度省主题优秀展览',
           img: './assets/showcase-hd/tour-reassembly.jpg',
-          coord: { x: 242, y: 204 },
+          coord: { x: 242, y: 188 },
           labelDx: -14,
           labelDy: -10,
           labelAnchor: 'end',
@@ -263,7 +316,6 @@ window.LONGMEN_DATA = {
         },
         {
           id: 'ex-4',
-          num: '05',
           year: '2024',
           dateTag: '2024.04',
           period: '2024年4月26日 — 2024年7月26日',
@@ -282,7 +334,6 @@ window.LONGMEN_DATA = {
         },
         {
           id: 'ex-6',
-          num: '06',
           year: '2025',
           dateTag: '2025.01',
           period: '2025年1月15日 — 2025年4月15日',
@@ -301,7 +352,6 @@ window.LONGMEN_DATA = {
         },
         {
           id: 'ex-7',
-          num: '07',
           year: '2025',
           dateTag: '2025.07',
           period: '2025年7月3日启幕',
@@ -318,7 +368,7 @@ window.LONGMEN_DATA = {
           labelAnchor: 'end',
           desc: '龙门石窟研究院携手无锡灵山博物馆打造江南数字石刻艺术特展，展出 76 件（套）数字复位珍品、重生版《皇后礼佛图》及长三角首次完整亮相的《龙门二十品》拓本，入选“2024–2025 江苏文旅消费热力观察 人气新项目优秀案例”。'
         }
-      ]
+      ].map((ex, index) => ({ ...ex, num: String(index + 1).padStart(2, '0') }))
     },
 
     /* 03 · 腾讯探元计划 */
