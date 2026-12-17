@@ -415,7 +415,7 @@
       const d = sc.survey;
       return `
         <section class="view-stage showcase-stage">
-          <div class="wf-hero-split showcase-hero-split">
+          <div class="wf-hero-split showcase-hero-split survey-hero">
             <div class="wf-hero-media">
               <img src="${d.heroImg}" alt="${d.title}" />
             </div>
@@ -468,7 +468,7 @@
     if (topic === 'tour') {
       const d = sc.tour;
       const exList = d.exhibitions;
-      const activeIdx = Math.max(0, Math.min(state.tourActiveIdx ?? 1, exList.length - 1));
+      const activeIdx = Math.max(0, Math.min(state.tourActiveIdx ?? 3, exList.length - 1));
       const activeEx = exList[activeIdx] || exList[0];
       const mode = state.tourView === 'timeline' ? 'timeline' : 'map';
 
@@ -482,13 +482,13 @@
         const mx = (origin.x + ex.coord.x) / 2;
         const my = (origin.y + ex.coord.y) / 2;
         // Arch gently southward for long eastern routes so routes stay completely clear of top-right spotlight card
-        const curve = dist > 200 ? 48 : -22;
+        const curve = dy > 300 ? 175 : dist > 200 ? 48 : -22;
         return `M ${origin.x},${origin.y} Q ${mx.toFixed(1)},${(my + curve).toFixed(1)} ${ex.coord.x},${ex.coord.y}`;
       };
 
       const mapHTML = `
         <div class="tour-map-canvas">
-          <svg class="tour-map-svg" viewBox="0 0 920 500" preserveAspectRatio="xMidYMid slice" aria-label="龙门石窟3D打印巡展中原与长三角路线图">
+          <svg class="tour-map-svg" viewBox="-75 78 1230 585" preserveAspectRatio="xMidYMid meet" aria-label="数字成果展巡展路线及高雄展览示意图">
             <defs>
               <linearGradient id="tourSeaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" class="map-sea-stop-1" />
@@ -505,7 +505,7 @@
             </defs>
 
             <!-- Ocean canvas -->
-            <rect width="920" height="500" fill="url(#tourSeaGrad)" />
+            <rect x="-1200" y="-600" width="3600" height="2000" fill="url(#tourSeaGrad)" />
 
             <!-- Architectural Lat/Lon Graticule -->
             <g class="map-graticule">
@@ -522,7 +522,7 @@
 
             <!-- Central & Eastern China Landmass -->
             <path class="map-land" fill="url(#tourLandGrad)"
-              d="M -12,-26 L 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 778.0,512 L -12,512 Z" />
+              d="M -1200,-600 L 550.9,-600 L 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 777,476 L 746,482 L 751,499 L 721,504 L 689,527 L 670,556 L 641,578 L 594,598 L 570,622 L 512,638 L 469,661 L 427,669 L 381,689 L 348,729 L 190,768 L -1200,820 Z" />
 
             <!-- Highlighted Touring Regions: 中原核心(河南) & 长三角(苏沪) -->
             <path class="map-region-focus"
@@ -532,7 +532,21 @@
 
             <!-- Coastline accent -->
             <path class="map-coastline"
-              d="M 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 778.0,512" />
+              d="M 550.9,-26 L 579.3,10.4 L 619.0,36.5 L 636.0,67.7 L 687.2,62.5 L 761.0,54.7 L 834.8,62.5 L 823.5,88.5 L 755.3,104.2 L 698.5,132.8 L 653.1,166.7 L 636.0,208.3 L 692.8,229.2 L 721.2,270.8 L 749.6,317.7 L 789.4,359.4 L 763.8,375.0 L 792.2,401.0 L 755.3,411.5 L 715.6,432.3 L 772.3,447.9 L 800.7,468.7 L 777,476 L 746,482 L 751,499 L 721,504 L 689,527 L 670,556 L 641,578 L 594,598 L 570,622 L 512,638 L 469,661 L 427,669 L 381,689 L 348,729 L 190,768" />
+
+            <!-- Taiwan and the Penghu islands -->
+            <path class="map-land" fill="url(#tourLandGrad)" stroke-linejoin="round"
+              d="M 744,510 L 752,513 L 759,520 L 755,525 L 754,537
+                 Q 749,546 748,561 L 741,582 L 735,594 L 725,605
+                 L 720,617 L 719,632 L 714,628 L 711,617 L 701,609
+                 L 694,601 L 691,587 L 694,577 L 698,564 L 705,555
+                 L 714,540 L 720,528 L 731,521 Z" />
+            <g fill="var(--bg-surface)" stroke="var(--border-medium)">
+              <circle cx="670" cy="576" r="2.8" />
+              <circle cx="664" cy="572" r="1.6" />
+              <circle cx="667" cy="583" r="1.3" />
+            </g>
+            <text x="761" y="565" fill="var(--brand-primary)" font-size="15" letter-spacing="2">中国台湾</text>
 
             <!-- Yellow River (黄河) & Yangtze River (长江) & Taihu Lake -->
             <path class="map-river"
@@ -546,7 +560,7 @@
             <text x="646" y="292" class="map-region-label">江 淮 · 长 三 角</text>
             <text x="448" y="128" class="map-water-label">黄 河</text>
             <text x="478" y="458" class="map-water-label">长 江</text>
-            <text x="836" y="302" class="map-water-label">黄 海</text>
+            <text x="760" y="268" class="map-water-label">黄 海</text>
 
             <!-- Origin Halo at Luoyang / Longmen -->
             <circle cx="${origin.x}" cy="${origin.y}" r="42" fill="url(#originHalo)" />
@@ -564,12 +578,11 @@
               })
               .join('')}
 
-            <!-- Interactive City Pins (01–07) -->
             ${exList
               .map((ex, i) => {
                 const isAct = i === activeIdx;
                 return `
-                  <g class="map-pin-group ${isAct ? 'active' : ''}" data-tour-select="${i}" transform="translate(${ex.coord.x}, ${ex.coord.y})">
+                  <g class="map-pin-group ${isAct ? 'active' : ''}" data-tour-select="${i}" transform="translate(${ex.coord.x}, ${ex.coord.y}) scale(1.22)">
                     ${isAct ? '<circle r="19" class="map-pin-pulse" />' : ''}
                     <circle r="${isAct ? 12 : 9}" class="map-pin-circle" />
                     <text y="3.8" text-anchor="middle" class="map-pin-num">${ex.num}</text>
@@ -580,22 +593,22 @@
               .join('')}
 
             <!-- Subtle Compass & Scale Bar (Bottom-Left) -->
-            <g transform="translate(26, 424)" class="map-legend-meta">
+            <g transform="translate(26, 580)" class="map-legend-meta">
               <line x1="0" y1="20" x2="72" y2="20" stroke="currentColor" stroke-width="1.2" />
               <line x1="0" y1="16" x2="0" y2="24" stroke="currentColor" stroke-width="1.2" />
               <line x1="72" y1="16" x2="72" y2="24" stroke="currentColor" stroke-width="1.2" />
               <text x="36" y="11" text-anchor="middle" font-size="9.5" letter-spacing="0.1em">≈ 150 km</text>
-              <text x="0" y="36" font-size="9.5" letter-spacing="0.14em" opacity="0.78">龙门原点 · 中原至长三角巡展版图</text>
+              <text x="0" y="36" font-size="9.5" letter-spacing="0.14em" opacity="0.78">龙门原点 · 巡展路线示意</text>
             </g>
           </svg>
 
           <!-- Floating Glass Spotlight Card (Anchored top-right over open Yellow Sea, zero pin overlap!) -->
           <article class="tour-spotlight-card" data-open-modal="sc-tour-ex" data-item-id="${activeEx.id}">
             <div class="tour-spot-thumb">
-              <img src="${activeEx.img}" alt="${activeEx.title}" />
               <span class="tour-spot-badge">第 ${activeEx.num} 站 · ${activeEx.dateTag}</span>
               ${activeEx.honor ? `<span class="tour-spot-honor">${activeEx.honor}</span>` : ''}
             </div>
+            <img class="tour-spot-image" src="${activeEx.img}" alt="${activeEx.title}" />
             <div class="tour-spot-body">
               <div class="tour-spot-head">
                 <span class="featured-bar"></span>
@@ -694,7 +707,7 @@
                 <div class="section-title-bar" style="margin-bottom:0">
                   <span class="accent-bar"></span>
                   <h3>巡展足迹</h3>
-                  <span class="en-tag">EXHIBITION FOOTPRINT · 2021–2025</span>
+                  <span class="en-tag">EXHIBITION FOOTPRINT · 2019–2025</span>
                 </div>
                 <div class="tour-view-switch" role="tablist">
                   <button class="tour-switch-btn ${mode === 'map' ? 'active' : ''}" data-tour-view="map">

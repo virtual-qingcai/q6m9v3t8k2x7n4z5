@@ -62,19 +62,19 @@ window.LONGMEN_DATA = {
     {
       title: '数字成果展',
       description: '龙门石窟残损及流散文物数据聚合',
-      img: './assets/showcase-hd/tour-hall.jpg',
-      target: { view: 'showcase', showcaseTopic: 'tour', tourView: 'map', tourActiveIdx: 1 }
+      img: './assets/showcase-hd/tour-ex-3.png',
+      target: { view: 'showcase', showcaseTopic: 'tour', tourView: 'map', tourActiveIdx: 3 }
     },
     {
       title: '腾讯探元计划',
       description: '微痕浅浮雕高精度建模与纹饰建库检索',
-      img: './assets/sc-home-card-3.jpg',
+      img: './assets/showcase-hd/tanyuan-2.png',
       target: { view: 'showcase', showcaseTopic: 'tanyuan' }
     },
     {
       title: '成果汇鉴',
       description: '龙门石窟荣誉与奖项汇总展示',
-      img: './assets/showcase-hd/tour-yihuang.jpg',
+      img: './assets/showcase-hd/honor-1.png',
       target: { view: 'showcase', showcaseTopic: 'honors', honorPage: 0 }
     }
   ],
@@ -91,7 +91,7 @@ window.LONGMEN_DATA = {
     survey: {
       eyebrow: 'TOPIC 01 · JOINT SURVEY',
       title: '石窟联测',
-      heroImg: './assets/showcase-hd/survey-detail-1.png',
+      heroImg: './assets/showcase-hd/survey-model.png',
       desc: '石窟联测是以统一空间基准为核心，对石窟寺及其周边环境开展的系统性测绘与数字化采集工程。通过三维激光扫描、近景摄影测量、无人机航测等多手段协同，构建毫米级精度的石窟空间坐标基准，为文物保护、虚拟修复与数字展示提供可量测、可追溯、可复用的数据底座。',
       motto: '统一基准 · 毫米精度 · 多源协同 · 成果复用',
       workflow: [
@@ -100,7 +100,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 01',
           title: '现场踏勘',
           sub: '摸清分布与现状',
-          img: './assets/showcase-hd/survey-overview.png',
+          img: './assets/showcase-hd/survey-work-1.jpg',
           desc: '实地踏勘龙门东西山石窟崖体走向、洞窟空间分布、通视条件与周边伊河地形环境，系统梳理重点测区与困难遮挡区域，编制科学可行的联测布点与作业实施方案。'
         },
         {
@@ -108,7 +108,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 02',
           title: '控制测量',
           sub: '建立统一基准',
-          img: './assets/showcase-hd/survey-river.png',
+          img: './assets/showcase-hd/survey-work-2.jpg',
           desc: '布设高精度 GNSS 与全站仪首级及加密控制网，打通东山、西山与伊河两岸三维坐标基准，确保全窟区跨洞窟、跨尺度测绘数据在同一坐标系下无缝衔接。'
         },
         {
@@ -116,7 +116,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 03',
           title: '数据采集',
           sub: '多源协同采集',
-          img: './assets/showcase-hd/survey-detail-2.png',
+          img: './assets/showcase-hd/survey-work-3.jpg',
           desc: '协同开展无人机倾斜摄影航测、地面三维激光扫描与近景摄影测量，兼顾崖壁大场景地形地貌与窟内造像微细结构，获取毫米级高精度点云与真彩色纹理影像。'
         },
         {
@@ -124,7 +124,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 04',
           title: '数据处理',
           sub: '配准与精度检验',
-          img: './assets/showcase-hd/survey-detail-1.png',
+          img: './assets/showcase-hd/survey-work-4.jpg',
           desc: '完成海量点云去噪、多站点精确配准、空三加密与三维网格重建及纹理映射，通过检查点逐项核验平面与高程误差，确保各项成果满足毫米级文物测绘规范。'
         },
         {
@@ -132,7 +132,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 05',
           title: '成果验交',
           sub: '归档共享应用',
-          img: './assets/showcase-hd/survey-overview.png',
+          img: './assets/showcase-hd/survey-work-5.png',
           desc: '按照石窟寺数字化建档标准完成成果质检、元数据编目与数据底座归档验交，输出实景三维模型、正射影像图与矢量测绘图，支撑保护监测、考古研究与数字展陈复用。'
         }
       ],
@@ -176,18 +176,56 @@ window.LONGMEN_DATA = {
     tour: {
       eyebrow: 'TOPIC 02 · DIGITAL ACHIEVEMENTS EXHIBITION',
       title: '数字成果展',
-      heroImg: './assets/showcase-hd/tour-hero.jpg',
+      heroImg: './assets/showcase-hd/tour-ex-3.png',
       desc: '龙门石窟残损及流散文物数据聚合3D打印巡展，集中展示研究院在虚拟修复及复位合璧文物方面的3D打印成果。通过整合残损、流散文物的数据资源、历史影像与考古研究成果，构建“分部数据采集—三维建模与虚拟修复—活化展示应用”的全链条技术体系，形成“数据聚合”特色模式，实现数字层面的“身首合一、复位合璧”，有效降低实体文物运输的安全风险。',
       motto: '数据聚合 · 虚拟修复 · 复位合璧 · 活化展示',
       stats: [
         { val: '7 场', label: '全国专题巡展' },
-        { val: '6 座', label: '中原·江南联动城' },
+        { val: '6 座', label: '巡展城市' },
         { val: '1:1', label: 'SLA 3D打印复位' }
       ],
       exhibitions: [
         {
-          id: 'ex-1',
+          id: 'ex-3',
           num: '01',
+          year: '2019',
+          dateTag: '2019.03',
+          period: '2019年3月23日 — 2019年6月23日',
+          city: '洛阳',
+          shortCity: '洛阳·2019',
+          venue: '洛阳博物馆',
+          title: '「融合之路」',
+          sub: '拓跋鲜卑与华夏文明的交融',
+          honor: '中原文明交融主题大展',
+          img: './assets/showcase-hd/tour-ex-2.png',
+          coord: { x: 256, y: 240 },
+          labelDx: -14,
+          labelDy: 10,
+          labelAnchor: 'end',
+          desc: '展览通过展示嘎仙洞、呼伦湖、盛乐、平城和洛阳不同时期的代表性文物，以“肇源兴安 森林之子”、“南迁大泽 游骋草原”、“盛乐建都北魏立国”、“百年平城 北方霸业”、“迁都洛阳 走向融合”5个部分，展现拓跋鲜卑一个起源于森林的小部落，走出森林，跃马草原，跨过长城，饮马黄河，义无反顾地向中原进发的传奇历史。'
+        },
+        {
+          id: 'ex-5',
+          num: '02',
+          year: '2019',
+          dateTag: '2019.08',
+          period: '2019年8月18日 — 2019年11月24日',
+          city: '中国台湾高雄',
+          shortCity: '高雄',
+          venue: '佛光山佛陀纪念馆',
+          title: '「龙门佛光」',
+          sub: '河南佛教艺术展',
+          honor: '',
+          img: './assets/showcase-hd/tour-kaohsiung.jpg',
+          coord: { x: 700, y: 605 },
+          labelDx: 17,
+          labelDy: 4,
+          labelAnchor: 'start',
+          desc: '此次展览汇集了河南博物院、洛阳龙门石窟研究院收藏的北魏至唐代时期的67件（组）佛教文物，涵盖各式佛像石刻、造像碑、金铜佛像、法器、佛塔等，同时结合著名佛教寺院、石窟、石刻图片，描绘出河南佛教艺术的基本面貌。'
+        },
+        {
+          id: 'ex-1',
+          num: '03',
           year: '2021',
           dateTag: '2021.09',
           period: '2021年9月18日 — 2022年1月8日',
@@ -197,88 +235,50 @@ window.LONGMEN_DATA = {
           title: '「铭心妙相」',
           sub: '龙门石窟艺术对话特展',
           honor: '古阳洞北壁三龛首赴申城',
-          img: './assets/disp-after.jpg',
+          img: './assets/showcase-hd/tour-mingxin.jpg',
           coord: { x: 765, y: 384 },
           labelDx: 16,
           labelDy: 5,
           labelAnchor: 'start',
-          desc: '龙门石窟国宝级文物与高精度 3D 打印复原成果首次在上海集中亮相。展览第三单元将西山古阳洞北壁杨大眼、魏灵藏、始平公三座北魏造像龛以 1:1 3D 打印并置为壮观“石窟墙”，让沪上观众得以近距离品鉴石刻细节。'
+          desc: '展览分为“清秀奇逸-北魏造像与书法”“大唐风范-唐代龙门造像与佛教”“盛世重归-龙门流失文物的追索与保护”三部分，集有27件龙门石窟研究院特藏和16件当代艺术作品。其中龙门特藏包含北魏菩萨头像、龙门四品拓片、3D打印古阳洞三大龛、后唐及宋代刻石，以及佛坐像、立像、头像、力士像等。16件当代艺术作品则穿插其中，艺术家通过现代书法、绘画、雕塑、漆艺和玻璃艺术等形式，呈现龙门石窟与佛教艺术对他们创作的影响。'
         },
         {
           id: 'ex-2',
-          num: '02',
+          num: '04',
           year: '2023',
           dateTag: '2023.01',
           period: '2023年1月14日 — 2023年5月10日',
           city: '洛阳',
-          shortCity: '洛阳·洛博',
+          shortCity: '洛阳·2023',
           venue: '洛阳博物馆',
           title: '「复位合璧 华光再现」',
           sub: '龙门石窟流散文物数据聚合成果专题展',
           honor: '2023年度省主题优秀展览',
-          img: './assets/showcase-hd/tour-ex-1.png',
+          img: './assets/showcase-hd/tour-reassembly.jpg',
           coord: { x: 242, y: 204 },
           labelDx: -14,
           labelDy: -10,
           labelAnchor: 'end',
-          desc: '由龙门石窟研究院主办，洛阳博物馆、西安交通大学、浙江大学协办。首次系统呈现“数据聚合”模式下以宾阳中洞《文昭皇后礼佛图》、古阳洞高树龛等为代表的流散文物“身首合一、数字复位”及 1:1 3D 打印成果，荣获 2023 年度河南省“弘扬中华优秀传统文化”主题优秀展览。'
-        },
-        {
-          id: 'ex-3',
-          num: '03',
-          year: '2023',
-          dateTag: '2023.09',
-          period: '2023年秋 — 2024年春',
-          city: '郑州',
-          shortCity: '郑州',
-          venue: '河南博物院',
-          title: '「融合之路」',
-          sub: '拓跋鲜卑与华夏文明的交融',
-          honor: '中原文明交融主题大展',
-          img: './assets/showcase-hd/tour-ex-2.png',
-          coord: { x: 325, y: 198 },
-          labelDx: 15,
-          labelDy: -8,
-          labelAnchor: 'start',
-          desc: '依托河南博物院专题展陈，以 1:1 SLA 3D 打印复制龛像及数字化复原展件亮相郑州，生动诠释北魏孝文帝迁都洛阳、开凿龙门石窟所见证的民族大融合与华夏文明演进史诗。'
+          desc: '本次展览聚焦以《文昭皇后礼佛图》等为代表的龙门石窟海内外流散文物，首次系统呈现了近年来龙门石窟研究院运用三维数字技术，通过“数据聚合”方式实现流散文物“身首合一、数字复位”的数字化成果。展览通过3D打印、三维数字、艺术再现等手段，将深藏于龙门洞窟内的建筑、道教、书法、浮雕等艺术，从洞窟搬到展馆，呈现了千年龙门石窟的建筑之美，浮雕之美、书法之美和彩绘之美。'
         },
         {
           id: 'ex-4',
-          num: '04',
+          num: '05',
           year: '2024',
           dateTag: '2024.04',
-          period: '2024年4月26日开展',
+          period: '2024年4月26日 — 2024年7月26日',
           city: '信阳',
           shortCity: '信阳',
           venue: '信阳博物馆',
           title: '「一叶一菩提」',
           sub: '龙门石窟流散文物复位成果专题展',
           honor: '2024年度河南省优秀陈列展览',
-          img: './assets/showcase-hd/tour-yihuang.jpg',
+          img: './assets/showcase-hd/tour-xinyang.jpg',
           coord: { x: 345, y: 337 },
           labelDx: 15,
           labelDy: 5,
           labelAnchor: 'start',
           desc: '由龙门石窟研究院与信阳博物馆联合举办，携多件流散文物数字复位与高精度 3D 打印展件走进豫南，将不可移动石窟艺术转化为可巡展、可近距离观赏的沉浸体验，荣获“2024 年度河南省优秀陈列展览”。'
-        },
-        {
-          id: 'ex-5',
-          num: '05',
-          year: '2024',
-          dateTag: '2024.09',
-          period: '2024年专题陈列',
-          city: '洛阳',
-          shortCity: '洛阳·东山',
-          venue: '洛阳龙门石窟东山石窟',
-          title: '「龙门佛光」',
-          sub: '河南佛教艺术展',
-          honor: '石窟本体与数字展陈联动',
-          img: './assets/showcase-hd/tour-ex-3.png',
-          coord: { x: 256, y: 242 },
-          labelDx: -14,
-          labelDy: 14,
-          labelAnchor: 'end',
-          desc: '立足龙门石窟东山石窟展示空间，将残损及流散造像高精度 3D 打印复原展品与洞窟历史原境相呼应，系统展现中原佛教石刻艺术跨越北魏至盛唐的演进脉络。'
         },
         {
           id: 'ex-6',
@@ -311,7 +311,7 @@ window.LONGMEN_DATA = {
           title: '「梵境双辉」',
           sub: '龙门石窟与灵山胜境的艺术对话',
           honor: '2024–2025江苏文旅人气新项目',
-          img: './assets/showcase-hd/tour-hero.jpg',
+          img: './assets/showcase-hd/tour-wuxi.jpg',
           coord: { x: 695, y: 365 },
           labelDx: -14,
           labelDy: -10,
@@ -333,8 +333,8 @@ window.LONGMEN_DATA = {
           id: 'ty-1',
           title: '精细光度立体方法',
           sub: '亚毫米级三维建模',
-          img: './assets/showcase-hd/ty-hl-1.jpg',
-          fullImg: './assets/showcase-hd/ty-hl-1.jpg',
+          img: './assets/showcase-hd/tanyuan-1.png',
+          fullImg: './assets/showcase-hd/tanyuan-1.png',
           contain: true,
           desc: '融合多方向光源影像序列与深度神经网络，攻克复杂自然石刻表面法线估计与微细几何恢复难题，对刻痕深度小于 0.05 毫米的浅浮雕实现亚毫米级高保真三维建模。'
         },
@@ -342,18 +342,18 @@ window.LONGMEN_DATA = {
           id: 'ty-2',
           title: '超高精度采集',
           sub: '兼顾整体与局部细节',
-          img: './assets/showcase-hd/ty-hl-2.jpg',
+          img: './assets/showcase-hd/tanyuan-2.png',
           contain: true,
-          fullImg: './assets/sc-ty-hl-2-full.jpg',
+          fullImg: './assets/showcase-hd/tanyuan-2.png',
           desc: '构建“整体洞窟三维框架 + 局部微痕光度立体阵列”协同采集范式，在不接触文物本体的前提下，精准捕获大尺度造像结构与毫米以下浅刻线痕。'
         },
         {
           id: 'ty-3',
           title: '纹饰自动提取',
           sub: '人机协同智能理解',
-          img: './assets/showcase-hd/ty-hl-3.jpg',
+          img: './assets/showcase-hd/tanyuan-3.png',
           contain: true,
-          fullImg: './assets/showcase-hd/ty-hl-3-full.jpg',
+          fullImg: './assets/showcase-hd/tanyuan-3.png',
           desc: '依托法线图增强与多模态视觉大模型，实现微痕浅浮雕轮廓分割、线图自动生成与人机协同语义标注，大幅提升传统考古线图绘制与纹饰解析效率。'
         },
         {
@@ -429,6 +429,16 @@ window.LONGMEN_DATA = {
           org: '《世界互联网大会文化遗产数字化案例集（2025）》文化遗产保护方向优秀案例（2025年）',
           img: './assets/showcase-hd/ty-hl-5.jpg',
           desc: '龙门石窟研究院联合武汉大学、腾讯探元计划开展的微痕浅浮雕亚毫米级建模与纹饰智能建库项目，成功入选《世界互联网大会文化遗产数字化案例集（2025）》文化遗产保护方向优秀案例。'
+        },
+        {
+          id: 'hn-6',
+          num: '06',
+          level: '省级荣誉',
+          title: '「复位合璧 华光再现」系列短视频',
+          org: '2023年度河南文物全媒体传播精品（新媒体）获奖项目',
+          img: './assets/showcase-hd/honor-new-media.png',
+          desc: '龙门石窟研究院推荐的《复位合璧 华光再现——龙门石窟流散文物数据聚合成果专题展》系列短视频，入选河南省文物局、中共河南省委网络安全和信息化委员会办公室公布的2023年度河南文物全媒体传播精品（新媒体）获奖项目。'
+
         }
       ]
     }

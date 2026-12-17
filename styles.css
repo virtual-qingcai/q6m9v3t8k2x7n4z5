@@ -4665,8 +4665,33 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
   height: 326px;
 }
 
+.showcase-hero-split.survey-hero {
+  grid-template-columns: 46% 1fr;
+}
+
+.showcase-hero-split:has(.tanyuan-hero-media) {
+  grid-template-columns: 58% 1fr;
+}
+
+.survey-hero .wf-hero-media,
+.showcase-hero-split .tanyuan-hero-media {
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1366 / 846;
+}
+
+.survey-hero .wf-hero-media img,
+.tanyuan-hero-media img {
+  object-fit: contain;
+}
+
+.showcase-hero-split .tanyuan-hero-media {
+  aspect-ratio: 3919 / 1876;
+  background: var(--bg-surface);
+}
+
 .showcase-hero-split .wf-hero-copy {
-  padding: 22px 28px;
+  padding: 30px 40px;
 }
 
 .showcase-hero-split .wf-hero-copy h2 {
@@ -4675,8 +4700,8 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 }
 
 .showcase-hero-split .wf-hero-copy p {
-  font-size: 13.4px;
-  line-height: 1.78;
+  font-size: 16px;
+  line-height: 1.9;
 }
 
 .showcase-bar-between {
@@ -5183,49 +5208,26 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 }
 
 .tour-spot-thumb {
-  position: relative;
-  height: 144px;
-  overflow: hidden;
-  background: var(--bg-stage-dark);
-}
-
-.tour-spot-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.55s var(--ease-luxury);
-}
-
-.tour-spotlight-card:hover .tour-spot-thumb img {
-  transform: scale(1.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  color: var(--brand-primary);
+  gap: 6px;
 }
 
 .tour-spot-badge {
-  position: absolute;
-  top: 9px;
-  left: 10px;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: rgba(16, 22, 22, 0.72);
-  backdrop-filter: blur(6px);
-  color: #FAF6EE;
+  flex-shrink: 0;
   font-family: var(--font-tech);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
 }
 
-.tour-spot-honor {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-  background: rgba(255, 253, 249, 0.92);
-  color: var(--brand-primary);
-  font-size: 10.5px;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+.tour-spot-image {
+  display: block;
+  width: 100%;
+  height: 144px;
+  object-fit: contain;
+  background: var(--bg-surface-soft);
 }
 
 .tour-spot-body {
@@ -5457,7 +5459,8 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 .tour-tl-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: var(--bg-surface-soft);
+  object-fit: contain;
   display: block;
 }
 
