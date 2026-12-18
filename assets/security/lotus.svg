@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 254" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <g id="petal">
+  <path d="M0 -54Q-60 -109 0 -189Q60 -109 0 -54Z" fill="#8fb4ac" fill-opacity=".12"/>
+  <path d="M0 -66Q-42 -113 0 -174Q42 -113 0 -66ZM0 -84Q-15 -107 0 -150Q15 -107 0 -84Z"/>
+  <path d="M0 -196Q-21 -208 0 -226Q21 -208 0 -196Z" stroke="#b59762"/>
+  <circle cy="-210" r="3" fill="#bc995f" stroke="none"/>
+ </g>
+ <g id="quarter"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(22.5)"/><use xlink:href="#petal" transform="rotate(45)"/><use xlink:href="#petal" transform="rotate(67.5)"/></g>
+ <g id="ring"><use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/><use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/></g>
+ <g id="flower" fill="none" stroke="#54877d" stroke-width="1.6">
+  <circle r="235"/><circle r="243" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="4"/><circle r="251" stroke="#b59762"/>
+  <use xlink:href="#ring" transform="rotate(11.25) scale(.89)" opacity=".5"/><use xlink:href="#ring"/>
+  <circle r="60"/><circle r="52" stroke-dasharray="2 8" stroke-width="5"/><use xlink:href="#ring" transform="scale(.23)" stroke-width="4"/>
+ </g>
+ <g id="ribbon" fill="none" stroke="#57847d">
+  <path d="M-10 94Q210 54 444 168T969 217M0 107Q210 64 449 177T969 222M0 150Q172 72 415 186T972 232"/>
+  <path stroke="#b98c4a" d="M0 134Q182 75 426 178T966 226"/>
+ </g>
+</defs>
+<g opacity=".25"><use xlink:href="#ribbon"/><use xlink:href="#ribbon" transform="translate(1920 24) scale(-1 .9)"/><use xlink:href="#flower" transform="translate(960 224) scale(.27)" stroke-width="4"/></g>
+</svg>

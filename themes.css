@@ -1090,3 +1090,97 @@
 [data-theme="portal"] .module-nav-bar {
   background: var(--portal-surface);
 }
+
+/* Palette changes do not recolor the exhibit photographs. */
+.palette-switch { position: relative; flex-shrink: 0; }
+.palette-switch select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.palette-switch:focus-within { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+[data-theme="portal"][data-palette="sand"] {
+  --portal-canvas: #e6e1d9;
+  --portal-surface: #faf8f3;
+  --portal-border: #dbd7cc;
+  --portal-accent-soft: #e8e7dd;
+  --bg-glass: #f5f2eb;
+  --bg-surface-soft: #f1eee6;
+  --bg-canvas-deep: #e2ddd3;
+  --border-medium: #d2cfc3;
+  --screen-wash: radial-gradient(ellipse at 48% 22%, #f5f3ee, transparent 72%);
+}
+[data-theme="portal"][data-palette="jade"] {
+  --portal-canvas: #c7d6d2;
+  --portal-surface: #ebf1ee;
+  --portal-border: #b6c8c3;
+  --portal-accent-soft: #cadbd5;
+  --portal-accent: #345f59;
+  --bg-glass: #e1eae6;
+  --ink-muted: #526861;
+  --screen-wash: radial-gradient(ellipse at 48% 5%, #e4eae6, transparent 68%);
+}
+[data-palette] body, [data-palette] #app:has(.app-shell--home) {
+  background: var(--screen-wash, none) var(--portal-canvas);
+}
+
+/* Only the remaining space beneath the seven-step panel receives artwork. */
+.usage-art {
+  position: relative;
+  overflow: hidden;
+  flex: 1 0 0;
+  width: 100vw;
+  align-self: center;
+  margin-bottom: -20px;
+  pointer-events: none;
+  background: url("./assets/security/river.svg") center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+.usage-art::before, .usage-art::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 43%;
+  height: min(100%, 260px);
+  background: center 46% / cover no-repeat;
+  filter: grayscale(1) sepia(.22);
+  mix-blend-mode: multiply;
+  opacity: .24;
+}
+.usage-art::before {
+  left: 0;
+  background-image: url("./assets/collection-dec/survey-east.webp");
+  mask-image: radial-gradient(ellipse 95% 69% at left 69%, black 12%, transparent);
+}
+.usage-art::after {
+  right: 0;
+  background-image: url("./assets/collection-dec/survey-west.webp");
+  mask-image: radial-gradient(ellipse 95% 70% at right 72%, black 12%, transparent);
+}
+[data-usage-art="lotus"] .usage-art {
+  background-image: url("./assets/security/lotus.svg");
+  background-size: 100% auto;
+  mix-blend-mode: multiply;
+}
+[data-usage-art="lotus"] .usage-art::before,
+[data-usage-art="lotus"] .usage-art::after {
+  width: 37%;
+  height: min(100%, 14vw);
+  background: url("./assets/collection-dec/lotus.webp") center 14% / 100% auto no-repeat;
+  mask-image: radial-gradient(ellipse 31% 90% at 50% 96%, black 62%, transparent);
+  opacity: .28;
+}
+[data-usage-art="waves"] .usage-art {
+  background-image: url("./assets/security/waves.svg");
+}
+[data-usage-art="waves"] .usage-art::before {
+  width: 100%;
+  background: url("./assets/showcase-hd/survey-panorama.png") center bottom / auto 90% no-repeat;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+[data-usage-art="waves"] .usage-art::after { content: none; }
+[data-usage-art="off"] .usage-art { visibility: hidden; }

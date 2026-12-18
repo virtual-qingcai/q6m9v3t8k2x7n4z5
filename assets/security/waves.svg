@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 254">
+<defs>
+ <linearGradient id="line"><stop stop-color="#467c78"/><stop offset=".48" stop-color="#96b8b3"/><stop offset="1" stop-color="#477a75"/></linearGradient>
+ <path id="wave" d="M-60 135C272 -82 440 350 790 185S1300 166 1450 154S1742 30 1980 89"/>
+ <g id="bundle"><use href="#wave"/><use href="#wave" y="6"/><use href="#wave" y="12"/><use href="#wave" y="18"/><use href="#wave" y="24"/></g>
+ <g id="net"><use href="#bundle"/><use href="#bundle" y="30"/><use href="#bundle" y="60"/><use href="#bundle" y="90"/></g>
+ <g id="node" fill="#528882"><circle r="4"/><circle r="9" fill="none" stroke="#528882" opacity=".5"/></g>
+</defs>
+<g fill="none" stroke="url(#line)">
+ <use href="#net" transform="matrix(1 .026 0 .94 0 -11)" opacity=".31" stroke-width=".85"/>
+ <use href="#net" transform="matrix(-1 .018 0 .82 1920 33)" stroke-dasharray=".1 7" stroke-width="2" stroke-linecap="round" opacity=".46"/>
+ <use href="#wave" y="48" stroke="#bb965e" opacity=".58"/>
+</g>
+<g opacity=".55"><use href="#node" x="52" y="133"/><use href="#node" x="790" y="233"/><use href="#node" x="1450" y="202"/><use href="#node" x="1780" y="120"/></g>
+</svg>

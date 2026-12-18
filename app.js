@@ -56,6 +56,17 @@
   const theme = Object.hasOwn(themeLogos, window.INITIAL_THEME) ? window.INITIAL_THEME : 'portal';
   document.documentElement.dataset.theme = theme;
 
+  const palettes = { sand: '浅暖砂', original: '原版浅灰', jade: '青瓷灰绿' };
+  const paletteKey = 'longmen.screen.palette';
+  if (theme === 'portal') {
+    let palette = 'sand';
+    try {
+      const saved = localStorage.getItem(paletteKey);
+      if (Object.hasOwn(palettes, saved)) palette = saved;
+    } catch { /* Storage may be disabled on a kiosk. */ }
+    document.documentElement.dataset.palette = palette;
+  }
+
   /* ---------- Application State ---------- */
   const state = {
     view: 'home',                // home | lab-overview | workflow | repository | outcomes | security
@@ -227,6 +238,16 @@
               ${ICONS.home}
             </button>
           `}
+          ${theme === 'portal' ? `
+            <label class="palette-switch icon-btn" title="切换全局配色">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 0 20c2 0 2.7-1.6 1.8-3.2-1-1.9-.1-3.5 2-3.5H18c3 0 4-2.1 4-4.3C22 6 17.6 2 12 2Z"/>
+                <g fill="currentColor" stroke="none"><circle cx="6.5" cy="12" r="1.4"/><circle cx="9" cy="7.5" r="1.4"/><circle cx="14" cy="7" r="1.4"/><circle cx="18" cy="10.5" r="1.4"/></g>
+              </svg>
+              <select aria-label="全局配色">
+                ${Object.entries(palettes).map(([id, name]) => `<option value="${id}" ${document.documentElement.dataset.palette === id ? 'selected' : ''}>${name}</option>`).join('')}
+              </select>
+            </label>` : ''}
           <button class="ai-pill-btn" data-action="toggle-ai">
             ${isHome ? '' : '<span class="ai-pulse-dot"></span>'}
             ${ICONS.spark}
@@ -2270,6 +2291,7 @@
         </div>
 
         ${bodyHTML}
+        ${theme === 'portal' && state.secTab === 'usage' ? '<div class="usage-art" aria-hidden="true"></div>' : ''}
       </section>
     `;
   }
@@ -2749,6 +2771,11 @@
     const listen = (element, type, handler, options) => {
       element.addEventListener(type, handler, { ...options, signal });
     };
+    const palette = root.querySelector('.palette-switch select');
+    if (palette) listen(palette, 'change', () => {
+      document.documentElement.dataset.palette = palette.value;
+      try { localStorage.setItem(paletteKey, palette.value); } catch { /* Session only. */ }
+    });
     root.querySelectorAll('[data-showcase-card]').forEach(el =>
       listen(el, 'click', () => navigate(DATA.showcaseCards[Number(el.dataset.showcaseCard)].target)));
     if (state.view === 'showcase') {

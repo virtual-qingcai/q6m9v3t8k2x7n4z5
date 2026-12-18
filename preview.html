@@ -78,6 +78,34 @@
 
     new ResizeObserver(fitPreview).observe(stage);
     fitPreview();
+    // An optional comparison toolbar keeps the selected workflow step intact.
+    const art = new URLSearchParams(location.search).get('texture');
+    const designs = {river: '伊河两岸', lotus: '宾阳莲花', waves: '龙门联测', off: '原版'};
+    if (Object.hasOwn(designs, art)) {
+      screenFrame.addEventListener('load', () => {
+        const doc = screenFrame.contentDocument;
+        if (!doc) return;
+        doc.querySelector('.opening-film__skip')?.click();
+        doc.querySelector('[data-nav-click="security"]')?.click();
+        const group = document.createElement('div');
+        group.className = 'resolutions';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', '数据使用底纹');
+        function select(name) {
+          doc.documentElement.dataset.usageArt = name;
+          for (const item of group.children) item.setAttribute('aria-pressed', String(item.value === name));
+        }
+        for (const [name, label] of Object.entries(designs)) {
+          const button = document.createElement('button');
+          button.value = name;
+          button.textContent = label;
+          button.onclick = () => select(name);
+          group.append(button);
+        }
+        select(art);
+        scaleLabel.after(group);
+      }, {once: true});
+    }
     screenFrame.src = './index.html' + location.search;
   </script>
 </body>
