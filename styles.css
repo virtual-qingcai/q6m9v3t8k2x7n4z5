@@ -4743,6 +4743,16 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
   background: var(--bg-surface);
 }
 
+.survey-model-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  color: var(--brand-primary);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
 .survey-hero .wf-hero-media img,
 .tanyuan-hero-media img {
   object-fit: contain;

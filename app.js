@@ -416,6 +416,7 @@
           <div class="wf-hero-split showcase-hero-split survey-hero">
             <div class="wf-hero-media">
               <img src="${d.heroImg}" alt="${d.title}" />
+              <span class="survey-model-caption">龙门石窟整体模型</span>
             </div>
             <div class="wf-hero-copy">
               <span class="section-eyebrow">${d.eyebrow}</span>
