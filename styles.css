@@ -956,6 +956,12 @@ body {
   transition: transform 0.6s var(--ease-luxury);
 }
 
+.workbench-card-link .featured-thumb img[alt="拓片资源库"] {
+  object-fit: contain;
+  background: #fff;
+  transform: none;
+}
+
 .featured-card:hover .featured-thumb img {
   transform: scale(1.05);
 }
@@ -1477,6 +1483,10 @@ body {
   height: 100%;
   object-fit: cover;
   transition: transform 0.55s var(--ease-luxury);
+}
+
+[data-item-id="sv-2"] .collect-thumb img {
+  object-position: center 12%;
 }
 
 .collect-card:hover .collect-thumb img {
@@ -4189,6 +4199,11 @@ body {
   border-color: var(--portal-border);
   box-shadow: none;
 }
+@media (min-width: 1051px) and (min-height: 900px) {
+  .app-shell--home .top-header--home { translate: 0 20px; }
+  .app-shell:not(.app-shell--home) > .top-header { margin-top: 20px; }
+}
+
 .home-stage .ribbon-label { padding-right: clamp(10px, 1.8vw, 34px); }
 .home-stage .ribbon-label-text h4 {
   color: var(--portal-accent);
@@ -4461,10 +4476,10 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 
 /* Homepage: leave the left side clear of the three featured subjects. */
 .home-hero-card[data-nav="projects"] {
-  --hero-scene:url('./assets/collection-dec/projects.webp');
-  --scene-start:16%;
-  --scene-width:125%;
-  --scene-focus:57%;
+  --hero-scene:url('./assets/collection-dec/projects-main.png');
+  --scene-start:26%;
+  --scene-width:90%;
+  --scene-focus:58%;
   --scene-fade:14%;
 }
 .home-hero-card[data-nav="outcomes"] {
@@ -4509,6 +4524,31 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 
 .lab-stage-image[data-lab-image="3d"],
 .lab-stage-image[data-lab-image="compute"] { object-position:center top }
+/* Let the three columns share the remaining height on large displays. */
+@media (min-width: 1440px) and (min-height: 960px) {
+  .lab-showcase-grid {
+    flex: 1;
+    max-height: 612px;
+    grid-template-columns: 256px 1fr 380px;
+    padding-bottom: 32px;
+  }
+  .lab-stage-frame { height: auto; min-height: 446px; }
+  .lab-main-heading h1 { font-size: 31px; }
+  .lab-intro-copy { font-size: 16px; max-width: 980px; }
+  .lab-kpi strong { font-size: 25px; }
+  .lab-kpi span, .lab-equip-label { font-size: 13px; }
+  .lab-tab-btn { flex: 1; max-height: 90px; gap: 15px; }
+  .lab-tab-icon { width: 44px; height: 44px; }
+  .lab-tab-icon svg { width: 22px; height: 22px; }
+  .lab-tab-name { font-size: 18px; }
+  .lab-tab-sub, .lab-detail-en, .lab-main-heading .en { font-size: 12px; }
+  .lab-detail-panel { padding: 36px 28px 28px; }
+  .lab-detail-panel h2 { font-size: 28px; margin: 14px 0 6px; }
+  .lab-detail-desc { font-size: 16px; line-height: 1.9; margin: 20px 0 24px; }
+  .lab-equip-box { padding-top: 22px; }
+  .lab-equip-box .tag-cloud { gap: 9px; }
+  .lab-equip-box .spec-tag { padding: 6px 10px; font-size: 13px; }
+}
 
 /* Repository covers: mineral washes, fine silk grain and individual display heights. */
 [data-theme="portal"] .repo-pillars-grid {
@@ -4577,18 +4617,35 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
   & .repo-pillar-hover-pill { top:12px; bottom:auto; left:29%; padding:3px 14px }
 }
 
-/* Match the five dispersed-relic plates to their original aspect ratios. */
-.process-strip:has(img[src$="/disp-step-1.jpg"]) {
+/* Size each research row using its source image aspect ratios. */
+.process-strip:has(img[src$="/disp-step-1.jpg"]),
+.process-strip:has(img[src$="/dmg-step-1.jpg"]) {
   grid-template-columns:140px minmax(0,1fr);
   gap:14px;
   padding-inline:16px;
 
   & .process-cards-row {
-    grid-template-columns:2.347fr 2.331fr 1.455fr 1.869fr 1.392fr;
+    grid-template-columns:var(--process-columns);
     gap:10px;
   }
   & .process-mini-card { min-width:0 }
   & .process-mini-card img { height:auto; object-fit:contain }
+}
+
+.process-strip:has(img[src$="/disp-step-1.jpg"]) {
+  --process-columns:2.347fr 2.331fr 1.455fr 1.869fr 1.392fr;
+}
+.process-strip:has(img[src$="/dmg-step-1.jpg"]) {
+  --process-columns:2.227fr 1.092fr 0.958fr 1.493fr 2.547fr;
+}
+
+.process-strip:has(img[src$="/micro-step-1.jpg"]) {
+  & .process-mini-card img {
+    height: 181px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  & .process-mini-card:last-child img { object-position: center 16%; }
 }
 
 /* Gaoshu niche: both photos share the upper field, but the reconstruction
@@ -4628,7 +4685,7 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
 /* Micro-trace overview: both registered plates are 1600 × 661. */
 @media (min-width: 1200px) {
   .wf-hero-split:has(> [data-compare-slider="micro-main"]) {
-    grid-template-columns: 2.4fr minmax(400px, 1fr);
+    grid-template-columns: 1.75fr minmax(400px, 1fr);
   }
 }
 [data-compare-slider="micro-main"] {
@@ -5524,36 +5581,7 @@ button.featured-card { text-align:left; color:inherit; padding:0; cursor:pointer
   color: var(--brand-gold);
 }
 
-/* 腾讯探元计划 · Hero CTA 与技术图白底适配 */
-.tanyuan-hero-media {
-  cursor: pointer;
-}
-
-.tanyuan-hero-cta {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  background: rgba(14, 24, 38, 0.72);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #FAF6EE;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  transition: all var(--dur-fast) var(--ease-luxury);
-}
-
-.tanyuan-hero-media:hover .tanyuan-hero-cta {
-  background: var(--brand-primary);
-  border-color: var(--brand-gold-bright);
-  transform: translateY(-2px);
-}
-
+/* 腾讯探元计划 · 技术图白底适配 */
 .tanyuan-hl-thumb {
   background: #FFFFFF !important;
 }

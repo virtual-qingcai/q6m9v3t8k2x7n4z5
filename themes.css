@@ -1075,6 +1075,10 @@
   opacity: 0.2;
 }
 
+[data-theme="portal"] .ambient-hills {
+  opacity: 0.45;
+}
+
 [data-theme="portal"] :is(.wf-stage-pill.active, .ai-pill-btn, .btn-primary, .ai-drawer-head, .modal-head) {
   background: var(--portal-accent);
 }

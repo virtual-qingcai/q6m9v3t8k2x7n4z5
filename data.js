@@ -29,7 +29,7 @@ window.LONGMEN_DATA = {
       en: 'Digital Project Management',
       badge: 'CONSERVATION PROJECTS · 03',
       desc: '统筹石窟全域测绘、重点洞窟数字化保护工程与跨机构联合科研项目，全过程可视化跟踪里程碑与成果交付。',
-      heroImg: './assets/collection-dec/projects.webp',
+      heroImg: './assets/collection-dec/projects-main.png',
       icon: 'folder'
     },
     {
@@ -108,7 +108,7 @@ window.LONGMEN_DATA = {
           step: 'STEP 02',
           title: '控制测量',
           sub: '建立统一基准',
-          img: './assets/showcase-hd/survey-work-2.jpg',
+          img: './assets/collection-dec/survey-control.png',
           desc: '布设高精度 GNSS 与全站仪首级及加密控制网，打通东山、西山与伊河两岸三维坐标基准，确保全窟区跨洞窟、跨尺度测绘数据在同一坐标系下无缝衔接。'
         },
         {
@@ -413,8 +413,7 @@ window.LONGMEN_DATA = {
           img: './assets/showcase-hd/ty-hl-4.jpg',
           fullImg: './assets/showcase-hd/ty-hl-4.jpg',
           contain: true,
-          desc: '系统归类飞天、莲花、忍冬、宝相花、火焰背光等 30 余类龙门石窟特色纹饰图案，建成首个支持以图搜纹、相似度比对与断代演进分析的智能纹饰图案数据库。',
-          jumpToDb: true
+          desc: '系统归类飞天、莲花、忍冬、宝相花、火焰背光等 30 余类龙门石窟特色纹饰图案，建成首个支持以图搜纹、相似度比对与断代演进分析的智能纹饰图案数据库。'
         },
         {
           id: 'ty-5',
@@ -613,7 +612,7 @@ window.LONGMEN_DATA = {
         {
           title: '二维高清扫描',
           sub: '文字图像',
-          img: './assets/wf-collect-3.jpg',
+          img: './assets/collection-dec/scan-2d.jpg',
           desc: '面向龙门造像题记拓片、考古测绘图纸、百年历史照片等平面珍贵资料的高清无损数字化过程。'
         },
         {
@@ -649,7 +648,7 @@ window.LONGMEN_DATA = {
         {
           title: '拓片资源库',
           sub: '拓片数字档案',
-          img: './assets/wf-db-rubbings.jpg'
+          img: './assets/collection-dec/rubbing-archive.jpg'
         },
         {
           title: '浅浮雕纹饰图案数据库',
@@ -986,8 +985,8 @@ window.LONGMEN_DATA = {
       process: [
         { zh: '微痕采集', en: 'Micro-trace Capture', img: './assets/micro-step-1.jpg' },
         { zh: '光度立体建模', en: 'Photometric Stereo', img: './assets/micro-step-2.jpg' },
-        { zh: '纹饰识别', en: 'AI Pattern Detection', img: './assets/micro-step-3.jpg' },
-        { zh: '分类与检索', en: 'Taxonomy & Retrieval', img: './assets/micro-step-4.jpg' }
+        { zh: '纹饰识别', en: 'AI Pattern Detection', img: './assets/showcase-hd/ty-hl-3-full.jpg' },
+        { zh: '分类与检索', en: 'Taxonomy & Retrieval', img: './assets/showcase-hd/survey-work-4.jpg' }
       ],
       specimens: [
         { title: '皇甫公窟礼佛图浮雕', loc: '西山 · 北魏孝昌三年', tile: 'wide', left: './assets/microtrace-plates/1-1.webp', right: './assets/microtrace-plates/1-2.webp', sourceId: 1 },
@@ -1088,7 +1087,6 @@ window.LONGMEN_DATA = {
   /* ---------------- AI 科研助理预设问答（对应皇后礼佛图侍女数字人） ---------------- */
   aiAssistant: {
     name: '龙门数字科研助理',
-    role: '《皇后礼佛图》侍女数字人 · 私有文物知识库驱动',
     greeting: '您好，欢迎来到龙门石窟数字保护实验室。我是以北魏《皇后礼佛图》侍女为原型的数字科研助理，可为您介绍六大实验室能力、重点保护项目与最新数字化科研成果。',
     qa: [
       {

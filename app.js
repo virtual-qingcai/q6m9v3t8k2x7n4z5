@@ -210,9 +210,7 @@
           <img class="brand-logo" src="${themeLogos[theme]}" alt="龙门石窟研究院 Longmen Grottoes Academy" />
           <div class="brand-divider"></div>
           <div class="brand-titles">
-            ${gallery ? '<small>龙门石窟数字化保护实验室</small><strong>龙门石窟数据底座综合展示平台</strong>' : isHome ? `
-              <strong>龙门石窟数字保护实验室</strong>
-            ` : `
+            ${gallery ? '<small>龙门石窟数字化保护实验室</small><strong>龙门石窟数据底座综合展示平台</strong>' : `
               <small>龙门石窟数字保护实验室</small>
               <strong>龙门石窟数据底座综合平台</strong>
             `}
@@ -734,12 +732,8 @@
       return `
         <section class="view-stage showcase-stage">
           <div class="wf-hero-split showcase-hero-split">
-            <div class="wf-hero-media tanyuan-hero-media" data-action="goto-pattern-db" title="点击进入交互式纹饰图案数据库">
+            <div class="wf-hero-media tanyuan-hero-media">
               <img src="${d.heroImg}" alt="${d.title}" />
-              <div class="tanyuan-hero-cta">
-                <span>进入交互式纹饰图案数据库</span>
-                ${ICONS.arrowRight}
-              </div>
             </div>
             <div class="wf-hero-copy">
               <span class="section-eyebrow">${d.eyebrow}</span>
@@ -2335,7 +2329,6 @@
               <span style="font-family:var(--font-tech);font-size:12px;color:var(--brand-gold)">${m.label || 'VERIFIED ARCHIVE RECORD'}</span>
             </div>
             <p id="detail-modal-description" style="font-size:14px;line-height:1.85;color:var(--ink-secondary)">${m.desc}</p>
-            ${m.jumpToDb ? `<button class="btn-primary" data-action="goto-pattern-db">进入交互式纹饰图案数据库 ${ICONS.arrowRight}</button>` : ''}
             ${m.sourceId ? `<p><a href="https://www.lmsk.org.cn/home/whsb_detail.html?id=${m.sourceId}" target="_blank" rel="noopener noreferrer">查看龙门石窟研究院原始对比</a></p>` : ''}
             `}
           </div>
@@ -2353,7 +2346,6 @@
           <div class="ai-drawer-head">
             <div>
               <div style="font-family:var(--font-serif);font-size:18px;letter-spacing:0.08em">${DATA.aiAssistant.name}</div>
-              <div style="font-size:11.5px;color:var(--brand-gold-bright);margin-top:2px">${DATA.aiAssistant.role}</div>
             </div>
             <button class="modal-close" data-action="toggle-ai">${ICONS.close}</button>
           </div>
@@ -2772,8 +2764,6 @@
         const button = root.querySelector(`[data-action="${action}"]`);
         if (button && !button.disabled) listen(button, 'click', () => navigate({ honorPage: (state.honorPage || 0) + delta }));
       }
-      root.querySelectorAll('[data-action="goto-pattern-db"]').forEach(el =>
-        listen(el, 'click', () => navigate({ view: 'outcomes', outcomeTopic: 'microtrace', outcomeSub: 'database', modalData: null })));
     }
     root.querySelectorAll('[data-exhibit]').forEach(el =>
       listen(el, 'click', () => navigate({ view: 'gallery', exhibit: Number(el.dataset.exhibit), photo: 0 })));
@@ -3171,7 +3161,7 @@
           if (item) state.modalData = { title: `${item.title} · ${item.sub}`, img: item.img, meta: `${item.city} · ${item.venue} ｜ ${item.period}`, label: item.honor || `第 ${item.num} 站 · 数字成果展`, desc: item.desc };
         } else if (kind === 'sc-ty-hl') {
           const item = DATA.showcase.tanyuan.highlights.find((x) => x.id === id);
-          if (item) state.modalData = { title: `腾讯探元计划 · ${item.title}`, img: item.fullImg || item.img, lightBg: true, meta: `${item.sub} · 腾讯SSV × 龙门石窟研究院 × 武汉大学`, label: 'TANYUAN TECHNICAL HIGHLIGHT', desc: item.desc, jumpToDb: !!item.jumpToDb };
+          if (item) state.modalData = { title: `腾讯探元计划 · ${item.title}`, img: item.fullImg || item.img, lightBg: true, meta: `${item.sub} · 腾讯SSV × 龙门石窟研究院 × 武汉大学`, label: 'TANYUAN TECHNICAL HIGHLIGHT', desc: item.desc };
         } else if (kind === 'sc-honor') {
           const item = DATA.showcase.honors.items.find((x) => x.id === id);
           if (item) state.modalData = { title: item.title, img: item.img, lightBg: true, meta: `${item.level} · ${item.org}`, label: 'HONORS & RECOGNITION', desc: item.desc };
